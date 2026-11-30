@@ -1,0 +1,350 @@
+@prefix fs: <https://fieldscope.example/id/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix v: <https://fieldscope.example/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fs:C-10 a v:Cable ;
+    rdfs:label "C-10" ;
+    v:cableType "OM4 fiber" ;
+    v:endpoint fs:P-3-Port8,
+        fs:S-12-NIC2 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:C-8 a v:Cable ;
+    rdfs:label "C-8" ;
+    v:cableType "OM4 fiber" ;
+    v:endpoint fs:P-3-Port7,
+        fs:S-12-NIC1 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:C-99 a v:Cable ;
+    rdfs:label "C-99" ;
+    v:cableType "OM4 fiber" ;
+    v:endpoint fs:P-3-Port9,
+        fs:S-20-NIC1 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:S-14-NIC1 a v:Port ;
+    rdfs:label "S-14 · NIC 1" ;
+    v:partOf fs:S-14 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:speed "10 GbE" ;
+    v:tenant "Aster" .
+
+fs:S-14-NIC2 a v:Port ;
+    rdfs:label "S-14 · NIC 2" ;
+    v:partOf fs:S-14 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:speed "10 GbE" ;
+    v:tenant "Aster" .
+
+fs:S-20-NIC2 a v:Port ;
+    rdfs:label "S-20 · NIC 2" ;
+    v:partOf fs:S-20 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:speed "10 GbE" ;
+    v:tenant "Aster" .
+
+fs:S-21-NIC1 a v:Port ;
+    rdfs:label "S-21 · NIC 1" ;
+    v:partOf fs:S-21 ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:speed "10 GbE" ;
+    v:tenant "Boreal" .
+
+fs:S-21-NIC2 a v:Port ;
+    rdfs:label "S-21 · NIC 2" ;
+    v:partOf fs:S-21 ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:speed "10 GbE" ;
+    v:tenant "Boreal" .
+
+fs:S-31-NIC1 a v:Port ;
+    rdfs:label "S-31 · NIC 1" ;
+    v:partOf fs:S-31 ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:speed "10 GbE" ;
+    v:tenant "Boreal" .
+
+fs:S-31-NIC2 a v:Port ;
+    rdfs:label "S-31 · NIC 2" ;
+    v:partOf fs:S-31 ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:speed "10 GbE" ;
+    v:tenant "Boreal" .
+
+fs:S-41-NIC1 a v:Port ;
+    rdfs:label "S-41 · NIC 1" ;
+    v:partOf fs:S-41 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:speed "10 GbE" ;
+    v:tenant "Aster" .
+
+fs:S-41-NIC2 a v:Port ;
+    rdfs:label "S-41 · NIC 2" ;
+    v:partOf fs:S-41 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:speed "10 GbE" ;
+    v:tenant "Aster" .
+
+fs:S-44-NIC1 a v:Port ;
+    rdfs:label "S-44 · NIC 1" ;
+    v:partOf fs:S-44 ;
+    v:servesCustomer fs:ORG-Cobalt ;
+    v:speed "10 GbE" ;
+    v:tenant "Cobalt" .
+
+fs:S-44-NIC2 a v:Port ;
+    rdfs:label "S-44 · NIC 2" ;
+    v:partOf fs:S-44 ;
+    v:servesCustomer fs:ORG-Cobalt ;
+    v:speed "10 GbE" ;
+    v:tenant "Cobalt" .
+
+fs:A1 a v:Area ;
+    rdfs:label "Shared interconnect" ;
+    v:locatedIn fs:F01 ;
+    v:networkPolicy "No wireless communication" ;
+    v:operatedBy fs:ORG-Harbor ;
+    v:tenant "Shared" .
+
+fs:A4 a v:Area ;
+    rdfs:label "Aster expansion" ;
+    v:locatedIn fs:F04 ;
+    v:networkPolicy "No wireless communication" ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:B2 a v:Area ;
+    rdfs:label "Boreal storage" ;
+    v:locatedIn fs:F02 ;
+    v:networkPolicy "No wireless communication" ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:tenant "Boreal" .
+
+fs:B3 a v:Area ;
+    rdfs:label "Boreal compute" ;
+    v:locatedIn fs:F03 ;
+    v:networkPolicy "No wireless communication" ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:tenant "Boreal" .
+
+fs:C4 a v:Area ;
+    rdfs:label "Cobalt research" ;
+    v:locatedIn fs:F04 ;
+    v:networkPolicy "No wireless communication" ;
+    v:servesCustomer fs:ORG-Cobalt ;
+    v:tenant "Cobalt" .
+
+fs:F01 a v:Floor ;
+    rdfs:label "Level 01 · Operations & interconnect" ;
+    v:locatedIn fs:DC-01 ;
+    v:number 1 .
+
+fs:F03 a v:Floor ;
+    rdfs:label "Level 03 · Customer suites" ;
+    v:locatedIn fs:DC-01 ;
+    v:number 3 .
+
+fs:P-3-Port7 a v:Port ;
+    rdfs:label "P-3 · Port 7" ;
+    v:operatedBy fs:ORG-Harbor ;
+    v:partOf fs:P-3 ;
+    v:tenant "Shared" .
+
+fs:P-3-Port8 a v:Port ;
+    rdfs:label "P-3 · Port 8" ;
+    v:operatedBy fs:ORG-Harbor ;
+    v:partOf fs:P-3 ;
+    v:tenant "Shared" .
+
+fs:P-3-Port9 a v:Port ;
+    rdfs:label "P-3 · Port 9" ;
+    v:operatedBy fs:ORG-Harbor ;
+    v:partOf fs:P-3 ;
+    v:tenant "Shared" .
+
+fs:R13 a v:Rack ;
+    rdfs:label "R13" ;
+    v:capacity "42U" ;
+    v:locatedIn fs:A1 ;
+    v:operatedBy fs:ORG-Harbor ;
+    v:tenant "Shared" .
+
+fs:R14 a v:Rack ;
+    rdfs:label "R14" ;
+    v:capacity "42U" ;
+    v:locatedIn fs:A2 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:R21 a v:Rack ;
+    rdfs:label "R21" ;
+    v:capacity "42U" ;
+    v:locatedIn fs:B2 ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:tenant "Boreal" .
+
+fs:R31 a v:Rack ;
+    rdfs:label "R31" ;
+    v:capacity "42U" ;
+    v:locatedIn fs:B3 ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:tenant "Boreal" .
+
+fs:R41 a v:Rack ;
+    rdfs:label "R41" ;
+    v:capacity "42U" ;
+    v:locatedIn fs:A4 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:R44 a v:Rack ;
+    rdfs:label "R44" ;
+    v:capacity "42U" ;
+    v:locatedIn fs:C4 ;
+    v:servesCustomer fs:ORG-Cobalt ;
+    v:tenant "Cobalt" .
+
+fs:S-12-NIC1 a v:Port ;
+    rdfs:label "S-12 · NIC 1" ;
+    v:partOf fs:S-12 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:speed "10 GbE" ;
+    v:tenant "Aster" .
+
+fs:S-12-NIC2 a v:Port ;
+    rdfs:label "S-12 · NIC 2" ;
+    v:partOf fs:S-12 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:speed "10 GbE" ;
+    v:tenant "Aster" .
+
+fs:S-20-NIC1 a v:Port ;
+    rdfs:label "S-20 · NIC 1" ;
+    v:partOf fs:S-20 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:speed "10 GbE" ;
+    v:tenant "Aster" .
+
+fs:A2 a v:Area ;
+    rdfs:label "Aster compute" ;
+    v:locatedIn fs:F02 ;
+    v:networkPolicy "No wireless communication" ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:F02 a v:Floor ;
+    rdfs:label "Level 02 · Compute halls" ;
+    v:locatedIn fs:DC-01 ;
+    v:number 2 .
+
+fs:F04 a v:Floor ;
+    rdfs:label "Level 04 · Expansion floor" ;
+    v:locatedIn fs:DC-01 ;
+    v:number 4 .
+
+fs:R12 a v:Rack ;
+    rdfs:label "R12" ;
+    v:capacity "42U" ;
+    v:locatedIn fs:A2 ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:S-12 a v:Server ;
+    rdfs:label "S-12" ;
+    v:assetTag "INV-S-12" ;
+    v:locatedIn fs:R12 ;
+    v:model "Atlas R740" ;
+    v:rackUnit "12–13U" ;
+    v:serial "AX-012" ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:S-14 a v:Server ;
+    rdfs:label "S-14" ;
+    v:assetTag "INV-S-14" ;
+    v:locatedIn fs:R12 ;
+    v:model "Atlas R740" ;
+    v:rackUnit "16–17U" ;
+    v:serial "AX-014" ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:S-20 a v:Server ;
+    rdfs:label "S-20" ;
+    v:assetTag "INV-S-20" ;
+    v:locatedIn fs:R14 ;
+    v:model "Atlas R740" ;
+    v:rackUnit "20–21U" ;
+    v:serial "AX-020" ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:S-21 a v:Server ;
+    rdfs:label "S-21" ;
+    v:assetTag "INV-S-21" ;
+    v:locatedIn fs:R21 ;
+    v:model "Atlas R740" ;
+    v:rackUnit "10–11U" ;
+    v:serial "BR-021" ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:tenant "Boreal" .
+
+fs:S-31 a v:Server ;
+    rdfs:label "S-31" ;
+    v:assetTag "INV-S-31" ;
+    v:locatedIn fs:R31 ;
+    v:model "Atlas R740" ;
+    v:rackUnit "22–23U" ;
+    v:serial "BR-031" ;
+    v:servesCustomer fs:ORG-Boreal ;
+    v:tenant "Boreal" .
+
+fs:S-41 a v:Server ;
+    rdfs:label "S-41" ;
+    v:assetTag "INV-S-41" ;
+    v:locatedIn fs:R41 ;
+    v:model "Atlas R740" ;
+    v:rackUnit "14–15U" ;
+    v:serial "AX-041" ;
+    v:servesCustomer fs:ORG-Aster ;
+    v:tenant "Aster" .
+
+fs:S-44 a v:Server ;
+    rdfs:label "S-44" ;
+    v:assetTag "INV-S-44" ;
+    v:locatedIn fs:R44 ;
+    v:model "Atlas R740" ;
+    v:rackUnit "18–19U" ;
+    v:serial "CB-044" ;
+    v:servesCustomer fs:ORG-Cobalt ;
+    v:tenant "Cobalt" .
+
+fs:P-3 a v:PatchPanel ;
+    rdfs:label "P-3" ;
+    v:locatedIn fs:R13 ;
+    v:model "Fiber panel 24" ;
+    v:operatedBy fs:ORG-Harbor ;
+    v:tenant "Shared" .
+
+fs:DC-01 a v:Building ;
+    rdfs:label "Harbor Data Center" ;
+    v:address "Fictional demonstration facility" ;
+    v:operatedBy fs:ORG-Harbor .
+
+fs:ORG-Cobalt a v:Customer ;
+    rdfs:label "Cobalt" .
+
+fs:ORG-Harbor a v:Operator ;
+    rdfs:label "Harbor Operations" .
+
+fs:ORG-Boreal a v:Customer ;
+    rdfs:label "Boreal" .
+
+fs:ORG-Aster a v:Customer ;
+    rdfs:label "Aster" .
+

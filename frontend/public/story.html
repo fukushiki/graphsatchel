@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GraphSatchel — Carry the context. Keep working.</title>
+    <meta
+      name="description"
+      content="Ontology-driven, task-scoped context for offline field work. Explore how GraphSatchel uses Relate to bring the right graph into disconnected spaces."
+    />
+    <link rel="icon" href="/graphsatchel-icon.png" />
+    <style>
+      :root {
+        --ink: #142338;
+        --muted: #5a6d80;
+        --blue: #205ce0;
+        --mint: #73e2c3;
+        --line: #dae3ec;
+        --paper: #f6f8fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.65 Inter,
+          ui-sans-serif,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #2d73ef;
+        outline-offset: 5px;
+      }
+      .skip {
+        position: absolute;
+        left: 12px;
+        top: -70px;
+        background: white;
+        padding: 12px;
+        z-index: 20;
+      }
+      .skip:focus {
+        top: 10px;
+      }
+      .wrap {
+        max-width: 1190px;
+        margin: auto;
+        padding: 0 32px;
+      }
+      .header {
+        position: sticky;
+        top: 0;
+        background: #f6f8fbf2;
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+        z-index: 10;
+      }
+      .header .wrap {
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        font-size: 21px;
+        font-weight: 750;
+        letter-spacing: -0.6px;
+      }
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+      .nav {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 27px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .nav a {
+        text-decoration: none;
+      }
+      .nav a:hover {
+        color: var(--blue);
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-decoration: none;
+        border-radius: 8px;
+        padding: 12px 19px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 650;
+        border: 1px solid var(--blue);
+      }
+      .button:hover {
+        background: #164ac0;
+        color: #fff;
+      }
+      .button.secondary {
+        background: transparent;
+        color: var(--ink);
+        border-color: #c9d5e2;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 2.3px;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+      .hero {
+        padding: 85px 0 65px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 48px;
+      }
+      .hero h1 {
+        font-size: clamp(44px, 5.3vw, 68px);
+        letter-spacing: -3.8px;
+        line-height: 1.05;
+        margin: 22px 0 25px;
+        font-weight: 750;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--blue);
+      }
+      .lead {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 490px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .micro {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 17px;
+      }
+      .graph-art {
+        background: #101f33;
+        border: 1px solid #263c55;
+        box-shadow: 0 28px 60px #17355a22;
+        border-radius: 20px;
+        overflow: hidden;
+        color: white;
+        transform: rotate(1deg);
+      }
+      .art-head {
+        display: flex;
+        justify-content: space-between;
+        padding: 22px 24px 0;
+        font-size: 10px;
+        letter-spacing: 1.6px;
+        color: #a8bfd4;
+      }
+      .art-head span:last-child {
+        color: var(--mint);
+      }
+      .graph-art svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .art-caption {
+        margin: 0;
+        padding: 0 24px 22px;
+        color: #a8bfd4;
+        font-size: 12px;
+      }
+      .art-caption strong {
+        color: var(--mint);
+        font-weight: 600;
+      }
+      .proof-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        margin-top: 65px;
+      }
+      .proof-strip div {
+        padding: 21px 24px;
+        border-right: 1px solid var(--line);
+      }
+      .proof-strip div:first-child {
+        padding-left: 0;
+      }
+      .proof-strip div:last-child {
+        border: 0;
+      }
+      .proof-strip strong {
+        display: block;
+        font-size: 14px;
+      }
+      .proof-strip span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      section {
+        padding: 72px 0;
+      }
+      .section-heading {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: end;
+        gap: 50px;
+        margin-bottom: 34px;
+      }
+      h2 {
+        font-size: clamp(29px, 3.2vw, 42px);
+        line-height: 1.16;
+        letter-spacing: -1.5px;
+        margin: 14px 0 0;
+      }
+      h3 {
+        letter-spacing: -0.35px;
+        font-size: 20px;
+        line-height: 1.35;
+        margin: 16px 0 10px;
+      }
+      p {
+        margin: 12px 0;
+      }
+      .section-heading p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .story-card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 32px;
+      }
+      .person {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #e9f0fc;
+        color: var(--blue);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .person strong {
+        display: block;
+      }
+      .person small {
+        color: var(--muted);
+      }
+      .pill {
+        display: inline-block;
+        border: 1px solid #cfdae6;
+        border-radius: 30px;
+        padding: 3px 10px;
+        font-size: 11px;
+        color: #48617b;
+      }
+      .task {
+        margin: 23px 0 18px;
+        padding: 20px;
+        border-radius: 9px;
+        background: #f4f7fc;
+      }
+      .task small {
+        color: var(--blue);
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      .task h3 {
+        margin: 7px 0;
+      }
+      .task p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0 0;
+        display: grid;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .checklist li {
+        display: flex;
+        gap: 10px;
+      }
+      .checklist b {
+        color: #208265;
+      }
+      .story-card.restrictions {
+        background: #edf2f8;
+      }
+      .story-card.restrictions h3 {
+        font-size: 25px;
+        margin-top: 8px;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .workflow {
+        background: #102137;
+        color: #e8f0fa;
+      }
+      .workflow .eyebrow {
+        color: var(--mint);
+      }
+      .workflow .section-heading p {
+        color: #acc0d4;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .step {
+        padding: 26px;
+        border: 1px solid #33465d;
+        border-radius: 12px;
+        background: #182b43;
+      }
+      .step-num {
+        color: var(--mint);
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+      .step p {
+        color: #b9c9d9;
+        font-size: 14px;
+      }
+      .step .screen {
+        margin-top: 24px;
+        padding: 16px;
+        background: #0e1c2e;
+        border-radius: 8px;
+        font-size: 12px;
+        min-height: 140px;
+      }
+      .screen .tag {
+        font-size: 10px;
+        letter-spacing: 1px;
+        color: #92a9c2;
+      }
+      .screen strong {
+        display: block;
+        margin: 10px 0;
+        color: #edf6ff;
+      }
+      .screen .good {
+        color: var(--mint);
+      }
+      .screen .warn {
+        color: #ffc684;
+      }
+      .route {
+        color: #d1e1f2;
+        line-height: 2;
+      }
+      .ontology-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: start;
+      }
+      .ontology-copy p {
+        color: var(--muted);
+      }
+      .ontology-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        background: white;
+        border: 1px solid var(--line);
+      }
+      .ontology-table caption {
+        text-align: left;
+        padding: 0 0 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .ontology-table th,
+      .ontology-table td {
+        text-align: left;
+        padding: 15px 17px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      .ontology-table th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--muted);
+        background: #edf3fa;
+      }
+      .ontology-table code {
+        font-size: 12px;
+        color: #2051aa;
+      }
+      .quote {
+        border-left: 3px solid var(--blue);
+        padding: 7px 0 7px 22px;
+        margin: 28px 0;
+        font-size: 21px;
+        line-height: 1.45;
+        font-weight: 600;
+      }
+      .tech {
+        background: #fff;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .architecture {
+        display: grid;
+        grid-template-columns: 1fr 0.65fr 1.2fr;
+        gap: 20px;
+        align-items: stretch;
+      }
+      .arch-box {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 24px;
+        background: #f7f9fc;
+      }
+      .arch-box h3 {
+        font-size: 19px;
+      }
+      .arch-box p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .arch-box .eyebrow {
+        letter-spacing: 1.3px;
+        font-size: 10px;
+      }
+      .arch-box.device {
+        background: #eefaf6;
+        border-color: #b8e0d2;
+      }
+      .arch-box.transfer {
+        background: white;
+        border-style: dashed;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+      .transfer .arrow {
+        font-size: 26px;
+        color: var(--blue);
+      }
+      .store {
+        margin-top: 12px;
+        background: white;
+        border: 1px solid #d7e4e2;
+        border-radius: 7px;
+        padding: 13px;
+        font-size: 12px;
+      }
+      .store strong {
+        display: block;
+        font-size: 13px;
+      }
+      .store span {
+        color: var(--muted);
+      }
+      .return-path {
+        padding: 14px 20px;
+        margin-top: 16px;
+        background: #f1f5fb;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        font-size: 13px;
+        color: #45617b;
+      }
+      .return-path b {
+        color: var(--blue);
+      }
+      .relate-proof {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        margin-top: 40px;
+      }
+      .relate-proof h3 {
+        font-size: 24px;
+      }
+      .relate-proof p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      pre {
+        padding: 22px;
+        background: #102137;
+        color: #d0e6f6;
+        border-radius: 10px;
+        font:
+          12px/1.9 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        overflow: auto;
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .code-label {
+        display: block;
+        color: var(--mint);
+        margin-bottom: 14px;
+        font:
+          10px/1.4 ui-sans-serif,
+          sans-serif;
+        letter-spacing: 1.8px;
+      }
+      .demo-band {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 55px;
+      }
+      .demo-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        counter-reset: demo;
+        display: grid;
+        gap: 22px;
+      }
+      .demo-list li {
+        counter-increment: demo;
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        gap: 14px;
+      }
+      .demo-list li:before {
+        content: counter(demo);
+        width: 29px;
+        height: 29px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #e3edff;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .demo-list strong {
+        display: block;
+        font-size: 15px;
+      }
+      .demo-list p {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 4px 0;
+      }
+      .caption {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .caption i {
+        height: 7px;
+        width: 7px;
+        border-radius: 50%;
+        background: #22876c;
+      }
+      .details {
+        padding-top: 10px;
+      }
+      .details details {
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+      }
+      .details summary {
+        font-size: 15px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .details details > div {
+        max-width: 850px;
+        color: var(--muted);
+        font-size: 14px;
+        padding: 12px 0;
+      }
+      .details li {
+        margin: 8px 0;
+      }
+      .details pre {
+        margin: 16px 0;
+      }
+      .cta {
+        padding: 55px 0;
+        background: #e7f3ee;
+      }
+      .cta .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+      .cta h2 {
+        margin: 0;
+        font-size: 36px;
+      }
+      .cta p {
+        color: var(--muted);
+      }
+      footer {
+        padding: 30px 0 40px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      footer a {
+        text-underline-offset: 3px;
+      }
+      .tagline {
+        color: #587164;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 900px) {
+        .hero-grid,
+        .section-heading,
+        .ontology-grid,
+        .demo-band,
+        .relate-proof {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .hero {
+          padding-top: 52px;
+        }
+        .hero h1 {
+          max-width: 650px;
+        }
+        .lead {
+          max-width: 650px;
+        }
+        .graph-art {
+          max-width: 600px;
+          transform: none;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .step .screen {
+          min-height: 0;
+        }
+        .architecture {
+          grid-template-columns: 1fr;
+        }
+        .arch-box.transfer .arrow {
+          transform: rotate(90deg);
+        }
+        .nav {
+          gap: 16px;
+        }
+        .nav .desktop-link {
+          display: none;
+        }
+        .story-grid {
+          gap: 16px;
+        }
+        .section-heading p {
+          max-width: 660px;
+        }
+      }
+      @media (max-width: 600px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        .header .wrap {
+          min-height: 70px;
+          gap: 10px;
+        }
+        .brand {
+          font-size: 17px;
+        }
+        .brand img {
+          width: 32px;
+          height: 32px;
+        }
+        .nav > a:not(.button) {
+          display: none;
+        }
+        .nav .button {
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+        .hero h1 {
+          letter-spacing: -2.5px;
+        }
+        .hero {
+          padding: 40px 0;
+        }
+        .story-grid {
+          grid-template-columns: 1fr;
+        }
+        .proof-strip {
+          grid-template-columns: 1fr;
+          margin-top: 40px;
+        }
+        .proof-strip div,
+        .proof-strip div:first-child {
+          padding: 15px 0;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        section {
+          padding: 45px 0;
+        }
+        .story-card {
+          padding: 24px;
+        }
+        .ontology-table th,
+        .ontology-table td {
+          padding: 12px 9px;
+          font-size: 12px;
+        }
+        .return-path,
+        .cta .wrap,
+        footer .wrap {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .cta h2 {
+          font-size: 29px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        .header,
+        .actions,
+        .cta,
+        .nav {
+          display: none;
+        }
+        body {
+          background: white;
+        }
+        .wrap {
+          max-width: none;
+        }
+        section,
+        .hero {
+          padding: 25px 0;
+        }
+        .workflow {
+          background: white;
+          color: var(--ink);
+        }
+        .step {
+          background: white;
+          color: var(--ink);
+        }
+        .step p {
+          color: var(--muted);
+        }
+        details {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="wrap">
+        <a class="brand" href="#main"
+          ><img src="/graphsatchel-icon.png" alt="" />GraphSatchel</a
+        >
+        <nav class="nav" aria-label="Project navigation">
+          <a href="#story">The story</a
+          ><a href="#technology" class="desktop-link">Under the hood</a
+          ><a href="#try" class="desktop-link">Try it</a
+          ><a class="button" href="/"
+            >Open prototype <span aria-hidden="true">→</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <span class="eyebrow">Connected context. Disconnected work.</span>
+              <h1>Carry the context.<br /><em>Keep working.</em></h1>
+              <p class="lead">
+                The right slice of a connected world, ready to go offline.
+                GraphSatchel gives field teams the relationships their task
+                needs—and their permissions allow.
+              </p>
+              <div class="actions">
+                <a class="button" href="/"
+                  >Explore the prototype <span aria-hidden="true">→</span></a
+                ><a class="button secondary" href="#story"
+                  >Meet Sam’s next task <span aria-hidden="true">↓</span></a
+                >
+              </div>
+              <p class="micro">
+                Ontology-driven context · Powered by Relate · Working prototype
+              </p>
+            </div>
+            <div class="graph-art">
+              <div class="art-head">
+                <span>SAM’S PORTABLE CONTEXT</span><span>LOCAL GRAPH</span>
+              </div>
+              <svg
+                viewBox="0 0 520 350"
+                role="img"
+                aria-labelledby="graph-title graph-desc"
+              >
+                <title id="graph-title">
+                  A connected view of Sam’s cable inspection
+                </title>
+                <desc id="graph-desc">
+                  Patch panel P-3 is located in Rack R13. Port 8 belongs to the
+                  panel and connects through cable C-10 to NIC 2 on Server S-12,
+                  which is visible as context only.
+                </desc>
+                <defs>
+                  <pattern
+                    id="dots"
+                    width="23"
+                    height="23"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <circle cx="1" cy="1" r=".7" fill="#35506a" />
+                  </pattern>
+                </defs>
+                <rect
+                  x="15"
+                  y="20"
+                  width="490"
+                  height="310"
+                  fill="url(#dots)"
+                />
+                <g fill="none" stroke="#72cab8" stroke-width="2">
+                  <path d="M120 85L250 145L390 90" />
+                  <path d="M355 225L180 275L80 205" />
+                </g>
+                <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+                  <g>
+                    <circle
+                      cx="120"
+                      cy="85"
+                      r="24"
+                      fill="#203f63"
+                      stroke="#7eace2"
+                    />
+                    <text x="120" y="90" fill="#9ec5fa" font-size="14">R</text>
+                    <text x="120" y="125" fill="#dae6f4" font-size="12">
+                      Rack R13
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="250"
+                      cy="145"
+                      r="33"
+                      fill="#164f51"
+                      stroke="#73e2c3"
+                      stroke-width="3"
+                    />
+                    <text x="250" y="151" fill="#8df0d4" font-size="20">P</text>
+                    <text
+                      x="250"
+                      y="196"
+                      fill="#f4fbff"
+                      font-size="14"
+                      font-weight="700"
+                    >
+                      Patch panel P-3
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="390"
+                      cy="90"
+                      r="22"
+                      fill="#273f58"
+                      stroke="#88a0b9"
+                    />
+                    <text x="390" y="95" fill="#d5e2ef" font-size="12">8</text>
+                    <text x="390" y="129" fill="#dae6f4" font-size="12">
+                      P-3 / Port 8
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="355"
+                      cy="225"
+                      r="24"
+                      fill="#573f33"
+                      stroke="#ebaf80"
+                    />
+                    <text x="355" y="230" fill="#ffd4b4" font-size="16">↔</text>
+                    <text x="355" y="266" fill="#dae6f4" font-size="12">
+                      Cable C-10
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="180"
+                      cy="275"
+                      r="22"
+                      fill="#273f58"
+                      stroke="#88a0b9"
+                    />
+                    <text x="180" y="280" fill="#d5e2ef" font-size="12">2</text>
+                    <text x="180" y="314" fill="#dae6f4" font-size="12">
+                      S-12 / NIC 2
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="80"
+                      cy="205"
+                      r="24"
+                      fill="#233c4c"
+                      stroke="#7cbaa9"
+                      stroke-dasharray="3 3"
+                    />
+                    <text x="80" y="210" fill="#a2d4c6" font-size="15">S</text>
+                    <text x="80" y="247" fill="#dae6f4" font-size="12">
+                      Server S-12
+                    </text>
+                    <text x="80" y="263" fill="#8da9bd" font-size="9">
+                      CONTEXT ONLY
+                    </text>
+                  </g>
+                </g>
+                <path
+                  d="M390 112L365 202"
+                  fill="none"
+                  stroke="#72cab8"
+                  stroke-width="2"
+                />
+              </svg>
+              <p class="art-caption">
+                <strong>Relationships stay useful beyond the network.</strong
+                ><br />Illustrative excerpt of the task graph. Explore the live
+                prototype for the complete scope.
+              </p>
+            </div>
+          </div>
+          <div class="proof-strip">
+            <div>
+              <strong>Task-scoped</strong
+              ><span>Needed for this work, not the whole facility.</span>
+            </div>
+            <div>
+              <strong>Permission-filtered</strong
+              ><span>Information boundaries enforced before download.</span>
+            </div>
+            <div>
+              <strong>Relate-powered</strong
+              ><span>Persistent local graphs, queried with Cypher.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="story">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">01 / The field story</span>
+              <h2>Tomorrow’s replacement.<br />Today’s unanswered question.</h2>
+            </div>
+            <p>
+              Aster’s server is scheduled for replacement. Before the work
+              begins, someone must check whether the shared patch panel’s cable
+              labels match the inventory. That someone is Sam.
+            </p>
+          </div>
+          <div class="story-grid">
+            <article class="story-card">
+              <div class="person">
+                <div class="avatar">SO</div>
+                <div>
+                  <strong>Sam Okafor</strong
+                  ><small>Interconnect technician · Harbor Data Center</small>
+                </div>
+              </div>
+              <div class="task">
+                <small>WORK ORDER WO-1043</small>
+                <h3>Check two ports. Bring back evidence.</h3>
+                <p>
+                  Verify the cable labels at ports 7 and 8 of Patch panel P-3
+                  before Server S-12 is replaced.
+                </p>
+                <span class="pill">Pre-replacement inspection</span>
+              </div>
+              <ul class="checklist">
+                <li>
+                  <b>✓</b> Work in the shared interconnect area and Rack R13.
+                </li>
+                <li>
+                  <b>✓</b> Trace permitted cable and endpoint relationships.
+                </li>
+                <li>
+                  <b>✓</b> Record matches, mismatches, or unreadable labels.
+                </li>
+              </ul>
+            </article>
+            <article class="story-card restrictions">
+              <span class="eyebrow">Three constraints. One real workflow.</span>
+              <h3>Sam cannot take the whole data center with him.</h3>
+              <p>
+                Multiple customers share the building. Sam can inspect the
+                panel, but cannot enter Aster’s Rack R12. The remote server is
+                visible only as limited connection context.
+              </p>
+              <p>
+                Inside this fictional secure area, his tablet must stay offline.
+                A live inventory portal cannot answer the next question.
+              </p>
+              <div class="quote">
+                Where does this cable go—and is its label what we expected?
+              </div>
+              <p class="note">
+                Morgan, the facility manager, sees the whole facility. Sam
+                carries only the scope prepared for his assigned task.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="workflow" class="workflow">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">02 / The product in motion</span>
+              <h2>Prepare. Explore. Return.</h2>
+            </div>
+            <p>
+              One continuous journey from central knowledge to local action. The
+              same three moments anchor the two-minute demo story.
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">01 — BEFORE THE FIELD</span>
+              <h3>Pack the right graph.</h3>
+              <p>
+                The server starts from Sam’s task, follows relevant
+                relationships and applies his information permissions. Sam saves
+                the resulting package before entering.
+              </p>
+              <div class="screen">
+                <span class="tag">PREPARE FOR OFFLINE USE</span
+                ><strong>Task + relationships + permissions</strong
+                ><span class="good">Relate saved → closed → reopened</span
+                ><br />Local graph verified
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">02 — WITHOUT A CONNECTION</span>
+              <h3>Follow the relationship.</h3>
+              <p>
+                Reload the app. Open the local graph. Select a port and explore
+                its cable and remote endpoint, with Relate answering locally.
+              </p>
+              <div class="screen">
+                <span class="tag">LOCAL CONNECTION PATH</span
+                ><strong class="route"
+                  >P-3 / Port 8 → Cable C-10<br />→ S-12 / NIC 2</strong
+                ><span>Inventory label: C-10</span><br /><span class="warn"
+                  >Observed label: C-18 · Mismatch</span
+                >
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">03 — BACK ONLINE</span>
+              <h3>Bring back the evidence.</h3>
+              <p>
+                Sam syncs the observation. Morgan receives the mismatch for
+                review before replacement. The inventory baseline stays intact.
+              </p>
+              <div class="screen">
+                <span class="tag">RECEIPT-CONFIRMED SYNC</span
+                ><strong class="good">Observation received</strong
+                ><span>Retries do not duplicate evidence.</span><br /><span
+                  >Changed permissions → review required.</span
+                >
+              </div>
+            </article>
+          </div>
+          <p class="note" style="color: #acc0d4; margin-top: 25px">
+            C-18 is an example field observation, not a new graph resource. A
+            label mismatch is evidence to investigate, not proof of incorrect
+            wiring.
+          </p>
+        </div>
+      </section>
+      <section id="ontology">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">03 / Meaning before movement</span>
+              <h2>An ontology gives<br />the context its structure.</h2>
+            </div>
+            <p>
+              Equipment IDs alone do not explain a facility. Resource types and
+              explicit relationships tell us what something is, where it belongs
+              and what it connects to.
+            </p>
+          </div>
+          <div class="ontology-grid">
+            <div class="ontology-copy">
+              <p>
+                GraphSatchel uses a lightweight RDF ontology model for
+                buildings, floors, areas, racks, devices, ports and cables. The
+                application follows those relationships to build task-specific
+                context.
+              </p>
+              <div class="quote">
+                Ontology-driven context.<br />Task-scoped. Permission-filtered.
+              </div>
+              <p>
+                The ontology describes the world. Server-side policy decides
+                what Sam may carry. Relate makes that permitted graph available
+                on the device.
+              </p>
+              <p class="note">
+                This prototype uses explicit RDF types and relationships. It
+                does not implement OWL reasoning or a general-purpose ontology
+                editor.
+              </p>
+            </div>
+            <table class="ontology-table">
+              <caption>
+                Examples from the fictional facility model
+              </caption>
+              <thead>
+                <tr>
+                  <th>Relationship</th>
+                  <th>What it tells Sam</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>locatedIn</code></td>
+                  <td>Patch panel P-3 is in Rack R13.</td>
+                </tr>
+                <tr>
+                  <td><code>partOf</code></td>
+                  <td>Port 8 belongs to Patch panel P-3.</td>
+                </tr>
+                <tr>
+                  <td><code>endpoint</code></td>
+                  <td>Cable C-10 connects to panel Port 8 and S-12 / NIC 2.</td>
+                </tr>
+                <tr>
+                  <td><code>servesCustomer</code></td>
+                  <td>
+                    The central graph relates equipment to a customer. Only
+                    permitted context is exported.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="tech" id="technology">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">04 / Under the hood</span>
+              <h2>Relate does the local work.</h2>
+            </div>
+            <p>
+              React Flow draws the graph. Relate stores and queries it. The
+              field view is read back from the actual database—not just the
+              downloaded visualization JSON.
+            </p>
+          </div>
+          <div class="architecture" aria-label="System architecture">
+            <article class="arch-box">
+              <span class="eyebrow">Central service · Online</span>
+              <h3>Whole-facility knowledge</h3>
+              <p>
+                FastAPI enforces task ownership, physical access and information
+                permissions.
+              </p>
+              <div class="store">
+                <strong>RDFLib + Turtle inventory</strong
+                ><span>Equipment, locations and connections</span>
+              </div>
+              <div class="store">
+                <strong>SQLite</strong
+                ><span>Work orders, issued packages and receipts</span>
+              </div>
+            </article>
+            <article class="arch-box transfer">
+              <span class="eyebrow">Prepare before entry</span>
+              <div class="arrow" aria-hidden="true">→</div>
+              <h3>Scoped TTL package</h3>
+              <p>
+                Permitted resources, inspection checks and snapshot versions.
+              </p>
+              <p>Integrity check, import and reopen verification.</p>
+            </article>
+            <article class="arch-box device">
+              <span class="eyebrow">Field device · Offline capable</span>
+              <h3>React PWA</h3>
+              <p>
+                Desktop-friendly review. Designed for an iPad field workflow.
+              </p>
+              <div class="store">
+                <strong>Relate WASM + OPFS</strong
+                ><span>Dedicated worker · persistent graph · local Cypher</span>
+              </div>
+              <div class="store">
+                <strong>IndexedDB</strong
+                ><span>Package metadata and observation outbox</span>
+              </div>
+            </article>
+          </div>
+          <div class="return-path">
+            <b>← Reconnect and sync observations</b
+            ><span
+              >The server rechecks authority and returns receipts. The graph
+              baseline is not overwritten.</span
+            >
+          </div>
+          <div class="relate-proof">
+            <div>
+              <h3>Persistence you can demonstrate.</h3>
+              <p>
+                Preparation writes the permitted graph to Relate, closes the
+                database, reopens it and checks the node and relationship
+                counts. Only then does the app mark the package ready.
+              </p>
+              <p>
+                After a reload, selecting a resource runs a parameterized Cypher
+                query against that same local store. No graph-server request is
+                needed.
+              </p>
+              <span class="caption"
+                ><i></i> Relate WASM 1.2.0 · Browser worker · OPFS</span
+              >
+            </div>
+            <pre><span class="code-label">THE LOCAL NEIGHBORHOOD QUERY</span>MATCH (a:Resource)-[r:LINK]-&gt;(b:Resource)
+WHERE a.key = $key OR b.key = $key
+RETURN a.key AS source,
+       b.key AS target,
+       r.relation AS relation
+
+// Example parameter: { "key": "P-3-Port8" }</pre>
+          </div>
+        </div>
+      </section>
+      <section id="try">
+        <div class="wrap">
+          <div class="demo-band">
+            <div>
+              <span class="eyebrow">05 / See it for yourself</span>
+              <h2>A small task.<br />A complete loop.</h2>
+              <p class="lead">
+                Follow the same story as the demo: scope, disconnect, inspect,
+                reconnect.
+              </p>
+              <div class="actions">
+                <a class="button" href="/">Open interactive prototype →</a>
+              </div>
+              <p class="micro">
+                Fictional demo accounts. No sign-up required in this prototype.
+              </p>
+            </div>
+            <ol class="demo-list">
+              <li>
+                <div>
+                  <strong>Morgan → Find the scope</strong>
+                  <p>
+                    Open Knowledge graph, select WO-1043 and isolate the
+                    package. Compare it with the facility-wide view.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Sam → Prepare the task</strong>
+                  <p>
+                    Switch role. Open P-3 cable reconciliation and prepare it
+                    for offline use. If already prepared, choose View local
+                    graph.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Disconnect → Explore and inspect</strong>
+                  <p>
+                    Use the clearly labeled offline simulation for a quick
+                    walkthrough. Reload, reopen the task, trace Port 8 to Cable
+                    C-10, then save a mismatch with observed value C-18.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Reconnect → Return the result</strong>
+                  <p>
+                    Reconnect the demo, sync the observation and switch to
+                    Morgan’s Inspection results. The mismatch is ready for
+                    review.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="details" id="details">
+        <div class="wrap">
+          <span class="eyebrow">For the technically curious</span>
+          <h2 style="margin-bottom: 25px">What is real. What comes next.</h2>
+          <details>
+            <summary>What has been verified?</summary>
+            <div>
+              <p>
+                Desktop Chromium checks covered actual Relate import, OPFS
+                persistence, close/reopen, local relationship queries,
+                inspection storage and receipt-confirmed sync. An earlier
+                end-to-end check stopped the application server and reloaded the
+                cached app before querying and saving observations. The newer
+                Sam graph views were also checked with the app’s offline
+                simulation.
+              </p>
+              <p>
+                Seven backend tests cover scope exclusions, cross-user denial,
+                context-only properties, duplicate submissions, revocation and
+                transactional rollback. Production builds include the WASM
+                module and worker in the offline cache.
+              </p>
+              <p>
+                Physical iPad Safari installation, actual airplane-mode restart
+                on an iPad and the optional Docker route remain unverified.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Where is the persistent Relate graph?</summary>
+            <div>
+              <p>
+                The worker opens a task-specific store using
+                <code>RelateDb.open("opfs://" + name)</code>. The name follows
+                <code>fs_&lt;user&gt;_&lt;package-id-without-hyphens&gt;</code>.
+                It lives in this origin’s browser-private file system, not in
+                the source repository.
+              </p>
+              <p>
+                To demonstrate persistence: prepare a package, wait for Local
+                graph verified, stop the application server, reload, reopen the
+                saved task, then select resources to query their connections.
+                Restart the server before syncing. An application cache and
+                prepared package are required.
+              </p>
+              <p>
+                Package details can export the scoped TTL. That is the source
+                snapshot, not a native Relate database export. A native-store
+                download is not implemented.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>What are the prototype’s boundaries?</summary>
+            <div>
+              <ul>
+                <li>
+                  All accounts, customers, equipment and observations are
+                  fictional. This is a working prototype, not a production
+                  security product.
+                </li>
+                <li>
+                  Permissions are explicit server-owned demo grants. Physical
+                  access rights gate package issuance; the app does not control
+                  doors or rack locks.
+                </li>
+                <li>
+                  Central revocation cannot erase a disconnected copy. Changed
+                  authority sends later evidence to review. Local storage is not
+                  encrypted by the application, and switching demo users is not
+                  device-level isolation.
+                </li>
+                <li>
+                  The central inventory and checklists are seeded. No work-order
+                  authoring UI, inventory-edit approval workflow or automatic
+                  reconciliation is included.
+                </li>
+                <li>
+                  The ontology is mapped to Relate’s property graph. Arbitrary
+                  RDF semantics, OWL reasoning and SPARQL are outside this
+                  prototype.
+                </li>
+                <li>
+                  For iPad testing, use a trusted HTTPS origin and verify the
+                  actual device. Storage persistence and retention require
+                  operational planning.
+                </li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>How can I run it locally?</summary>
+            <div>
+              <p>
+                From the downloaded source, with Node.js 22+ and Python 3.11+
+                installed:
+              </p>
+              <pre>
+npm run setup
+npm run build
+npm run dev</pre>
+              <p>
+                Open <code>http://localhost:3000</code>. Choose Morgan or Sam at
+                the demo entry screen. The initial setup requires internet
+                access to install dependencies. Run <code>npm test</code> for
+                backend checks.
+              </p>
+              <p>
+                The root README contains detailed setup and offline-testing
+                guidance. <code>docs/demo-script.md</code> contains the matching
+                two-minute English storyboard and recording notes. This page
+                accompanies the planned movie; it does not contain a recorded
+                video yet.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>Tools, credits and AI assistance</summary>
+            <div>
+              <p>
+                Runtime: Relate WASM, React, TypeScript, React Flow, D3 force
+                layout, N3, IndexedDB, FastAPI, RDFLib and SQLite. Vite and
+                Workbox build and cache the PWA. No AWS, Neo4j server or paid
+                API is required.
+              </p>
+              <p>
+                OpenAI Codex substantially assisted planning, implementation,
+                debugging, validation and documentation. The GraphSatchel icon
+                was AI-generated. An optional on-device assistant uses Google Gemma 3 1B through
+                WebLLM to interpret questions and summarize evidence retrieved
+                from Relate. Model preparation requires an initial download;
+                queries run locally. AI summaries require verification against
+                the displayed graph evidence. Physical-iPad validation is pending. Third-party dependencies retain their
+                respective licenses.
+              </p>
+              <p>
+                Relate is identified as the embedded graph technology used by
+                the prototype. This project does not imply endorsement by Neo4j.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="cta">
+        <div class="wrap">
+          <div>
+            <div class="tagline">Ontology-driven. Relate-powered.</div>
+            <h2>The right context, on the other side of offline.</h2>
+            <p>Keep the task moving. Bring the evidence home.</p>
+          </div>
+          <a class="button" href="/">Try GraphSatchel →</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span
+          >GraphSatchel · Project overview · Fictional facility / working
+          prototype</span
+        ><span
+          ><a href="#technology">How Relate is used</a> ·
+          <a href="#main">Back to top ↑</a></span
+        >
+      </div>
+    </footer>
+  </body>
+</html>

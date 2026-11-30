@@ -1,0 +1,12 @@
+{
+  "name": "fieldscope",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "npm --prefix frontend run build",
+    "test": "node scripts/test.mjs",
+    "setup": "node scripts/setup.mjs"
+  }
+}
