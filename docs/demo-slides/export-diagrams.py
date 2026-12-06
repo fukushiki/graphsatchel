@@ -10,8 +10,11 @@ import xml.etree.ElementTree as ET
 BASE = Path(__file__).resolve().parent
 SOURCE = BASE / 'relate-workflow.drawio'
 
-def export():
-    document = SOURCE.read_text()
+def export(source=SOURCE, output=None):
+    source = Path(source)
+    output = Path(output) if output else source.parent / 'assets'
+    output.mkdir(parents=True, exist_ok=True)
+    document = source.read_text()
     root = ET.fromstring(document)
     for page in root.findall('diagram'):
         model = page.find('mxGraphModel')
@@ -30,10 +33,17 @@ def export():
             fill=style.get('fillColor','#ffffff');stroke=style.get('strokeColor','#ccd9e6');color=style.get('fontColor','#17334f')
             parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
             size=float(style.get('fontSize','20'));line=size*1.45
+            family=html.escape(style.get('fontFamily', 'Arial, sans-serif'), quote=True)
             first=y+h/2-(len(text)-1)*line/2+size*.35
             for i,t in enumerate(text):
-                parts.append(f'<text x="{x+w/2}" y="{first+i*line}" font-family="Arial, sans-serif" font-size="{size}" font-weight="{700 if i==0 else 400}" text-anchor="middle" fill="{color}">{html.escape(t)}</text>')
+                parts.append(f'<text x="{x+w/2}" y="{first+i*line}" font-family="{family}" font-size="{size}" font-weight="{700 if i==0 else 400}" text-anchor="middle" fill="{color}">{html.escape(t)}</text>')
         parts.append('</svg>')
-        (BASE/'assets'/(page.get('id')+'.svg')).write_text('\n'.join(parts))
+        (output/(page.get('id')+'.svg')).write_text('\n'.join(parts))
 
-if __name__ == '__main__': export()
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', nargs='?', default=str(SOURCE))
+    parser.add_argument('--output-dir')
+    args = parser.parse_args()
+    export(args.source, args.output_dir)

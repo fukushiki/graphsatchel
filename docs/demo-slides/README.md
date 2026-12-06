@@ -1,5 +1,7 @@
 # GraphSatchel demo slides
 
+[日本語版のスライド・PDF・draw.io図はこちら](ja/README.md)。
+
 An eight-slide, approximately 90-second English walkthrough of Alex's WO-1042 inspection for the Relate hackathon. The first 30 seconds establish the role difference, destination and target. Speaker notes contain the suggested narration, timing and source references. This Alex walkthrough supplements the main Sam movie storyboard in [the demo script](../demo-script.md).
 
 - [PDF](demo-story.pdf): ready to read or present.

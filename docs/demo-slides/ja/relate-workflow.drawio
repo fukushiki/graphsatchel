@@ -1,0 +1,48 @@
+<mxfile host="app.diagrams.net" agent="GraphSatchel" version="24.7.17">
+  <diagram id="prepare-relate" name="ローカルグラフの準備">
+    <mxGraphModel dx="1160" dy="360" grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="360">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="inventory" value="施設全体の知識&#10;作業指示&#10;権限" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;fontFamily=Hiragino Kaku Gothic ProN;" vertex="1" parent="1">
+          <mxGeometry x="10" y="100" width="250" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+          <mxGeometry x="270" y="160" width="50" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="package" value="許可されたTurtleパッケージ&#10;15リソース、16の関係" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;fontFamily=Hiragino Kaku Gothic ProN;" vertex="1" parent="1">
+          <mxGeometry x="330" y="100" width="290" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+          <mxGeometry x="630" y="160" width="50" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="relate" value="RELATE WASM / OPFS&#10;取り込み、終了、再オープン&#10;保存済みグラフを検証" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;fontSize=24;fontFamily=Hiragino Kaku Gothic ProN;" vertex="1" parent="1">
+          <mxGeometry x="690" y="70" width="450" height="200" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="return-evidence" name="点検証拠の返送">
+    <mxGraphModel dx="1160" dy="300" grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="300">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="observe" value="Alexが観測記録を保存&#10;端末上へ追記&#10;受領確認までは送信待ち" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;fontFamily=Hiragino Kaku Gothic ProN;" vertex="1" parent="1">
+          <mxGeometry x="10" y="65" width="330" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+          <mxGeometry x="350" y="140" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sync" value="再接続して同期&#10;サーバーが権限を再確認&#10;再試行も同じイベントID" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;fontFamily=Hiragino Kaku Gothic ProN;" vertex="1" parent="1">
+          <mxGeometry x="405" y="65" width="330" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+          <mxGeometry x="745" y="140" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="review" value="Morganが証拠を受領&#10;受領済み、または要レビュー&#10;台帳の基準値は維持" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;fontSize=20;fontFamily=Hiragino Kaku Gothic ProN;" vertex="1" parent="1">
+          <mxGeometry x="800" y="65" width="350" height="170" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
