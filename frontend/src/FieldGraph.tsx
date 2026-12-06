@@ -117,6 +117,7 @@ export default function FieldGraph({
               </header>
               <GraphView
                 key={layout}
+                focusSelected
                 graph={graph}
                 selected={selected}
                 onSelect={onSelect}
@@ -155,10 +156,11 @@ export default function FieldGraph({
       <p className="field-graph-note">
         Select a resource to highlight its connections and see its location and
         details. Other lines stay muted. Use the focus control to zoom to the
-        selected resource and its connections; Fit View restores the whole
-        graph. Connected resources may be context only; inspection rights apply
-        to the assigned target. Selection is shared between both views. Both
-        views work offline after preparation.
+        selected resource and its connections. Hierarchy follows your selection
+        automatically; Fit View restores the whole graph. Connected resources
+        may be context only; inspection rights apply to the assigned target.
+        Selection is shared between both views. Both views work offline after
+        preparation.
       </p>
     </div>
   );

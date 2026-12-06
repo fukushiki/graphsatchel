@@ -140,12 +140,14 @@ export default function GraphView({
   onSelect,
   evidenceEdges,
   labels = false,
+  focusSelected = false,
 }: {
   graph: GraphData;
   selected?: string;
   onSelect?: (id: string) => void;
   labels?: boolean;
   evidenceEdges?: Set<string>;
+  focusSelected?: boolean;
 }) {
   const positions = useMemo(() => positionsFor(graph), [graph]);
   const { nodes, edges } = useMemo(() => {
@@ -268,7 +270,23 @@ export default function GraphView({
         edges={edges}
         nodeTypes={nodeTypes}
         fitView
-        fitViewOptions={{ padding: 0.12 }}
+        fitViewOptions={
+          focusSelected && selected
+            ? {
+                padding: 0.3,
+                maxZoom: 1.4,
+                nodes: nodes.filter(
+                  (n) =>
+                    n.id === selected ||
+                    graph.edges.some(
+                      (e) =>
+                        (e.source === selected && e.target === n.id) ||
+                        (e.target === selected && e.source === n.id),
+                    ),
+                ),
+              }
+            : { padding: 0.12 }
+        }
         zoomOnScroll={false}
         preventScrolling={false}
         minZoom={0.2}
@@ -279,7 +297,11 @@ export default function GraphView({
       >
         <Background color="#dbe3ef" gap={20} />
         <Controls showInteractive={false}>
-          <GraphFocusControl graph={graph} selected={selected} />
+          <GraphFocusControl
+            graph={graph}
+            selected={selected}
+            autoFocus={focusSelected}
+          />
         </Controls>
       </ReactFlow>
     </div>
