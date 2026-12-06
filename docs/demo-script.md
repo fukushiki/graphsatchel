@@ -1,5 +1,7 @@
 # GraphSatchel — two-minute English demo
 
+For the current Alex / WO-1042 slide walkthrough, see [the Marp deck, PDF and editable draw.io diagrams](demo-slides/README.md).
+
 This storyboard targets a maximum of two minutes. Rehearse and edit to fit; timings are a production plan, not a recorded video. All people, facility data and observations are fictional.
 
 ## 00:00–00:20 · One task. Limited access. No connection.

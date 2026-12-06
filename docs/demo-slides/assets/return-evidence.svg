@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="300" viewBox="0 0 1160 300" content="&lt;mxfile host=&quot;app.diagrams.net&quot; agent=&quot;GraphSatchel&quot; version=&quot;24.7.17&quot;&gt;
+  &lt;diagram id=&quot;prepare-relate&quot; name=&quot;Prepare the local graph&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1160&quot; dy=&quot;360&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; page=&quot;1&quot; pageWidth=&quot;1160&quot; pageHeight=&quot;360&quot;&gt;&lt;root&gt;
+      &lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+      &lt;mxCell id=&quot;inventory&quot; value=&quot;Facility knowledge&amp;#10;Work order&amp;#10;Permissions&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;10&quot; y=&quot;100&quot; width=&quot;250&quot; height=&quot;140&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;a1&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;270&quot; y=&quot;160&quot; width=&quot;50&quot; height=&quot;20&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;package&quot; value=&quot;Permitted Turtle package&amp;#10;15 resources, 16 relationships&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;330&quot; y=&quot;100&quot; width=&quot;290&quot; height=&quot;140&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;a2&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;630&quot; y=&quot;160&quot; width=&quot;50&quot; height=&quot;20&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;relate&quot; value=&quot;RELATE WASM / OPFS&amp;#10;Import, close, reopen&amp;#10;Verify the saved graph&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;fontSize=24;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;690&quot; y=&quot;70&quot; width=&quot;450&quot; height=&quot;200&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+    &lt;/root&gt;&lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+  &lt;diagram id=&quot;return-evidence&quot; name=&quot;Return inspection evidence&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1160&quot; dy=&quot;300&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; page=&quot;1&quot; pageWidth=&quot;1160&quot; pageHeight=&quot;300&quot;&gt;&lt;root&gt;
+      &lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+      &lt;mxCell id=&quot;observe&quot; value=&quot;Alex records an observation&amp;#10;Append-only event on device&amp;#10;Pending until a server receipt&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;10&quot; y=&quot;65&quot; width=&quot;330&quot; height=&quot;170&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;a1&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;350&quot; y=&quot;140&quot; width=&quot;45&quot; height=&quot;20&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;sync&quot; value=&quot;Reconnect and sync&amp;#10;Server rechecks authority&amp;#10;Retries keep the same event ID&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;405&quot; y=&quot;65&quot; width=&quot;330&quot; height=&quot;170&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;a2&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;745&quot; y=&quot;140&quot; width=&quot;45&quot; height=&quot;20&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;review&quot; value=&quot;Morgan receives evidence&amp;#10;Submitted or review required&amp;#10;Inventory baseline stays intact&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;800&quot; y=&quot;65&quot; width=&quot;350&quot; height=&quot;170&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+    &lt;/root&gt;&lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;
+">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L9 5 L0 10" fill="none" stroke="#607a95" stroke-width="1.5"/></marker></defs>
+<rect x="10.0" y="65.0" width="330.0" height="170.0" rx="12" fill="#edf3fa" stroke="#bed0e4" stroke-width="2"/>
+<text x="175.0" y="128.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="700" text-anchor="middle" fill="#17334f">Alex records an observation</text>
+<text x="175.0" y="157.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#17334f">Append-only event on device</text>
+<text x="175.0" y="186.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#17334f">Pending until a server receipt</text>
+<path d="M350.0 150.0 H395.0" fill="none" stroke="#607a95" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="405.0" y="65.0" width="330.0" height="170.0" rx="12" fill="#edf3fa" stroke="#bed0e4" stroke-width="2"/>
+<text x="570.0" y="128.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="700" text-anchor="middle" fill="#17334f">Reconnect and sync</text>
+<text x="570.0" y="157.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#17334f">Server rechecks authority</text>
+<text x="570.0" y="186.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#17334f">Retries keep the same event ID</text>
+<path d="M745.0 150.0 H790.0" fill="none" stroke="#607a95" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="800.0" y="65.0" width="350.0" height="170.0" rx="12" fill="#e1f4ec" stroke="#16866b" stroke-width="2"/>
+<text x="975.0" y="128.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="700" text-anchor="middle" fill="#155d4b">Morgan receives evidence</text>
+<text x="975.0" y="157.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#155d4b">Submitted or review required</text>
+<text x="975.0" y="186.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#155d4b">Inventory baseline stays intact</text>
+</svg>
