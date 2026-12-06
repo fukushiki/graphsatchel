@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="230" viewBox="0 0 1160 230" content="&lt;mxfile host=&quot;app.diagrams.net&quot; agent=&quot;GraphSatchel&quot; version=&quot;24.7.17&quot;&gt;
+  &lt;diagram id=&quot;prepare-relate&quot; name=&quot;Prepare the local graph&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1160&quot; dy=&quot;360&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; page=&quot;1&quot; pageWidth=&quot;1160&quot; pageHeight=&quot;360&quot;&gt;&lt;root&gt;
+      &lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+      &lt;mxCell id=&quot;inventory&quot; value=&quot;Facility knowledge&amp;#10;Work order&amp;#10;Permissions&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;10&quot; y=&quot;100&quot; width=&quot;250&quot; height=&quot;140&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;a1&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;270&quot; y=&quot;160&quot; width=&quot;50&quot; height=&quot;20&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;package&quot; value=&quot;Permitted Turtle package&amp;#10;15 resources, 16 relationships&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;330&quot; y=&quot;100&quot; width=&quot;290&quot; height=&quot;140&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;a2&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;630&quot; y=&quot;160&quot; width=&quot;50&quot; height=&quot;20&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;relate&quot; value=&quot;RELATE WASM / OPFS&amp;#10;Import, close, reopen&amp;#10;Verify the saved graph&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;fontSize=24;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;690&quot; y=&quot;70&quot; width=&quot;450&quot; height=&quot;200&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+    &lt;/root&gt;&lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+  &lt;diagram id=&quot;return-evidence&quot; name=&quot;Return inspection evidence&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1160&quot; dy=&quot;300&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; page=&quot;1&quot; pageWidth=&quot;1160&quot; pageHeight=&quot;300&quot;&gt;&lt;root&gt;
+      &lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+      &lt;mxCell id=&quot;observe&quot; value=&quot;Alex records an observation&amp;#10;Append-only event on device&amp;#10;Pending until a server receipt&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;10&quot; y=&quot;65&quot; width=&quot;330&quot; height=&quot;170&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;a1&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;350&quot; y=&quot;140&quot; width=&quot;45&quot; height=&quot;20&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;sync&quot; value=&quot;Reconnect and sync&amp;#10;Server rechecks authority&amp;#10;Retries keep the same event ID&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;405&quot; y=&quot;65&quot; width=&quot;330&quot; height=&quot;170&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;a2&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;745&quot; y=&quot;140&quot; width=&quot;45&quot; height=&quot;20&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+      &lt;mxCell id=&quot;review&quot; value=&quot;Morgan receives evidence&amp;#10;Submitted or review required&amp;#10;Inventory baseline stays intact&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;fontSize=20;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;800&quot; y=&quot;65&quot; width=&quot;350&quot; height=&quot;170&quot; as=&quot;geometry&quot;/&gt;&lt;/mxCell&gt;
+    &lt;/root&gt;&lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;diagram id=&quot;ontology-relate&quot; name=&quot;Ontology and Redfish&quot;&gt;
+  &lt;mxGraphModel dx=&quot;1160&quot; dy=&quot;230&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; page=&quot;1&quot; pageWidth=&quot;1160&quot; pageHeight=&quot;230&quot;&gt;
+    &lt;root&gt;
+      &lt;mxCell id=&quot;0&quot; /&gt;
+      &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;
+      &lt;mxCell id=&quot;step0&quot; value=&quot;Redfish snapshot&amp;#10;JSON resources&amp;#10;Explicit identity map&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;0&quot; y=&quot;35&quot; width=&quot;250&quot; height=&quot;160&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;step1&quot; value=&quot;Candidate RDF inventory&amp;#10;REC + Brick + IT&amp;#10;Review before adoption&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;310&quot; y=&quot;35&quot; width=&quot;250&quot; height=&quot;160&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;step2&quot; value=&quot;Task + permissions&amp;#10;Version-1 Turtle&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;620&quot; y=&quot;35&quot; width=&quot;230&quot; height=&quot;160&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;step3&quot; value=&quot;Relate WASM / OPFS&amp;#10;Local graph queries&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;910&quot; y=&quot;35&quot; width=&quot;250&quot; height=&quot;160&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;arrow0&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;260&quot; y=&quot;105&quot; width=&quot;40&quot; height=&quot;20&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;arrow1&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;570&quot; y=&quot;105&quot; width=&quot;40&quot; height=&quot;20&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;arrow2&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;860&quot; y=&quot;105&quot; width=&quot;40&quot; height=&quot;20&quot; /&gt;
+      &lt;/mxCell&gt;
+    &lt;/root&gt;
+  &lt;/mxGraphModel&gt;
+&lt;/diagram&gt;
+&lt;diagram id=&quot;local-llm&quot; name=&quot;Local LLM questions&quot;&gt;
+  &lt;mxGraphModel dx=&quot;1160&quot; dy=&quot;200&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; page=&quot;1&quot; pageWidth=&quot;1160&quot; pageHeight=&quot;200&quot;&gt;
+    &lt;root&gt;
+      &lt;mxCell id=&quot;0&quot; /&gt;
+      &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;
+      &lt;mxCell id=&quot;step0&quot; value=&quot;Gemma 3 1B&amp;#10;Select a read-only tool&amp;#10;On-device inference&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;0&quot; y=&quot;20&quot; width=&quot;250&quot; height=&quot;160&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;step1&quot; value=&quot;App validates&amp;#10;Tool + resource&amp;#10;Package scope&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;310&quot; y=&quot;20&quot; width=&quot;250&quot; height=&quot;160&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;step2&quot; value=&quot;Relate WASM&amp;#10;Query local evidence&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;620&quot; y=&quot;20&quot; width=&quot;230&quot; height=&quot;160&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;step3&quot; value=&quot;Gemma summary&amp;#10;Verify evidence graph&quot; style=&quot;rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;910&quot; y=&quot;20&quot; width=&quot;250&quot; height=&quot;160&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;arrow0&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;260&quot; y=&quot;90&quot; width=&quot;40&quot; height=&quot;20&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;arrow1&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;570&quot; y=&quot;90&quot; width=&quot;40&quot; height=&quot;20&quot; /&gt;
+      &lt;/mxCell&gt;
+      &lt;mxCell id=&quot;arrow2&quot; value=&quot;&quot; style=&quot;shape=line;endArrow=open;strokeColor=#607a95;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+        &lt;mxGeometry as=&quot;geometry&quot; x=&quot;860&quot; y=&quot;90&quot; width=&quot;40&quot; height=&quot;20&quot; /&gt;
+      &lt;/mxCell&gt;
+    &lt;/root&gt;
+  &lt;/mxGraphModel&gt;
+&lt;/diagram&gt;
+&lt;/mxfile&gt;
+">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L9 5 L0 10" fill="none" stroke="#607a95" stroke-width="1.5"/></marker></defs>
+<rect x="0.0" y="35.0" width="250.0" height="160.0" rx="12" fill="#edf3fa" stroke="#bed0e4" stroke-width="2"/>
+<text x="125.0" y="93.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="700" text-anchor="middle" fill="#17334f">Redfish snapshot</text>
+<text x="125.0" y="122.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#17334f">JSON resources</text>
+<text x="125.0" y="151.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#17334f">Explicit identity map</text>
+<rect x="310.0" y="35.0" width="250.0" height="160.0" rx="12" fill="#edf3fa" stroke="#bed0e4" stroke-width="2"/>
+<text x="435.0" y="93.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="700" text-anchor="middle" fill="#17334f">Candidate RDF inventory</text>
+<text x="435.0" y="122.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#17334f">REC + Brick + IT</text>
+<text x="435.0" y="151.0" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#17334f">Review before adoption</text>
+<rect x="620.0" y="35.0" width="230.0" height="160.0" rx="12" fill="#edf3fa" stroke="#bed0e4" stroke-width="2"/>
+<text x="735.0" y="107.5" font-family="Arial, sans-serif" font-size="20.0" font-weight="700" text-anchor="middle" fill="#17334f">Task + permissions</text>
+<text x="735.0" y="136.5" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#17334f">Version-1 Turtle</text>
+<rect x="910.0" y="35.0" width="250.0" height="160.0" rx="12" fill="#e1f4ec" stroke="#16866b" stroke-width="2"/>
+<text x="1035.0" y="107.5" font-family="Arial, sans-serif" font-size="20.0" font-weight="700" text-anchor="middle" fill="#155d4b">Relate WASM / OPFS</text>
+<text x="1035.0" y="136.5" font-family="Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="middle" fill="#155d4b">Local graph queries</text>
+<path d="M260.0 115.0 H300.0" fill="none" stroke="#607a95" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M570.0 115.0 H610.0" fill="none" stroke="#607a95" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M860.0 115.0 H900.0" fill="none" stroke="#607a95" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

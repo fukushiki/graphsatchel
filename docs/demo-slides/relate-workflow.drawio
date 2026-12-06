@@ -19,4 +19,62 @@
       <mxCell id="review" value="Morgan receives evidence&#10;Submitted or review required&#10;Inventory baseline stays intact" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;fontSize=20;" vertex="1" parent="1"><mxGeometry x="800" y="65" width="350" height="170" as="geometry"/></mxCell>
     </root></mxGraphModel>
   </diagram>
+<diagram id="ontology-relate" name="Ontology and Redfish">
+  <mxGraphModel dx="1160" dy="230" grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="230">
+    <root>
+      <mxCell id="0" />
+      <mxCell id="1" parent="0" />
+      <mxCell id="step0" value="Redfish snapshot&#10;JSON resources&#10;Explicit identity map" style="rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="0" y="35" width="250" height="160" />
+      </mxCell>
+      <mxCell id="step1" value="Candidate RDF inventory&#10;REC + Brick + IT&#10;Review before adoption" style="rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="310" y="35" width="250" height="160" />
+      </mxCell>
+      <mxCell id="step2" value="Task + permissions&#10;Version-1 Turtle" style="rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="620" y="35" width="230" height="160" />
+      </mxCell>
+      <mxCell id="step3" value="Relate WASM / OPFS&#10;Local graph queries" style="rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="910" y="35" width="250" height="160" />
+      </mxCell>
+      <mxCell id="arrow0" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="260" y="105" width="40" height="20" />
+      </mxCell>
+      <mxCell id="arrow1" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="570" y="105" width="40" height="20" />
+      </mxCell>
+      <mxCell id="arrow2" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="860" y="105" width="40" height="20" />
+      </mxCell>
+    </root>
+  </mxGraphModel>
+</diagram>
+<diagram id="local-llm" name="Local LLM questions">
+  <mxGraphModel dx="1160" dy="200" grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="200">
+    <root>
+      <mxCell id="0" />
+      <mxCell id="1" parent="0" />
+      <mxCell id="step0" value="Gemma 3 1B&#10;Select a read-only tool&#10;On-device inference" style="rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="0" y="20" width="250" height="160" />
+      </mxCell>
+      <mxCell id="step1" value="App validates&#10;Tool + resource&#10;Package scope" style="rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="310" y="20" width="250" height="160" />
+      </mxCell>
+      <mxCell id="step2" value="Relate WASM&#10;Query local evidence" style="rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#e1f4ec;strokeColor=#16866b;fontColor=#155d4b;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="620" y="20" width="230" height="160" />
+      </mxCell>
+      <mxCell id="step3" value="Gemma summary&#10;Verify evidence graph" style="rounded=1;whiteSpace=wrap;html=0;fontSize=20;fillColor=#edf3fa;strokeColor=#bed0e4;fontColor=#17334f;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="910" y="20" width="250" height="160" />
+      </mxCell>
+      <mxCell id="arrow0" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="260" y="90" width="40" height="20" />
+      </mxCell>
+      <mxCell id="arrow1" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="570" y="90" width="40" height="20" />
+      </mxCell>
+      <mxCell id="arrow2" value="" style="shape=line;endArrow=open;strokeColor=#607a95;" vertex="1" parent="1">
+        <mxGeometry as="geometry" x="860" y="90" width="40" height="20" />
+      </mxCell>
+    </root>
+  </mxGraphModel>
+</diagram>
 </mxfile>

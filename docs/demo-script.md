@@ -60,3 +60,14 @@ Use this as a short alternate walkthrough for WO-1042; the main Sam storyline ab
 - **22–30s, observation and return:** “Alex records evidence offline and syncs it later. The inventory baseline stays unchanged.” Save an observation and show the receipt-confirmed submission. Use prearranged connectivity controls; identify any simulated network isolation accurately.
 
 The CSS schematic explains the relationships stored in Relate. It is not a digital twin, a physical navigation route or proof of real port geometry. Optional local AI is not needed for this walkthrough.
+
+## Optional Alex extension — local LLM questions
+
+This is a proposed scenario, not a verified inference transcript. Add it after tracing the uplink. Allow about 20 seconds to explain the flow, plus actual generation latency; prepare the model before the presentation.
+
+1. Open **Ask & evidence** on Alex's prepared WO-1042. Expand **Enable free-text questions with Gemma 3 1B** and choose **Prepare Gemma for offline use** while online on a compatible WebGPU device. Proceed only after the fresh cache-only worker check succeeds and the UI shows **Cache-only AI ready**. After reopening, use **Load cached Gemma**.
+2. Disconnect browser networking. Ask **Where is S-12?** using **Ask locally**. Verify the retrieved hierarchy reaches Rack R12, Aster compute, Level 02 and Harbor Data Center.
+3. Ask **Where does cable C-8 go?** Verify the evidence includes S-12 NIC 1, C-8 and P-3 Port 7. Gemma selects a supported tool and summarizes; validated fixed Relate queries retrieve the facts from the local package. Read the evidence chips and graph rather than relying on exact generated wording.
+4. If time permits, ask **Where is S-20?** The assistant must leave it unresolved in this package without claiming nonexistence or permission denial.
+
+Successful Gemma generation, answer quality and full model offline restart remain unverified. If model preparation fails, explain the limitation and show **Where is it?** / **What connects to it?** as direct Relate queries. Do not present those deterministic results as LLM inference. Queries do not complete inspection checks or alter observations/inventory.
