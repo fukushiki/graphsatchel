@@ -34,8 +34,8 @@ CHECKS = {
   {'id':'asset-tag','label':'Verify asset tag','expected':'INV-S-12','resource':'S-12'},
   {'id':'serial','label':'Verify serial number','expected':'AX-012','resource':'S-12'},
   {'id':'position','label':'Verify rack position','expected':'R12 · 12–13U','resource':'S-12'},
-  {'id':'uplink-a','label':'Trace uplink A','expected':'NIC 1 → C-8 → P-3 / Port 7','resource':'S-12'},
-  {'id':'uplink-b','label':'Trace uplink B','expected':'NIC 2 → C-10 → P-3 / Port 8','resource':'S-12'}],
+  {'id':'uplink-a','label':'Trace uplink A','expected':'NIC 1 → C-8 → P-3 / Port 7','resource':'S-12','origin_port':'S-12-NIC1'},
+  {'id':'uplink-b','label':'Trace uplink B','expected':'NIC 2 → C-10 → P-3 / Port 8','resource':'S-12','origin_port':'S-12-NIC2'}],
  'WO-1043': [
   {'id':'port7','label':'Read cable label at port 7','expected':'C-8','resource':'P-3'},
   {'id':'port8','label':'Read cable label at port 8','expected':'C-10','resource':'P-3'}],

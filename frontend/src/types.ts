@@ -20,6 +20,8 @@ export type Check = {
   label: string;
   expected: string;
   resource: string;
+  /** Optional graph reference; older saved packages remain valid. */
+  origin_port?: string;
 };
 export type Task = {
   id: string;

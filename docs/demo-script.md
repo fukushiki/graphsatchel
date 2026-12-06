@@ -47,3 +47,14 @@ This storyboard targets a maximum of two minutes. Rehearse and edit to fit; timi
 - Local graph verified reflects a real Relate close/reopen and readback check, not a decorative badge.
 - Physical iPad airplane-mode testing remains outstanding. A desktop recording must not imply it was tested on an iPad.
 - Rehearse role switches and screen captures. Keep technical details on the project page; do not spend the movie reading the architecture.
+
+## Alex alternative — 30-second Relate walkthrough
+
+Use this as a short alternate walkthrough for WO-1042; the main Sam storyline above remains separate.
+
+- **0–7s, Morgan / Facility overview:** “Operations sees the whole building. Alex needs only the graph for one assigned inspection.” Show the four-floor building and WO-1042 destination; this highlights a destination in the full inventory, not the exported scope.
+- **7–15s, Alex / prepared WO-1042:** “His permitted context is imported into Relate, closed and reopened on this device.” Show the building overview, Level 02 → Aster compute → R12, and the local Relate resource/relationship counts. Prepare the work beforehand; never imply that merely downloading proves offline readiness.
+- **15–22s, rack and uplink:** “Relate keeps location and cable relationships queryable offline.” Enter the rack, select `Trace uplink A`, and follow NIC 1 → C-8 → P-3 / Port 7. `Explore local graph` opens the existing Relate-backed exploration view; select a resource to execute the fixed local Cypher query. Camera motion itself does not issue a query.
+- **22–30s, observation and return:** “Alex records evidence offline and syncs it later. The inventory baseline stays unchanged.” Save an observation and show the receipt-confirmed submission. Use prearranged connectivity controls; identify any simulated network isolation accurately.
+
+The CSS schematic explains the relationships stored in Relate. It is not a digital twin, a physical navigation route or proof of real port geometry. Optional local AI is not needed for this walkthrough.

@@ -46,6 +46,8 @@ import { relate } from "./relate";
 import GraphView from "./GraphView";
 import GraphExplorer from "./GraphExplorer";
 import FieldGraph from "./FieldGraph";
+import InspectionScene from "./InspectionScene";
+import ManagerOrientation from "./ManagerOrientation";
 import LocalAssistantPanel from "./LocalAssistantPanel";
 import KnowledgeWorkspace from "./KnowledgeWorkspace";
 import type { Evidence } from "./assistant-tools";
@@ -1389,6 +1391,7 @@ function Overview({
           Prepare field work
         </Button>
       </div>
+      <ManagerOrientation graph={graph} tasks={tasks} />
       <div className="stats-grid">
         <div className="stat-card">
           <ApartmentRounded />
@@ -1860,6 +1863,9 @@ function Inspection({
                 {label}
               </button>
             ))}
+          </div>
+          <div hidden={view !== "checks"}>
+            <InspectionScene graph={graph} ready={graphReady} workPackage={p} check={check} onExplore={() => setView("graph")} />
           </div>
           {view === "checks" ? (
             <div className="inspection-form">

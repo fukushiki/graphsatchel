@@ -10,5 +10,5 @@ const r = spawnSync(
   { stdio: "inherit" },
 );
 if (r.status !== 0) process.exit(r.status ?? 1);
-const frontend = spawnSync(process.execPath, ["--experimental-strip-types", "--test", "frontend/tests/assistant-tools.test.ts"], { stdio: "inherit" });
+const frontend = spawnSync(process.execPath, ["--experimental-strip-types", "--test", "frontend/tests/assistant-tools.test.ts", "frontend/tests/inspection-scene.test.ts"], { stdio: "inherit" });
 process.exit(frontend.status ?? 1);

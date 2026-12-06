@@ -102,3 +102,45 @@ The graph, task targets, scope badges and asset inspectors now pair resource IDs
 
 - Equipment icons now replace abstract letter circles in network views and accompany hierarchy cards. Small evidence chains use topology order, cycle evidence uses a circular order, and link anchors follow their direction. Full-facility views retain the dense network layout.
 - Manager’s direct C-10 query was checked against the issued copy: 5 evidence resources / 4 relationships, connecting P-3 port 8 and S-12 NIC 2.
+
+## 2026-12-06 — Alex inspection schematic
+
+Implemented a React/CSS 3D schematic inside the existing Inspection tab. The scene consumes only the graph reopened by `Inspection` through `relate.read(p.store)`. It derives containment, rack position and cable endpoints from that graph; the only new package metadata is the optional `origin_port` on uplink checks. Existing packages without that reference retain their inspection text and do not guess a port. No facility-wide inventory, external model, CDN, extra graph store or new observation flow is used.
+
+Verified on this Mac using desktop Chrome and the production frontend served by FastAPI at `http://127.0.0.1:3001`, with an isolated temporary demo database:
+
+- Signed in as Alex, prepared WO-1042 and saw `Local graph verified` after the existing Relate checksum/import/close/reopen workflow.
+- The approximately 4.5-second tour showed Harbor Data Center, Level 02 and Aster compute (A2), then Rack R12. Replay worked. The breadcrumb remained visible.
+- Selected `Verify rack position`: front view highlighted S-12 across 12U and 13U, with U numbers increasing upward. Adjacent rows are explicitly not occupancy information; full rack capacity is not assumed.
+- Selected `Trace uplink A`: rear view highlighted NIC 1, C-8 and P-3 / Port 7. Selected B: NIC 2, C-10 and P-3 / Port 8. The destination remained separate in Rack R13 / Level 01 / Shared interconnect, marked context only and no physical access.
+- Enabled **Chrome DevTools Application → Service workers → Offline**, leaving the app's `Simulate offline` unused. Reloaded the page, reopened the saved inspection, and verified both the schematic and the Relate graph opened without network access. This is browser-level network emulation, not a physical Wi-Fi disconnect or airplane-mode test.
+- While DevTools networking was offline, saved one uplink-A observation with the note `3D offline verification 2026-12-06: label and endpoint checked.` Replaying the tour preserved the unsaved note and did not mark the check complete. After saving, another offline reload retained one pending observation.
+- Restored browser networking and used the existing Sync center. It showed `Submitted` and zero pending observations. A read-only query of the isolated server DB confirmed exactly one submitted WO-1042 / uplink-a observation.
+- Emulated `prefers-reduced-motion: reduce` with Chrome DevTools. Replay stayed at the rack and checklist selection switched directly to the rear view. Restored the default emulation afterward.
+- `npm run setup` completed; `npm run build` passed; `npm test` passed (8 backend and 12 frontend tests). Tests include containment cycles/missing parents, U parsing, independent origin-port tracing with non-demo IDs, missing/legacy references, and existing scope exclusions and idempotent submission behavior.
+
+Screenshots (cropped to the inspection UI): [building and destination floor](verification-assets/inspection-3d/building-level.png), [rack front](verification-assets/inspection-3d/rack-front.png), [uplink A rear](verification-assets/inspection-3d/uplink-a-rear.png).
+
+Not verified: physical iPad/Safari, hardware airplane mode, mobile viewport behavior, Docker, or actual facility geometry/port positions/cable routing. Building plates show only included floors; the floor layout, rack chassis and port placement are explicitly schematic. The source inventory has no physical cable route.
+
+## 2026-12-06 — Building-first orientation and Relate emphasis
+
+The introduction now stops at the building/area overview instead of automatically entering the rack. `Inspect Server S-12` enters the rack; `Back to building` returns to the overview. The rack retains a compact building/location view. Reduced motion stops directly at the building destination rather than animating the introduction.
+
+A shared `BuildingOrientation` renders only the supplied graph. Morgan's Facility overview uses the full manager-authorized inventory and offers an assignment selector; Alex's Inspection uses only the reopened local package graph. The matching Operations/Field role strips explain planning/review versus carrying/inspecting/returning evidence. Destination highlighting in Morgan's full graph is explicitly distinguished from a package preview.
+
+The Inspection scene now names Relate WASM / OPFS, shows the actual reopened graph's resource/relationship counts, and links to the existing Local graph view. The operations screen shows the task/permissions → Turtle → Relate → offline-query flow. No camera motion is presented as executing a Cypher query. The Relate worker, package readiness, outbox and submission paths are unchanged.
+
+Browser checks on desktop Chrome: the updated PWA retained Alex's saved package and submitted observation after updating; the introduction remained at the destination with an explicit Inspect button; entering the rack preserved the compact location overview; selecting uplink A still showed NIC 1 / C-8 / P-3 Port 7; Back to building restored the overview. Morgan's view showed all four inventory floors and the same destination. Build and all 20 automated tests passed. The earlier network-isolation/save/sync check above applies to the initial 3D implementation; this layout refinement has not repeated that entire cycle, nor added physical iPad/Safari validation.
+
+## 2026-12-06 — Compare local graph projections
+
+`FieldGraph` now defaults to a side-by-side Hierarchy and Network view. `Both views`, `Hierarchy only` and `Network only` buttons select the visible projections. Both consume the same reopened Relate graph and share resource selection, relationship labels and evidence highlighting. Each pane has its own zoom/focus controls. Switching layout remounts the graph renderer so its initial fit uses the new pane width. Below 700px, both panes stack vertically.
+
+`npm run build`, `npm test` (8 backend + 12 frontend tests), and `git diff --check` passed. No engine, permissions, persistence, or submission changes were made. Browser verification was attempted against the local production app, but Chrome Computer Use repeatedly timed out and the final split/single layout interactions were not visually verified. This section does not extend the earlier offline save/sync or physical-device claims.
+
+### Follow-up browser verification — local graph comparison
+
+Opened a fresh browser session rather than relying on existing tabs. In desktop Safari on this Mac, signed in as Alex, prepared a new WO-1042 package and confirmed `Local graph verified` (15 resources / 16 relationships). Verified default Both views, Hierarchy only, Network only, return to Both views, expanded Both views, and closing expanded view. Each single mode rendered only its named graph pane. The shared-selection behavior was separately observed in desktop Chrome: selecting NIC 1 in Network updated the highlighted relationships in both projections and the asset context, whose local Relate query returned Cable C-8. No implementation changes were needed during this follow-up.
+
+Screenshot: [expanded Hierarchy and Network comparison](verification-assets/inspection-3d/local-graph-comparison.png). This supersedes the pending desktop interaction check in the previous section. It does not claim physical iPad validation or another full offline save/sync cycle.

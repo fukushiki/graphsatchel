@@ -31,6 +31,9 @@ def test_session_and_csrf(app):
 def test_task_dynamic_projection_and_no_leaks(app):
     alex=client(app,'alex');p=package(alex)
     assert p['task_id']=='WO-1042' and p['user_id']=='alex'
+    checks={check['id']:check for check in p['checks']}
+    assert checks['uplink-a']['origin_port']=='S-12-NIC1'
+    assert checks['uplink-b']['origin_port']=='S-12-NIC2'
     Graph().parse(data=p['ttl'],format='turtle')
     ids={n['id'] for n in p['graph']['nodes']}
     assert {'S-12','P-3','P-3-Port7','C-8','C-10','R12','A2','F02','DC-01'}<=ids
