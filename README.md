@@ -6,6 +6,8 @@ A working prototype for pre-refresh data-center inspections in disconnected area
 
 All people, tenants, locations, hardware and inspection records are fictional. The English interface is designed for desktop reviewers and an iPad field workflow.
 
+Demo materials: [bilingual slides](docs/demo-slides/README.md) and [video production / opening rough](docs/demo-video/README.md). The video rough uses existing screen captures; it is not a new recording of live offline operations.
+
 ## Run locally
 
 Requirements: Node.js 22.6+ and Python 3.11+ (tested with Node 24 and Python 3.12). The first setup needs internet access to download dependencies.
