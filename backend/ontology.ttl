@@ -1,0 +1,28 @@
+@prefix v: <https://fieldscope.example/vocab/> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix rec: <https://w3id.org/rec#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+v:Profile a owl:Ontology ;
+    rdfs:label "GraphSatchel REC and Brick application profile" ;
+    owl:versionInfo "1.0" ;
+    rdfs:comment "Explicit application projection, not an OWL reasoner or a DMTF RDF standard. Redfish is an optional ingestion format." ;
+    rdfs:seeAlso <https://docs.brickschema.org/extra/brick-rec.html>,
+        <https://redfish.dmtf.org/schemas/DSP2046_2022.2.html> .
+
+v:Server a owl:Class ; rdfs:subClassOf brick:Equipment ;
+    rdfs:comment "Physical inspection asset. A Redfish ComputerSystem can enrich it through an explicit identity mapping; the two are not declared equivalent." .
+v:PatchPanel a owl:Class ; rdfs:subClassOf brick:Equipment .
+v:Port a owl:Class ; rdfs:subClassOf rec:Asset ;
+    rdfs:comment "Physical network connector, not a Brick telemetry Point." .
+v:Cable a owl:Class ; rdfs:subClassOf rec:Asset .
+v:Customer a owl:Class .
+v:Operator a owl:Class .
+v:mountedIn a owl:ObjectProperty ;
+    rdfs:domain brick:Equipment ; rdfs:range brick:ICT_Rack ;
+    rdfs:comment "Rack mounting. Do not classify the rack as a REC Space." .
+v:endpoint a owl:ObjectProperty ; rdfs:domain v:Cable ; rdfs:range v:Port ;
+    rdfs:comment "Undirected physical endpoint reference; neither traffic direction nor cable route." .
+v:rackUnit a owl:DatatypeProperty ;
+    rdfs:comment "Human-facing one-based EIA rack span. Not equivalent to Redfish zero-based RackOffset." .

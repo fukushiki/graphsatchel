@@ -1,17 +1,22 @@
 """Synthetic data only. Generates the authoritative RDF inventory used by the API."""
 from pathlib import Path
-from rdflib import Graph, Namespace, Literal, RDF, RDFS
-FS = Namespace('https://fieldscope.example/id/')
-V = Namespace('https://fieldscope.example/vocab/')
+from rdflib import Graph, Literal, RDF, RDFS
+from .ontology import FS, V, REC, BRICK, KINDS
 
 def inventory():
     g = Graph()
     g.bind('fs', FS)
     g.bind('v', V)
+    g.bind('rec', REC)
+    g.bind('brick', BRICK)
     def add(key, kind, label, parent=None, tenant=None, **props):
         s = FS[key]
-        g.add((s, RDF.type, V[kind])); g.add((s, RDFS.label, Literal(label)))
-        if parent: g.add((s, V.locatedIn, FS[parent]))
+        g.add((s, RDF.type, KINDS[kind])); g.add((s, RDFS.label, Literal(label)))
+        if parent:
+            relation = REC.isPartOf if kind in ('Floor', 'Area') else REC.locatedIn
+            if kind in ('Server', 'PatchPanel'):
+                relation = V.mountedIn
+            g.add((s, relation, FS[parent]))
         if tenant: g.add((s, V.tenant, Literal(tenant)))
         for k, value in props.items(): g.add((s, V[k], Literal(value)))
         return s
@@ -33,11 +38,11 @@ def inventory():
         add(key,'Server',key,rack,tenant,serial=serial,rackUnit=unit,model='Atlas R740',assetTag=f'INV-{key}')
         for n in [1,2]:
             port=add(f'{key}-NIC{n}','Port',f'{key} · NIC {n}',None,tenant,speed='10 GbE')
-            g.add((port,V.partOf,FS[key]))
+            g.add((port,BRICK.isPartOf,FS[key]))
     add('P-3','PatchPanel','P-3','R13','Shared',model='Fiber panel 24')
     for p in [7,8,9]:
         port=add(f'P-3-Port{p}','Port',f'P-3 · Port {p}',None,'Shared')
-        g.add((port,V.partOf,FS['P-3']))
+        g.add((port,BRICK.isPartOf,FS['P-3']))
     for cable,source,dest in [('C-8','S-12-NIC1','P-3-Port7'),('C-10','S-12-NIC2','P-3-Port8'),('C-99','S-20-NIC1','P-3-Port9')]:
         c=add(cable,'Cable',cable,None,'Aster',cableType='OM4 fiber')
         g.add((c,V.endpoint,FS[source]));g.add((c,V.endpoint,FS[dest]))

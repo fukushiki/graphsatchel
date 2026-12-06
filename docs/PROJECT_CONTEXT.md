@@ -6,6 +6,8 @@ GraphSatchel started as a Relate hackathon prototype. A technician doing a pre-r
 
 The ontology matters because it connects equipment, ports, cables, racks and locations. It is not just a diagram: those relationships determine what gets carried and explain the technician's answers. Relate is the actual local query engine, not a label for the graph visualization. The prototype uses a fixed RDF-to-property-graph mapping, not general OWL reasoning.
 
+The central inventory now uses REC spaces and Brick equipment with a small IT extension. A server-side compatibility projection preserves the version-1 scoped Turtle and Relate contract. An optional offline Redfish snapshot adapter enriches known assets; no live BMC is connected. See [the ontology profile](ontology.md) for mappings and limits.
+
 ## Who does what
 
 - **Morgan, operations manager:** reviews the facility inventory, previews what the assigned technician can carry, distinguishes a generated preview from an issued copy and a device-confirmed save, and reviews returned observations.

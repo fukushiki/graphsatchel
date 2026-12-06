@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from typing import Literal
 from rdflib import Graph, URIRef, RDF, RDFS
 from .seed import inventory, FS, V
+from .ontology import application_graph
 
 ROOT = Path(__file__).parent
 ACCOUNTS = {'morgan':('Morgan Chen','Facility manager','manager'), 'alex':('Alex Rivera','Server technician','technician'), 'sam':('Sam Okafor','Interconnect technician','technician')}
@@ -103,6 +104,7 @@ def create_app(db_path=None):
     source=ROOT/'inventory.ttl'
     if source.exists(): graph.parse(source,format='turtle')
     else: graph=inventory()
+    graph=application_graph(graph)
     app=FastAPI(title='FieldScope API',version='0.1.0')
     app.state.db=db;app.state.graph=graph
 

@@ -89,6 +89,9 @@ See [docs/verification.md](docs/verification.md) for tested behavior and remaini
 backend/app.py                 Sessions, scoped export, policy checks, idempotent submission API
 backend/seed.py                 Fictional facility generator
 backend/inventory.ttl           Authoritative RDF inventory, checked into source
+backend/ontology.py             REC/Brick → compatible application projection
+backend/ontology.ttl            Documented IT extension vocabulary
+backend/redfish.py              Offline Redfish snapshot → candidate RDF adapter
 backend/tests/test_workflow.py  Authorization, scope leakage, replay and revocation tests
 frontend/src/App.tsx            Manager + technician workflows
 frontend/src/GraphView.tsx      Interactive property-graph visualization
@@ -107,6 +110,7 @@ OpenAPI is available at `/docs` while the server is running. API session cookies
 
 - It is a **prepared snapshot workflow**, not live replication or a full offline IAM system. Central permission revocation cannot erase an offline copy. Changed authorization and changed task versions route later evidence into `review_pending`; the demo displays that state but does not implement an approval or inventory-mutation workflow.
 - The schema is a deliberate fixed mapping from RDF resources/literals/relationships into Relate nodes and links. It does **not** preserve arbitrary RDF semantics, named graphs, datatype-aware inference, OWL reasoning or SPARQL. Relate is the embedded property-graph engine; the ontology and policies are our application model.
+- The central inventory uses REC + Brick with a small IT extension. An optional Redfish snapshot adapter enriches known assets through explicit identity mappings; no live Redfish service is connected. See [the ontology profile](docs/ontology.md).
 - Demo rights are server-owned explicit allowlists; the rack-revocation UI and task-assignment API exercise them. There is no general policy editor, identity-provider integration, MDM, device-bound key storage or encrypted local database in this prototype.
 - Login shortcuts are public demo identities. Do not expose the demo publicly with private inventory. A production deployment needs real identity, device controls, audit retention and a reviewed policy model.
 - Checks and work orders are seeded for the demonstration. No work-order authoring UI, camera evidence, background sync, physical door/rack control or automatic inventory edits are included.

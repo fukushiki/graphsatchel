@@ -49,6 +49,8 @@ The hash detects transfer corruption; it is not a digital signature or an author
 
 ## RDF → local property graph
 
+The central inventory uses REC space types/containment, Brick rack types/component relationships and a small IT extension. `backend/ontology.py` explicitly projects these into the version-1 application vocabulary before scoping. The optional Redfish JSON snapshot adapter returns a candidate central RDF graph; it does not bypass policy or change issued packages. See [the ontology profile](ontology.md) for the mapping, provenance boundary and limitations.
+
 - `rdf:type` becomes `Resource.kind`; `rdfs:label` becomes `Resource.name`.
 - The complete resource URI is preserved as `Resource.uri`. The stable fixture key is `Resource.key`.
 - Supported literal fields are stored as a JSON property bag; this demo uses string presentation.
