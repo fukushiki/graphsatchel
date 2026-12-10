@@ -1,0 +1,297 @@
+{
+  "title": "GraphSatchel / Carry the job. Return the evidence.",
+  "fps": 30,
+  "totalFrames": 3536,
+  "scenes": [
+    {
+      "id": "facility",
+      "title": "Before the server refresh",
+      "actor": "morgan",
+      "chapter": "01 / THE ASSIGNED JOB",
+      "visual": "facility",
+      "lines": [
+        "ここは、複数のお客様のサーバールームがある、ハーバー・データセンター。",
+        "施設管理者のモーガンは、交換前の点検を準備しています。"
+      ],
+      "start": 0,
+      "frames": 360,
+      "cues": [
+        {
+          "text": "ここは、複数のお客様のサーバールームがある、ハーバー・データセンター。",
+          "file": "v8-audio/dd09784f172adaf48f7a5084d3d0f04b83529967fbbc65a648aede03936266aa.wav",
+          "start": 10,
+          "frames": 165
+        },
+        {
+          "text": "施設管理者のモーガンは、交換前の点検を準備しています。",
+          "file": "v8-audio/ea6cd9b0d285213e80a66d15daac08f08e8c8d2ee46c1dab258ff0fdd46c85ec.wav",
+          "start": 182,
+          "frames": 161
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "One job. The right knowledge.",
+      "actor": "morgan",
+      "chapter": "01 / THE ASSIGNED JOB",
+      "visual": "scope",
+      "lines": [
+        "担当はアレックス。作業票と権限から、持ち出す情報を選びます。",
+        "施設全体の５０件から、この点検に必要な１５件へ。"
+      ],
+      "start": 360,
+      "frames": 371,
+      "cues": [
+        {
+          "text": "担当はアレックス。作業票と権限から、持ち出す情報を選びます。",
+          "file": "v8-audio/0ff1af63f42cee77b18943f3317eed341722bad12d9034ae754c53731baa3d78.wav",
+          "start": 10,
+          "frames": 173
+        },
+        {
+          "text": "施設全体の５０件から、この点検に必要な１５件へ。",
+          "file": "v8-audio/1250e50cc76d33ae09218aeeb182df0cb5bd1734f75d1fccc3d809cd92e04525.wav",
+          "start": 190,
+          "frames": 164
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "title": "Carry the relationships, too",
+      "actor": "alex",
+      "chapter": "01 / THE ASSIGNED JOB",
+      "visual": "meaning",
+      "lines": [
+        "機器の一覧だけでなく、場所、ポート、配線の関係も持ち出します。",
+        "このオントロジーが、現場で調べるための知識になります。"
+      ],
+      "start": 731,
+      "frames": 343,
+      "cues": [
+        {
+          "text": "機器の一覧だけでなく、場所、ポート、配線の関係も持ち出します。",
+          "file": "v8-audio/dc1878e29b432fe849d36de86205db1da2979684d568b188b5089714b2fb1528.wav",
+          "start": 10,
+          "frames": 176
+        },
+        {
+          "text": "このオントロジーが、現場で調べるための知識になります。",
+          "file": "v8-audio/8b369f39f7622d0b84ee3d22d10ae0147602997dc5de17963d8607a127bebd92.wav",
+          "start": 193,
+          "frames": 133
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "title": "Ready means it reopens",
+      "actor": "alex",
+      "chapter": "02 / VERIFIED LOCAL SAVE",
+      "visual": "ready",
+      "lines": [
+        "Relateに保存し、閉じて、もう一度開く。",
+        "端末で読み戻せて、初めてオフラインの準備完了です。"
+      ],
+      "start": 1074,
+      "frames": 290,
+      "cues": [
+        {
+          "text": "Relateに保存し、閉じて、もう一度開く。",
+          "file": "v8-audio/a064d80002a6e6f093649aff231ec5e9f2d9bcf370dfc7ec9fd940275ac3f4a2.wav",
+          "start": 10,
+          "frames": 110
+        },
+        {
+          "text": "端末で読み戻せて、初めてオフラインの準備完了です。",
+          "file": "v8-audio/aa47aba623cd3fed71c94472cbda7a9c3007c142e314c4f2ed4ba97aae7b5a2c.wav",
+          "start": 127,
+          "frames": 146
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "title": "S-12 / Rack R12 / 12–13U",
+      "actor": "alex",
+      "chapter": "03 / INSPECT OFFLINE",
+      "visual": "arrive",
+      "lines": [
+        "２階、ラックＲ１２へ。Ｓ１２の搭載位置は、１２Ｕと１３Ｕです。"
+      ],
+      "start": 1364,
+      "frames": 217,
+      "cues": [
+        {
+          "text": "２階、ラックＲ１２へ。Ｓ１２の搭載位置は、１２Ｕと１３Ｕです。",
+          "file": "v8-audio/00c666e4a3c67e43ff8c7eca3ed38448dee2e55e4571646866410ee749c919a3.wav",
+          "start": 10,
+          "frames": 190
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "title": "The server stops. The graph stays.",
+      "actor": "alex",
+      "chapter": "03 / INSPECT OFFLINE",
+      "visual": "offline",
+      "lines": [
+        "ここで、アプリのサーバーを停止して開き直します。",
+        "それでもRelateは、端末内のグラフを検索できます。"
+      ],
+      "start": 1581,
+      "frames": 294,
+      "cues": [
+        {
+          "text": "ここで、アプリのサーバーを停止して開き直します。",
+          "file": "v8-audio/404287748de45ea14a74370898ec04df384bc4489a9561423f7e55caf7db7a29.wav",
+          "start": 10,
+          "frames": 124
+        },
+        {
+          "text": "それでもRelateは、端末内のグラフを検索できます。",
+          "file": "v8-audio/eef8f8d4853739ed2e20249acc1f6e0760efa2067e579d41715cc57f7bf94a2e.wav",
+          "start": 141,
+          "frames": 136
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "title": "Follow the evidence to the port",
+      "actor": "alex",
+      "chapter": "03 / INSPECT OFFLINE",
+      "visual": "trace",
+      "lines": [
+        "台帳では、ＮＩＣ１からケーブルＣ８を通り、Ｐ３のポート７へ。",
+        "この接続関係を、現物と照合します。"
+      ],
+      "start": 1875,
+      "frames": 318,
+      "cues": [
+        {
+          "text": "台帳では、ＮＩＣ１からケーブルＣ８を通り、Ｐ３のポート７へ。",
+          "file": "v8-audio/f798db77dcadf7304dbfc364b0e124c6681e2088e388c6feb2bb7c6d04bbdf89.wav",
+          "start": 10,
+          "frames": 170
+        },
+        {
+          "text": "この接続関係を、現物と照合します。",
+          "file": "v8-audio/840eaba54508a7dd1e401d963a7e2104b12bff6bdc4fb799767b4943f160daf5.wav",
+          "start": 187,
+          "frames": 114
+        }
+      ]
+    },
+    {
+      "id": "discover",
+      "title": "The cable says C-18",
+      "actor": "alex",
+      "chapter": "04 / FIND THE MISMATCH",
+      "visual": "discover",
+      "lines": [
+        "デモのケーブルラベルは、Ｃ１８。台帳のＣ８と違います。",
+        "接続先を確認し、不一致を証拠として記録します。"
+      ],
+      "start": 2193,
+      "frames": 336,
+      "cues": [
+        {
+          "text": "デモのケーブルラベルは、Ｃ１８。台帳のＣ８と違います。",
+          "file": "v8-audio/352298533d8bdb8d0be056ea2e90c24d8aba5f0ff4eb7d27781b1e3335b21bfd.wav",
+          "start": 10,
+          "frames": 160
+        },
+        {
+          "text": "接続先を確認し、不一致を証拠として記録します。",
+          "file": "v8-audio/01ae67a7c35f6d157861f36da1c2f1a2418d3b2ad52be6326816936388da4d0b.wav",
+          "start": 177,
+          "frames": 142
+        }
+      ]
+    },
+    {
+      "id": "outbox",
+      "title": "Saved offline. Pending receipt.",
+      "actor": "alex",
+      "chapter": "04 / FIND THE MISMATCH",
+      "visual": "outbox",
+      "lines": [
+        "通信できなくても、観測結果は端末に残ります。",
+        "サーバーの受領確認が届くまで、送信待ちから消しません。"
+      ],
+      "start": 2529,
+      "frames": 329,
+      "cues": [
+        {
+          "text": "通信できなくても、観測結果は端末に残ります。",
+          "file": "v8-audio/67a84d2b48f850cb9510c1fb8351fcd59dbf4db0d6f76e83dbd10c4de9401cf0.wav",
+          "start": 10,
+          "frames": 146
+        },
+        {
+          "text": "サーバーの受領確認が届くまで、送信待ちから消しません。",
+          "file": "v8-audio/d8732a39d3c027d9af4932bfbb35266049ee39cb9c4e12f7ae032bfd3ea20936.wav",
+          "start": 163,
+          "frames": 149
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "title": "The evidence comes back to Morgan",
+      "actor": "morgan",
+      "chapter": "05 / ACKNOWLEDGED RETURN",
+      "visual": "receipt",
+      "lines": [
+        "再接続して同期すると、モーガンに同じ不一致が届きます。",
+        "元の台帳は書き換えず、管理者が証拠を確認します。"
+      ],
+      "start": 2858,
+      "frames": 329,
+      "cues": [
+        {
+          "text": "再接続して同期すると、モーガンに同じ不一致が届きます。",
+          "file": "v8-audio/98c96293f684c20afb8a3d63f01d03bc7cd11f2ff18e50205ead801ddc4a9aa1.wav",
+          "start": 10,
+          "frames": 149
+        },
+        {
+          "text": "元の台帳は書き換えず、管理者が証拠を確認します。",
+          "file": "v8-audio/515fdaa684e64780588f811ee3da5329028ec152ad46755719f0830d3b22d4e3.wav",
+          "start": 166,
+          "frames": 146
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "GraphSatchel",
+      "actor": "morgan",
+      "chapter": "05 / ACKNOWLEDGED RETURN",
+      "visual": "closing",
+      "lines": [
+        "必要な知識を持ち運び、通信なしで点検を続ける。",
+        "グラフサッチェルは、Relateで設備のつながりを現場へ。"
+      ],
+      "start": 3187,
+      "frames": 349,
+      "cues": [
+        {
+          "text": "必要な知識を持ち運び、通信なしで点検を続ける。",
+          "file": "v8-audio/e4353c96c84462bd7938cf30e657afca0a7ff2f38036d82282d4de3a58f9d9b9.wav",
+          "start": 10,
+          "frames": 156
+        },
+        {
+          "text": "グラフサッチェルは、Relateで設備のつながりを現場へ。",
+          "file": "v8-audio/582b0128ae4ca9e547fc92952437af01e53d3bec0fd337cc62dbdf515f6e1b9b.wav",
+          "start": 173,
+          "frames": 129
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "origin": "http://localhost:3011",
+  "freshArchive": true,
+  "freshVenv": true,
+  "freshFrontendDependencies": true,
+  "physicalIPad": false,
+  "actualRelateCloseReopenReadback": true,
+  "offlineReload": true,
+  "savedOffline": 5,
+  "directGraphQueryOffline": true,
+  "receipts": 5,
+  "pendingAfterSync": 0,
+  "managerResults": 5,
+  "pairedPagesAndMedia": true,
+  "licenseServed": true,
+  "completedAt": "2026-12-10T15:32:12.074Z",
+  "automatedTests": {
+    "backend": 16,
+    "frontend": 16
+  },
+  "sourceDelivery": "Clean source ZIP; setup, page regeneration, tests, build and submission check passed in a new directory.",
+  "thumbnail": {
+    "width": 1200,
+    "height": 800,
+    "bytes": 327443,
+    "sha256": "333846a404719644a2e7eb0ec17937f1afb4c8901b294d5a8385281e667f2c21"
+  },
+  "ci": "Workflow added; remote execution not claimed.",
+  "docker": "Not tested.",
+  "finalSourceCheck": "Final 328-file ZIP installed with the resolved Python lock in a second fresh directory; setup, page generation, 32 tests, build and source check passed.",
+  "runtimeNpmAudit": {
+    "reportedVulnerabilities": 0,
+    "scope": "frontend npm audit --omit=dev on 2026-12-11"
+  }
+}

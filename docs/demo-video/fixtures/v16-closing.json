@@ -1,0 +1,29 @@
+{
+  "id": "closing",
+  "title": "GraphSatchel",
+  "actor": "alex",
+  "chapter": "",
+  "visual": "closing",
+  "lines": [
+    "必要な設備の知識を、現場へ。",
+    "GraphSatchelなら、そのつながりごと、どこへでも持ち歩けます。"
+  ],
+  "audio": "v16-audio/2159fb672ca435faf34a3ef3e7d865bb21f15837d38bef0fad12fb3cca7531c6.wav",
+  "audioStart": 9,
+  "audioFrames": 229,
+  "frames": 241,
+  "cues": [
+    {
+      "text": "必要な設備の知識を、現場へ。",
+      "start": 13,
+      "frames": 79
+    },
+    {
+      "text": "GraphSatchelなら、そのつながりごと、どこへでも持ち歩けます。",
+      "start": 92,
+      "frames": 146
+    }
+  ],
+  "start": 3140,
+  "seconds": 8.033333333333333
+}

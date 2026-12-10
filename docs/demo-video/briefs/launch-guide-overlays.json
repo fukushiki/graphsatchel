@@ -1,0 +1,405 @@
+{
+  "chaptersJa": {
+    "alex": [
+      "Alexで始める",
+      "通信できるうちに準備",
+      "通信を切って開き直す",
+      "資産タグを確認",
+      "シリアル番号を確認",
+      "ラックの搭載位置を確認",
+      "アップリンクAをたどる",
+      "アップリンクBをたどる",
+      "持ち出したグラフを参照",
+      "結果を同期して持ち帰る",
+      "最初からやり直す"
+    ],
+    "manager": [
+      "管理者の3ステップ",
+      "Alexの持ち出し範囲を確認",
+      "切り出したTTLを見る",
+      "作業者への受け渡し",
+      "端末への保存完了を確認",
+      "実際に持ち出した範囲を見る",
+      "戻ってきた結果を読む"
+    ]
+  },
+  "results": {
+    "a-entry": {
+      "valueEn": "WO-1042 · Server S-12",
+      "valueJa": "作業指示 WO-1042",
+      "pointsEn": [
+        "Alex’s assigned work is visible.",
+        "Prepare before you disconnect."
+      ],
+      "pointsJa": [
+        "Alexの担当サーバーS-12が見える。",
+        "オフラインにする前に準備する。"
+      ],
+      "actionJa": "Alexのデモを始める"
+    },
+    "a-task": {
+      "valueEn": "5 inspection checks",
+      "valueJa": "確認するのは5項目",
+      "pointsEn": [
+        "Tag, serial, position, two uplinks.",
+        "One assigned server."
+      ],
+      "pointsJa": [
+        "タグ・シリアル・搭載位置・配線2本。",
+        "対象は担当サーバー1台。"
+      ],
+      "actionJa": "作業指示を開く"
+    },
+    "a-prepare": {
+      "valueEn": "Local graph verified",
+      "valueJa": "保存したグラフを再確認済み",
+      "pointsEn": [
+        "15 resources · 16 relationships.",
+        "Saved graph reopened on this device."
+      ],
+      "pointsJa": [
+        "15設備リソース・16の関係。",
+        "端末で開き直し、読み出せている。"
+      ],
+      "actionJa": "オフライン用に準備する"
+    },
+    "a-offline": {
+      "valueEn": "Inspection opens offline",
+      "valueJa": "通信なしで点検を再開",
+      "pointsEn": [
+        "Local graph verified after reload.",
+        "Keep using this browser and origin."
+      ],
+      "pointsJa": [
+        "再読み込み後も保存済みグラフを参照。",
+        "同じブラウザー・URLを使う。"
+      ],
+      "actionJa": "通信を切って開き直す"
+    },
+    "a-tag": {
+      "valueEn": "INV-S-12",
+      "valueJa": "資産タグ INV-S-12",
+      "pointsEn": [
+        "This is the saved reference.",
+        "Compare with the physical label."
+      ],
+      "pointsJa": [
+        "これは保存済み台帳の参照値。",
+        "実機のラベルと照合する。"
+      ],
+      "actionJa": "資産タグを拡大する"
+    },
+    "a-tag-save": {
+      "valueEn": "1 / 5 saved locally",
+      "valueJa": "1 / 5 を端末に保存",
+      "pointsEn": [
+        "Asset-tag evidence stays on device.",
+        "The serial check opens next."
+      ],
+      "pointsJa": [
+        "タグの確認結果が端末に残る。",
+        "次はシリアル番号の確認。"
+      ],
+      "actionJa": "判定を選び、保存する"
+    },
+    "a-serial": {
+      "valueEn": "AX-012",
+      "valueJa": "シリアル AX-012",
+      "pointsEn": [
+        "Server S-12 · Atlas R740.",
+        "Compare before choosing a verdict."
+      ],
+      "pointsJa": [
+        "サーバーS-12・Atlas R740。",
+        "参照値と実機を照合して判定。"
+      ],
+      "actionJa": "識別用の銘板を引き出す"
+    },
+    "a-serial-save": {
+      "valueEn": "2 / 5 saved locally",
+      "valueJa": "2 / 5 を端末に保存",
+      "pointsEn": [
+        "Field evidence is recorded separately.",
+        "Next: rack position."
+      ],
+      "pointsJa": [
+        "現場の確認結果を台帳とは別に記録。",
+        "次はラックの搭載位置。"
+      ],
+      "actionJa": "シリアルの確認結果を保存"
+    },
+    "a-position": {
+      "valueEn": "Rack R12 · 12–13U",
+      "valueJa": "ラック R12 の12〜13U",
+      "pointsEn": [
+        "Highlight comes from the saved graph.",
+        "Compare the physical rack markings."
+      ],
+      "pointsJa": [
+        "保存済みの搭載範囲が光る。",
+        "実機ラックの目盛りと照合。"
+      ],
+      "actionJa": "保存済みの搭載位置を光らせる"
+    },
+    "a-position-save": {
+      "valueEn": "3 / 5 saved locally",
+      "valueJa": "3 / 5 を端末に保存",
+      "pointsEn": [
+        "Position evidence is kept.",
+        "Next: Trace uplink A."
+      ],
+      "pointsJa": [
+        "搭載位置の確認結果が残る。",
+        "次はアップリンクA。"
+      ],
+      "actionJa": "搭載位置の結果を保存"
+    },
+    "a-cable-a-read": {
+      "valueEn": "NIC 1 · C-8",
+      "valueJa": "NIC 1 とケーブル C-8",
+      "pointsEn": [
+        "Read the server-side cable tag.",
+        "Fictional demo equipment."
+      ],
+      "pointsJa": [
+        "サーバー側のタグを読む。",
+        "架空の機器を使ったデモ。"
+      ],
+      "actionJa": "NIC 1を選び、タグをめくる"
+    },
+    "a-cable-a-join": {
+      "valueEn": "NIC 1 → C-8 → Port 7",
+      "valueJa": "NIC 1 → C-8 → Port 7",
+      "pointsEn": [
+        "Saved label and endpoints match.",
+        "Remote port is reference only."
+      ],
+      "pointsJa": [
+        "台帳のラベル・端点と一致。",
+        "離れたポートは参照情報。"
+      ],
+      "actionJa": "ケーブル端をPort 7へ"
+    },
+    "a-cable-a-save": {
+      "valueEn": "4 / 5 saved locally",
+      "valueJa": "4 / 5 を端末に保存",
+      "pointsEn": [
+        "Demo simulation is explicitly labeled.",
+        "Save before continuing to uplink B."
+      ],
+      "pointsJa": [
+        "シミュレーションの証跡と明記。",
+        "保存してアップリンクBへ。"
+      ],
+      "actionJa": "フォームへ反映して保存"
+    },
+    "a-cable-b-read": {
+      "valueEn": "NIC 2 · C-10",
+      "valueJa": "NIC 2 とケーブル C-10",
+      "pointsEn": [
+        "A separate check with a blue cable.",
+        "Read its own tag."
+      ],
+      "pointsJa": [
+        "青いケーブルを別項目として確認。",
+        "こちらのタグはC-10。"
+      ],
+      "actionJa": "NIC 2の青いタグを読む"
+    },
+    "a-cable-b-join": {
+      "valueEn": "NIC 2 → C-10 → Port 8",
+      "valueJa": "NIC 2 → C-10 → Port 8",
+      "pointsEn": [
+        "Patch panel P-3 · Port 8.",
+        "Destination remains context only."
+      ],
+      "pointsJa": [
+        "接続先はパッチパネルP-3のPort 8。",
+        "接続先は参照情報として扱う。"
+      ],
+      "actionJa": "ケーブル端をPort 8へ"
+    },
+    "a-cable-b-save": {
+      "valueEn": "5 / 5 saved locally",
+      "valueJa": "5 / 5 を端末に保存",
+      "pointsEn": [
+        "All five checks are on this device.",
+        "Sync to return them to Morgan."
+      ],
+      "pointsJa": [
+        "全項目を端末へ記録できた。",
+        "管理者へ返すには同期する。"
+      ],
+      "actionJa": "最後の確認結果を保存"
+    },
+    "a-graph": {
+      "valueEn": "One graph, two views",
+      "valueJa": "同じグラフを2つの視点で",
+      "pointsEn": [
+        "Hierarchy: where equipment belongs.",
+        "Network: how equipment connects."
+      ],
+      "pointsJa": [
+        "階層図：どこに属するか。",
+        "接続図：何につながるか。"
+      ],
+      "actionJa": "ローカルグラフを拡大する"
+    },
+    "a-query": {
+      "valueEn": "Answer + supporting links",
+      "valueJa": "回答と根拠の関係が見える",
+      "pointsEn": [
+        "Direct query on the saved graph.",
+        "Works without loading an LLM."
+      ],
+      "pointsJa": [
+        "保存済みのグラフへ直接問い合わせ。",
+        "言語モデルの準備なしで使える。"
+      ],
+      "actionJa": "接続先をグラフに質問する"
+    },
+    "a-outbox": {
+      "valueEn": "5 pending observations",
+      "valueJa": "5件の結果が送信待ち",
+      "pointsEn": [
+        "Saved on this device.",
+        "Awaiting server receipts."
+      ],
+      "pointsJa": [
+        "確認結果は端末に保存済み。",
+        "まだサーバーの受領確認前。"
+      ],
+      "actionJa": "送信待ちを確認する"
+    },
+    "a-sync": {
+      "valueEn": "0 pending · 5 receipts",
+      "valueJa": "送信待ち0件・受領5件",
+      "pointsEn": [
+        "Server acknowledged all five events.",
+        "Morgan can read the findings."
+      ],
+      "pointsJa": [
+        "サーバーが5件を受け取った。",
+        "管理者が結果を読める。"
+      ],
+      "actionJa": "再接続して結果を同期"
+    },
+    "a-restart": {
+      "valueEn": "0 / 5 · Fresh attempt",
+      "valueJa": "0 / 5 からやり直せる",
+      "pointsEn": [
+        "Previous observations and receipts kept.",
+        "Start again at the asset tag."
+      ],
+      "pointsJa": [
+        "過去の記録と受領確認は残る。",
+        "資産タグから再び試せる。"
+      ],
+      "actionJa": "デモを最初からやり直す"
+    },
+    "m-entry": {
+      "valueEn": "Morgan · Facility overview",
+      "valueJa": "Morganの管理者画面",
+      "pointsEn": [
+        "See the visit from the manager’s side.",
+        "Start with the three workflow cards."
+      ],
+      "pointsJa": [
+        "作業者へ渡す情報と戻る結果を見る。",
+        "3つの操作カードから始める。"
+      ],
+      "actionJa": "Morganで管理者画面へ"
+    },
+    "m-overview": {
+      "valueEn": "Scope → Saved copy → Results",
+      "valueJa": "範囲 → 保存確認 → 結果",
+      "pointsEn": [
+        "Check the context before the visit.",
+        "Read the evidence after sync."
+      ],
+      "pointsJa": [
+        "作業前に持ち出す範囲を確認。",
+        "同期後に戻ってきた結果を読む。"
+      ],
+      "actionJa": "管理者の3ステップ"
+    },
+    "m-scope": {
+      "valueEn": "15 of 50 resources",
+      "valueJa": "施設50のうち、持ち出すのは15",
+      "pointsEn": [
+        "Scope follows work order + permissions.",
+        "Assigned target and permitted context."
+      ],
+      "pointsJa": [
+        "作業指示と権限で範囲を決める。",
+        "対象設備と許可された関係だけ。"
+      ],
+      "actionJa": "Alexの持ち出し範囲を見る"
+    },
+    "m-ttl": {
+      "valueEn": "Task-scoped Turtle (.ttl)",
+      "valueJa": "作業範囲のTurtle出力",
+      "pointsEn": [
+        "Equipment relationships are preserved.",
+        "This is still a preview."
+      ],
+      "pointsJa": [
+        "設備同士の関係を保って出力。",
+        "この段階はまだプレビュー。"
+      ],
+      "actionJa": "切り出したTTLを確認"
+    },
+    "m-awaiting-copy": {
+      "valueEn": "Technician preparation next",
+      "valueJa": "次は、作業者が端末へ保存",
+      "pointsEn": [
+        "Alex selects Prepare for offline use.",
+        "Refresh the issued-copy list afterward."
+      ],
+      "pointsJa": [
+        "Alexが端末でオフライン準備を実行。",
+        "準備後に発行済みコピーを更新。"
+      ],
+      "actionJa": "端末への受け渡しを確認"
+    },
+    "m-copy": {
+      "valueEn": "Device save confirmed",
+      "valueJa": "端末への保存完了を確認",
+      "pointsEn": [
+        "Alex · WO-1042 · 15 resources.",
+        "Device reported successful readback."
+      ],
+      "pointsJa": [
+        "Alex・WO-1042・15設備リソース。",
+        "端末から読み出し成功の報告あり。"
+      ],
+      "actionJa": "Alexの発行済みコピーを選ぶ"
+    },
+    "m-carried": {
+      "valueEn": "15 included · 35 outside",
+      "valueJa": "含まれる15／範囲外35",
+      "pointsEn": [
+        "Focus on the actual issued context.",
+        "Historical properties and scope reasons."
+      ],
+      "pointsJa": [
+        "実際に発行した範囲へ絞れる。",
+        "発行時の値と、含めた理由を確認。"
+      ],
+      "actionJa": "持ち出した範囲だけ表示"
+    },
+    "m-results": {
+      "valueEn": "5 observations received",
+      "valueJa": "5件の確認結果を受領",
+      "pointsEn": [
+        "Read the values, verdicts and notes.",
+        "Cable simulation evidence is labeled."
+      ],
+      "pointsJa": [
+        "現場の値・判定・メモを読む。",
+        "配線デモはシミュレーションと明記。"
+      ],
+      "actionJa": "戻ってきた確認結果を読む"
+    }
+  }
+}

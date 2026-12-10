@@ -1,0 +1,300 @@
+{
+  "title": "GraphSatchel — Equipment knowledge, connections intact",
+  "fps": 30,
+  "totalFrames": 2901,
+  "scenes": [
+    {
+      "id": "opening",
+      "title": "GraphSatchel",
+      "actor": "",
+      "chapter": "",
+      "visual": "opening",
+      "start": 0,
+      "frames": 90,
+      "seconds": 3,
+      "cues": []
+    },
+    {
+      "id": "assignment",
+      "title": "Bring the right equipment knowledge to the field",
+      "actor": "morgan",
+      "chapter": "01 / What travels with the technician",
+      "visual": "assignment",
+      "lines": [
+        "Morgan, the manager, asks Alex to inspect a server.",
+        "Alex needs the right equipment knowledge in a disconnected work area."
+      ],
+      "start": 90,
+      "audio": "en-v2-audio/e9efd77d7a424eba9e082d61f10fff8862d597720c11831e5afece5bbc9006eb.wav",
+      "audioStart": 9,
+      "audioFrames": 225,
+      "frames": 240,
+      "cues": [
+        {
+          "text": "Morgan, the manager, asks Alex to inspect a server.",
+          "start": 10,
+          "frames": 108
+        },
+        {
+          "text": "Alex needs the right equipment knowledge in a disconnected work area.",
+          "start": 118,
+          "frames": 116
+        }
+      ]
+    },
+    {
+      "id": "why-offline",
+      "title": "Keep inspecting, even without a connection",
+      "actor": "alex",
+      "chapter": "01 / Why offline matters",
+      "visual": "why-offline",
+      "lines": [
+        "In this facility, wireless communication is not allowed in the work area.",
+        "Alex cannot reach the central system to look up a connection.",
+        "Carrying the equipment model means checking on site, without walking back to get online."
+      ],
+      "start": 330,
+      "audio": "en-v2-audio/57dfff659a49fb968a8f3bacfbee332c45f78c133e8b3a245200c240b05805d2.wav",
+      "audioStart": 9,
+      "audioFrames": 371,
+      "frames": 386,
+      "cues": [
+        {
+          "text": "In this facility, wireless communication is not allowed in the work area.",
+          "start": 10,
+          "frames": 116
+        },
+        {
+          "text": "Alex cannot reach the central system to look up a connection.",
+          "start": 126,
+          "frames": 107
+        },
+        {
+          "text": "Carrying the equipment model means checking on site, without walking back to get online.",
+          "start": 233,
+          "frames": 147
+        }
+      ]
+    },
+    {
+      "id": "ontology",
+      "title": "Start with the manager’s equipment ontology",
+      "actor": "morgan",
+      "chapter": "02 / From the whole facility to one job",
+      "visual": "ontology",
+      "lines": [
+        "The source is the manager's equipment ontology: a model of the whole facility.",
+        "It describes equipment types, properties, and relationships, including location, components, and connections.",
+        "But looking at everything, which part does this job actually need?",
+        "Alex carries only a relevant part of this whole."
+      ],
+      "start": 716,
+      "audio": "en-v2-audio/c7ed38cc659cdc97b79028fc01ba88cad504ca54a43ecc125004291d48195f6e.wav",
+      "audioStart": 9,
+      "audioFrames": 542,
+      "frames": 557,
+      "cues": [
+        {
+          "text": "The source is the manager's equipment ontology: a model of the whole facility.",
+          "start": 10,
+          "frames": 123
+        },
+        {
+          "text": "It describes equipment types, properties, and relationships, including location, components, and connections.",
+          "start": 133,
+          "frames": 214
+        },
+        {
+          "text": "But looking at everything, which part does this job actually need?",
+          "start": 347,
+          "frames": 114
+        },
+        {
+          "text": "Alex carries only a relevant part of this whole.",
+          "start": 461,
+          "frames": 90
+        }
+      ]
+    },
+    {
+      "id": "slice",
+      "title": "Extract the assigned equipment and its relationships",
+      "actor": "morgan",
+      "chapter": "02 / A task-scoped, authorized subset",
+      "visual": "slice",
+      "lines": [
+        "For this job, GraphSatchel extracts the assigned server, its location, ports, cables, and connection context.",
+        "The scope is determined by the work order and permissions, with the relationships kept intact."
+      ],
+      "start": 1273,
+      "audio": "en-v2-audio/53cc65c39f19477f58289cc17a28af9be5bd06a6f2ab1806f7bd28a6764746e1.wav",
+      "audioStart": 9,
+      "audioFrames": 371,
+      "frames": 386,
+      "cues": [
+        {
+          "text": "For this job, GraphSatchel extracts the assigned server, its location, ports, cables, and connection context.",
+          "start": 10,
+          "frames": 216
+        },
+        {
+          "text": "The scope is determined by the work order and permissions, with the relationships kept intact.",
+          "start": 226,
+          "frames": 154
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "title": "Save in Relate. Read locally.",
+      "actor": "alex",
+      "chapter": "03 / Equipment knowledge on the device",
+      "visual": "local",
+      "lines": [
+        "That scoped equipment model is saved in Relate on Alex's device.",
+        "Even without a network, Alex can read the equipment information and follow its relationships locally."
+      ],
+      "start": 1659,
+      "audio": "en-v2-audio/b7ee287fc101e2c4755f658099a249049f77d0410441975d928c4efa041d145c.wav",
+      "audioStart": 9,
+      "audioFrames": 268,
+      "frames": 283,
+      "cues": [
+        {
+          "text": "That scoped equipment model is saved in Relate on Alex's device.",
+          "start": 10,
+          "frames": 100
+        },
+        {
+          "text": "Even without a network, Alex can read the equipment information and follow its relationships locally.",
+          "start": 110,
+          "frames": 167
+        }
+      ]
+    },
+    {
+      "id": "locate",
+      "title": "Which rack? Which position?",
+      "actor": "alex",
+      "chapter": "04 / Follow the saved relationships",
+      "visual": "locate",
+      "lines": [
+        "Where is this server installed?",
+        "Follow the location relationships to find its rack and rack position."
+      ],
+      "start": 1942,
+      "audio": "en-v2-audio/7f12457e1d8cc8222c3ec90b26f71f3b4fd5e87cd0932c6a93566b2dd00a6c11.wav",
+      "audioStart": 9,
+      "audioFrames": 171,
+      "frames": 186,
+      "cues": [
+        {
+          "text": "Where is this server installed?",
+          "start": 10,
+          "frames": 48
+        },
+        {
+          "text": "Follow the location relationships to find its rack and rack position.",
+          "start": 58,
+          "frames": 122
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "title": "Where does the other end of this cable go?",
+      "actor": "alex",
+      "chapter": "04 / Follow the saved relationships",
+      "visual": "trace",
+      "lines": [
+        "Where does this cable lead?",
+        "Follow the server's port, then the cable.",
+        "Find the patch panel and its port, using only the device."
+      ],
+      "start": 2128,
+      "audio": "en-v2-audio/44e0abaee4c15878ff8cd07dea47784c3d9edfc0e8b6420d7f3cc61f1e4b9a7d.wav",
+      "audioStart": 9,
+      "audioFrames": 238,
+      "frames": 253,
+      "cues": [
+        {
+          "text": "Where does this cable lead?",
+          "start": 10,
+          "frames": 42
+        },
+        {
+          "text": "Follow the server's port, then the cable.",
+          "start": 52,
+          "frames": 83
+        },
+        {
+          "text": "Find the patch panel and its port, using only the device.",
+          "start": 135,
+          "frames": 112
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "title": "The same equipment relationships, available locally",
+      "actor": "alex",
+      "chapter": "05 / From the model to the actual local graph",
+      "visual": "meaning",
+      "lines": [
+        "These ontology-based equipment relationships are read back from the local Relate engine.",
+        "The matching numbers and colors link the server, cable, and patch panel in the diagram to the actual local view."
+      ],
+      "start": 2381,
+      "audio": "en-v2-audio/2dade2007358351f534bdb05a4a3b55d7f6e61a7881762a7bdfb98839e2d81df.wav",
+      "audioStart": 9,
+      "audioFrames": 326,
+      "frames": 341,
+      "cues": [
+        {
+          "text": "These ontology-based equipment relationships are read back from the local Relate engine.",
+          "start": 10,
+          "frames": 131
+        },
+        {
+          "text": "The matching numbers and colors link the server, cable, and patch panel in the diagram to the actual local view.",
+          "start": 141,
+          "frames": 194
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "GraphSatchel",
+      "actor": "alex",
+      "chapter": "",
+      "visual": "closing",
+      "lines": [
+        "Bring equipment knowledge to the field.",
+        "With GraphSatchel, take its connections wherever you go."
+      ],
+      "start": 2722,
+      "audio": "en-v2-audio/f79cb71b855d72823e22a8f51f12f0643c9a12519c9684b6f109122449b8b5f0.wav",
+      "audioStart": 9,
+      "audioFrames": 164,
+      "frames": 179,
+      "cues": [
+        {
+          "text": "Bring equipment knowledge to the field.",
+          "start": 10,
+          "frames": 57
+        },
+        {
+          "text": "With GraphSatchel, take its connections wherever you go.",
+          "start": 67,
+          "frames": 106
+        }
+      ]
+    }
+  ],
+  "voice": "Matthew",
+  "gender": "Male",
+  "engine": "neural",
+  "language": "en-US",
+  "rate": 100,
+  "sourceStory": "Japanese v19 demo, localized to English"
+}

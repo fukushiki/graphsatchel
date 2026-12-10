@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GraphSatchel — 設備の知識を、現場へ。</title>
+    <meta
+      name="description"
+      content="設備オントロジーのうち、作業と権限に合う情報を現場へ。Relateでグラフを端末に保存し、通信できない場所でも関係をたどります。"
+    />
+    <link rel="icon" href="/graphsatchel-icon.png" />
+    <style>
+      :root {
+        --ink: #142338;
+        --muted: #5a6d80;
+        --blue: #205ce0;
+        --mint: #73e2c3;
+        --line: #dae3ec;
+        --paper: #f6f8fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.65 Inter,
+          ui-sans-serif,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #2d73ef;
+        outline-offset: 5px;
+      }
+      .skip {
+        position: absolute;
+        left: 12px;
+        top: -70px;
+        background: white;
+        padding: 12px;
+        z-index: 20;
+      }
+      .skip:focus {
+        top: 10px;
+      }
+      .wrap {
+        max-width: 1190px;
+        margin: auto;
+        padding: 0 32px;
+      }
+      .header {
+        position: sticky;
+        top: 0;
+        background: #f6f8fbf2;
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+        z-index: 10;
+      }
+      .header .wrap {
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        font-size: 21px;
+        font-weight: 750;
+        letter-spacing: -0.6px;
+      }
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+      .nav {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 27px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .nav a {
+        text-decoration: none;
+      }
+      .nav a:hover {
+        color: var(--blue);
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-decoration: none;
+        border-radius: 8px;
+        padding: 12px 19px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 650;
+        border: 1px solid var(--blue);
+      }
+      .button:hover {
+        background: #164ac0;
+        color: #fff;
+      }
+      .button.secondary {
+        background: transparent;
+        color: var(--ink);
+        border-color: #c9d5e2;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 2.3px;
+        text-transform: uppercase;
+        color: var(--blue);
+      }
+      .hero {
+        padding: 85px 0 65px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 48px;
+      }
+      .hero h1 {
+        font-size: clamp(44px, 5.3vw, 68px);
+        letter-spacing: -3.8px;
+        line-height: 1.05;
+        margin: 22px 0 25px;
+        font-weight: 750;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--blue);
+      }
+      .lead {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 490px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .micro {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 17px;
+      }
+      .graph-art {
+        background: #101f33;
+        border: 1px solid #263c55;
+        box-shadow: 0 28px 60px #17355a22;
+        border-radius: 20px;
+        overflow: hidden;
+        color: white;
+        transform: rotate(1deg);
+      }
+      .art-head {
+        display: flex;
+        justify-content: space-between;
+        padding: 22px 24px 0;
+        font-size: 10px;
+        letter-spacing: 1.6px;
+        color: #a8bfd4;
+      }
+      .art-head span:last-child {
+        color: var(--mint);
+      }
+      .graph-art svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .art-caption {
+        margin: 0;
+        padding: 0 24px 22px;
+        color: #a8bfd4;
+        font-size: 12px;
+      }
+      .art-caption strong {
+        color: var(--mint);
+        font-weight: 600;
+      }
+      .proof-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        margin-top: 65px;
+      }
+      .proof-strip div {
+        padding: 21px 24px;
+        border-right: 1px solid var(--line);
+      }
+      .proof-strip div:first-child {
+        padding-left: 0;
+      }
+      .proof-strip div:last-child {
+        border: 0;
+      }
+      .proof-strip strong {
+        display: block;
+        font-size: 14px;
+      }
+      .proof-strip span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      section {
+        padding: 72px 0;
+      }
+      .section-heading {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: end;
+        gap: 50px;
+        margin-bottom: 34px;
+      }
+      h2 {
+        font-size: clamp(29px, 3.2vw, 42px);
+        line-height: 1.16;
+        letter-spacing: -1.5px;
+        margin: 14px 0 0;
+      }
+      h3 {
+        letter-spacing: -0.35px;
+        font-size: 20px;
+        line-height: 1.35;
+        margin: 16px 0 10px;
+      }
+      p {
+        margin: 12px 0;
+      }
+      .section-heading p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .story-card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 32px;
+      }
+      .person {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #e9f0fc;
+        color: var(--blue);
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .person strong {
+        display: block;
+      }
+      .person small {
+        color: var(--muted);
+      }
+      .pill {
+        display: inline-block;
+        border: 1px solid #cfdae6;
+        border-radius: 30px;
+        padding: 3px 10px;
+        font-size: 11px;
+        color: #48617b;
+      }
+      .task {
+        margin: 23px 0 18px;
+        padding: 20px;
+        border-radius: 9px;
+        background: #f4f7fc;
+      }
+      .task small {
+        color: var(--blue);
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      .task h3 {
+        margin: 7px 0;
+      }
+      .task p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0 0;
+        display: grid;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .checklist li {
+        display: flex;
+        gap: 10px;
+      }
+      .checklist b {
+        color: #208265;
+      }
+      .story-card.restrictions {
+        background: #edf2f8;
+      }
+      .story-card.restrictions h3 {
+        font-size: 25px;
+        margin-top: 8px;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .workflow {
+        background: #102137;
+        color: #e8f0fa;
+      }
+      .workflow .eyebrow {
+        color: var(--mint);
+      }
+      .workflow .section-heading p {
+        color: #acc0d4;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .step {
+        padding: 26px;
+        border: 1px solid #33465d;
+        border-radius: 12px;
+        background: #182b43;
+      }
+      .step-num {
+        color: var(--mint);
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+      .step p {
+        color: #b9c9d9;
+        font-size: 14px;
+      }
+      .step .screen {
+        margin-top: 24px;
+        padding: 16px;
+        background: #0e1c2e;
+        border-radius: 8px;
+        font-size: 12px;
+        min-height: 140px;
+      }
+      .screen .tag {
+        font-size: 10px;
+        letter-spacing: 1px;
+        color: #92a9c2;
+      }
+      .screen strong {
+        display: block;
+        margin: 10px 0;
+        color: #edf6ff;
+      }
+      .screen .good {
+        color: var(--mint);
+      }
+      .screen .warn {
+        color: #ffc684;
+      }
+      .route {
+        color: #d1e1f2;
+        line-height: 2;
+      }
+      .ontology-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: start;
+      }
+      .ontology-copy p {
+        color: var(--muted);
+      }
+      .ontology-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        background: white;
+        border: 1px solid var(--line);
+      }
+      .ontology-table caption {
+        text-align: left;
+        padding: 0 0 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .ontology-table th,
+      .ontology-table td {
+        text-align: left;
+        padding: 15px 17px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      .ontology-table th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--muted);
+        background: #edf3fa;
+      }
+      .ontology-table code {
+        font-size: 12px;
+        color: #2051aa;
+      }
+      .quote {
+        border-left: 3px solid var(--blue);
+        padding: 7px 0 7px 22px;
+        margin: 28px 0;
+        font-size: 21px;
+        line-height: 1.45;
+        font-weight: 600;
+      }
+      .tech {
+        background: #fff;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .architecture {
+        display: grid;
+        grid-template-columns: 1fr 0.65fr 1.2fr;
+        gap: 20px;
+        align-items: stretch;
+      }
+      .arch-box {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 24px;
+        background: #f7f9fc;
+      }
+      .arch-box h3 {
+        font-size: 19px;
+      }
+      .arch-box p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .arch-box .eyebrow {
+        letter-spacing: 1.3px;
+        font-size: 10px;
+      }
+      .arch-box.device {
+        background: #eefaf6;
+        border-color: #b8e0d2;
+      }
+      .arch-box.transfer {
+        background: white;
+        border-style: dashed;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+      .transfer .arrow {
+        font-size: 26px;
+        color: var(--blue);
+      }
+      .store {
+        margin-top: 12px;
+        background: white;
+        border: 1px solid #d7e4e2;
+        border-radius: 7px;
+        padding: 13px;
+        font-size: 12px;
+      }
+      .store strong {
+        display: block;
+        font-size: 13px;
+      }
+      .store span {
+        color: var(--muted);
+      }
+      .return-path {
+        padding: 14px 20px;
+        margin-top: 16px;
+        background: #f1f5fb;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        font-size: 13px;
+        color: #45617b;
+      }
+      .return-path b {
+        color: var(--blue);
+      }
+      .relate-proof {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        margin-top: 40px;
+      }
+      .relate-proof h3 {
+        font-size: 24px;
+      }
+      .relate-proof p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      pre {
+        padding: 22px;
+        background: #102137;
+        color: #d0e6f6;
+        border-radius: 10px;
+        font:
+          12px/1.9 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+        overflow: auto;
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .code-label {
+        display: block;
+        color: var(--mint);
+        margin-bottom: 14px;
+        font:
+          10px/1.4 ui-sans-serif,
+          sans-serif;
+        letter-spacing: 1.8px;
+      }
+      .demo-band {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 55px;
+      }
+      .demo-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        counter-reset: demo;
+        display: grid;
+        gap: 22px;
+      }
+      .demo-list li {
+        counter-increment: demo;
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        gap: 14px;
+      }
+      .demo-list li:before {
+        content: counter(demo);
+        width: 29px;
+        height: 29px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #e3edff;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .demo-list strong {
+        display: block;
+        font-size: 15px;
+      }
+      .demo-list p {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 4px 0;
+      }
+      .caption {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .caption i {
+        height: 7px;
+        width: 7px;
+        border-radius: 50%;
+        background: #22876c;
+      }
+      .details {
+        padding-top: 10px;
+      }
+      .details details {
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+      }
+      .details summary {
+        font-size: 15px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .details details > div {
+        max-width: 850px;
+        color: var(--muted);
+        font-size: 14px;
+        padding: 12px 0;
+      }
+      .details li {
+        margin: 8px 0;
+      }
+      .details pre {
+        margin: 16px 0;
+      }
+      .cta {
+        padding: 55px 0;
+        background: #e7f3ee;
+      }
+      .cta .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+      .cta h2 {
+        margin: 0;
+        font-size: 36px;
+      }
+      .cta p {
+        color: var(--muted);
+      }
+      footer {
+        padding: 30px 0 40px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      footer a {
+        text-underline-offset: 3px;
+      }
+      .tagline {
+        color: #587164;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 900px) {
+        .hero-grid,
+        .section-heading,
+        .ontology-grid,
+        .demo-band,
+        .relate-proof {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .hero {
+          padding-top: 52px;
+        }
+        .hero h1 {
+          max-width: 650px;
+        }
+        .lead {
+          max-width: 650px;
+        }
+        .graph-art {
+          max-width: 600px;
+          transform: none;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .step .screen {
+          min-height: 0;
+        }
+        .architecture {
+          grid-template-columns: 1fr;
+        }
+        .arch-box.transfer .arrow {
+          transform: rotate(90deg);
+        }
+        .nav {
+          gap: 16px;
+        }
+        .nav .desktop-link {
+          display: none;
+        }
+        .story-grid {
+          gap: 16px;
+        }
+        .section-heading p {
+          max-width: 660px;
+        }
+      }
+      @media (max-width: 600px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        .header .wrap {
+          min-height: 70px;
+          gap: 10px;
+        }
+        .brand {
+          font-size: 17px;
+        }
+        .brand img {
+          width: 32px;
+          height: 32px;
+        }
+        .nav > a:not(.button) {
+          display: none;
+        }
+        .nav .button {
+          padding: 8px 12px;
+          font-size: 12px;
+        }
+        .hero h1 {
+          letter-spacing: -2.5px;
+        }
+        .hero {
+          padding: 40px 0;
+        }
+        .story-grid {
+          grid-template-columns: 1fr;
+        }
+        .proof-strip {
+          grid-template-columns: 1fr;
+          margin-top: 40px;
+        }
+        .proof-strip div,
+        .proof-strip div:first-child {
+          padding: 15px 0;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        section {
+          padding: 45px 0;
+        }
+        .story-card {
+          padding: 24px;
+        }
+        .ontology-table th,
+        .ontology-table td {
+          padding: 12px 9px;
+          font-size: 12px;
+        }
+        .return-path,
+        .cta .wrap,
+        footer .wrap {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .cta h2 {
+          font-size: 29px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        .header,
+        .actions,
+        .cta,
+        .nav {
+          display: none;
+        }
+        body {
+          background: white;
+        }
+        .wrap {
+          max-width: none;
+        }
+        section,
+        .hero {
+          padding: 25px 0;
+        }
+        .workflow {
+          background: white;
+          color: var(--ink);
+        }
+        .step {
+          background: white;
+          color: var(--ink);
+        }
+        .step p {
+          color: var(--muted);
+        }
+        details {
+          break-inside: avoid;
+        }
+      }
+
+.copyright{font-size:12px;padding-bottom:16px}.copyright a{color:var(--blue)}
+html[lang=ja] .hero h1{font-size:clamp(38px,4.2vw,58px);line-height:1.28;letter-spacing:-2px}
+.language{display:flex;align-items:center;gap:9px;font-size:12px;white-space:nowrap}.language [aria-current]{color:var(--blue);font-weight:750}.header .wrap{gap:20px}.nav{gap:20px}.language a{text-decoration:none}
+.video-supplement{border-top:1px solid var(--line);background:#eef3f8;padding:40px 0}.video-supplement .section-heading{margin-bottom:20px}.video-supplement h2{font-size:28px;letter-spacing:-.7px}.video-supplement .section-heading p{font-size:14px}.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}.video-item{min-width:0;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:100px}.video-item video{display:block;width:100%;aspect-ratio:16/9;background:#102338}.video-item .video-copy{padding:15px 17px}.video-item h3{font-size:17px;line-height:1.5;margin:0 0 7px}.video-item p{font-size:12px;color:var(--muted);margin:0 0 12px}.video-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}.video-meta a{color:var(--blue)}.video-item details{margin:13px 0 0;padding:10px 0 0;border:0;border-radius:0;border-top:1px solid var(--line);background:transparent}.video-item summary{font-size:12px;padding:0;cursor:pointer}.chapters{list-style:none;padding:0;margin:10px 0 0;max-height:220px;overflow:auto}.chapters li{margin:0}.chapters button{border:0;width:100%;display:flex;gap:8px;align-items:baseline;background:none;padding:8px 3px;color:var(--muted);text-align:left;cursor:pointer;font:inherit;font-size:12px;line-height:1.5}.chapters button:hover,.chapters button[aria-current=true]{color:var(--blue);background:#eef4ff}.chapters time{font:11px ui-monospace,monospace;flex:0 0 34px}video::cue{background:#102338e8;color:white}button:focus-visible{outline:3px solid #2d73ef;outline-offset:3px}
+@media(max-width:980px){.nav{gap:13px}.header .wrap{gap:12px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.video-grid{grid-template-columns:1fr;max-width:420px;margin:auto}.video-supplement{padding:30px 0}.language{gap:7px;font-size:11px}.header .wrap{gap:8px}.nav{gap:9px}.header .brand{gap:6px;font-size:17px}.nav .button{padding:8px;font-size:11px}html[lang=ja] .hero h1{font-size:39px;letter-spacing:-1.8px}html[lang=ja] h2{letter-spacing:-1px}}
+
+</style>
+  <link rel="alternate" hreflang="en" href="/story.html"><link rel="alternate" hreflang="ja" href="/story.ja.html"></head>
+  <body>
+    <a class="skip" href="#main">本文へ</a>
+    <header class="header">
+      <div class="wrap">
+        <a class="brand" href="#main"
+          ><img src="/graphsatchel-icon.png" alt="" />GraphSatchel</a
+        >
+        <nav class="nav" aria-label="ページ内ナビゲーション">
+          <a href="#story">ストーリー</a
+          ><a href="#technology" class="desktop-link">仕組み</a
+          ><a href="#videos" class="desktop-link">動画</a
+          ><a class="button" href="/"
+            >実アプリへ <span aria-hidden="true">→</span></a
+          >
+        <div class="language"><a href="/story.html" lang="en">EN</a><a href="/story.ja.html" lang="ja" aria-current="page">日本語</a></div></nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div>
+              <span class="eyebrow">つながった知識を、通信できない現場へ。</span>
+              <h1>必要な知識を、<br /><em>現場へ持ち出す。</em></h1>
+              <p class="lead">
+                つながった設備情報のうち、必要な部分をオフラインへ。GraphSatchelは、作業に必要で、権限で許可された関係性を現場の担当者に届けます。
+              </p>
+              <div class="actions">
+                <a class="button" href="/"
+                  >実アプリで試す <span aria-hidden="true">→</span></a
+                ><a class="button secondary" href="#story"
+                  >Alexの作業を見る <span aria-hidden="true">↓</span></a
+                >
+              </div>
+              <p class="micro">
+                オントロジーに基づく情報 · Relateで動作 · 動作するプロトタイプ
+              </p>
+            </div>
+            <div class="graph-art">
+              <div class="art-head">
+                <span>ALEXが持ち出す情報</span><span>ローカルグラフ</span>
+              </div>
+              <svg
+                viewBox="0 0 520 350"
+                role="img"
+                aria-labelledby="graph-title graph-desc"
+              >
+                <title id="graph-title">
+                  Alexのサーバー点検で使う接続関係
+                </title>
+                <desc id="graph-desc">
+                  サーバーS-12のNIC 2から、ケーブルC-10を経由して、ラックR13にある接続パネルP-3のPort 8へつながっています。パネルは接続先の情報として持ち出し、点検するのはサーバーです。
+                </desc>
+                <defs>
+                  <pattern
+                    id="dots"
+                    width="23"
+                    height="23"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <circle cx="1" cy="1" r=".7" fill="#35506a" />
+                  </pattern>
+                </defs>
+                <rect
+                  x="15"
+                  y="20"
+                  width="490"
+                  height="310"
+                  fill="url(#dots)"
+                />
+                <g fill="none" stroke="#72cab8" stroke-width="2">
+                  <path d="M120 85L250 145L390 90" />
+                  <path d="M355 225L180 275L80 205" />
+                </g>
+                <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+                  <g>
+                    <circle
+                      cx="120"
+                      cy="85"
+                      r="24"
+                      fill="#203f63"
+                      stroke="#7eace2"
+                    />
+                    <text x="120" y="90" fill="#9ec5fa" font-size="14">R</text>
+                    <text x="120" y="125" fill="#dae6f4" font-size="12">
+                      ラック R13
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="250"
+                      cy="145"
+                      r="33"
+                      fill="#164f51"
+                      stroke="#73e2c3"
+                      stroke-width="3"
+                    />
+                    <text x="250" y="151" fill="#8df0d4" font-size="20">P</text>
+                    <text
+                      x="250"
+                      y="196"
+                      fill="#f4fbff"
+                      font-size="14"
+                      font-weight="700"
+                    >
+                      接続パネル P-3
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="390"
+                      cy="90"
+                      r="22"
+                      fill="#273f58"
+                      stroke="#88a0b9"
+                    />
+                    <text x="390" y="95" fill="#d5e2ef" font-size="12">8</text>
+                    <text x="390" y="129" fill="#dae6f4" font-size="12">
+                      P-3 / ポート 8
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="355"
+                      cy="225"
+                      r="24"
+                      fill="#573f33"
+                      stroke="#ebaf80"
+                    />
+                    <text x="355" y="230" fill="#ffd4b4" font-size="16">↔</text>
+                    <text x="355" y="266" fill="#dae6f4" font-size="12">
+                      ケーブル C-10
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="180"
+                      cy="275"
+                      r="22"
+                      fill="#273f58"
+                      stroke="#88a0b9"
+                    />
+                    <text x="180" y="280" fill="#d5e2ef" font-size="12">2</text>
+                    <text x="180" y="314" fill="#dae6f4" font-size="12">
+                      S-12 / NIC 2
+                    </text>
+                  </g>
+                  <g>
+                    <circle
+                      cx="80"
+                      cy="205"
+                      r="24"
+                      fill="#233c4c"
+                      stroke="#7cbaa9"
+                      stroke-dasharray="3 3"
+                    />
+                    <text x="80" y="210" fill="#a2d4c6" font-size="15">S</text>
+                    <text x="80" y="247" fill="#dae6f4" font-size="12">
+                      サーバー S-12
+                    </text>
+                    <text x="80" y="263" fill="#8da9bd" font-size="9">
+                      点検対象
+                    </text>
+                  </g>
+                </g>
+                <path
+                  d="M390 112L365 202"
+                  fill="none"
+                  stroke="#72cab8"
+                  stroke-width="2"
+                />
+              </svg>
+              <p class="art-caption">
+                <strong>通信がなくても、関係性は使える。</strong
+                ><br />作業グラフの一部を示した模式図です。持ち出す範囲全体は、実アプリで確認できます。
+              </p>
+            </div>
+          </div>
+          <div class="proof-strip">
+            <div>
+              <strong>作業に合う範囲</strong
+              ><span>施設全体ではなく、この作業に必要な部分だけ。</span>
+            </div>
+            <div>
+              <strong>権限で絞り込む</strong
+              ><span>ダウンロード前に情報の境界を適用。</span>
+            </div>
+            <div>
+              <strong>Relateで動作</strong
+              ><span>ローカルにグラフを保存し、Cypherで検索。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="story">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">01 / 現場のストーリー</span>
+              <h2>明日は設備の更新。<br />今日は、その前の確認。</h2>
+            </div>
+            <p>
+              Aster社のサーバーS-12は交換を控えています。作業前にAlexが、識別情報・ラックの搭載位置・2本のアップリンクを保存済みの台帳と照合します。
+            </p>
+          </div>
+          <div class="story-grid">
+            <article class="story-card">
+              <div class="person">
+                <div class="avatar">AR</div>
+                <div>
+                  <strong>Alex Rivera</strong
+                  ><small>現場作業者 · Harbor Data Center</small>
+                </div>
+              </div>
+              <div class="task">
+                <small>作業指示 WO-1042</small>
+                <h3>5項目を確認し、証跡を持ち帰る。</h3>
+                <p>
+                  サーバーS-12の交換前に、資産タグ・シリアル番号・ラックの搭載位置・2本のアップリンクを確認します。
+                </p>
+                <span class="pill">更新前の現地調査</span>
+              </div>
+              <ul class="checklist">
+                <li>
+                  <b>✓</b> ラックR12の、割り当てられたサーバーを点検。
+                </li>
+                <li>
+                  <b>✓</b> 許可されたケーブルと接続先の関係をたどる。
+                </li>
+                <li>
+                  <b>✓</b> 確認結果を1件ずつ端末に保存して、次へ進む。
+                </li>
+              </ul>
+            </article>
+            <article class="story-card restrictions">
+              <span class="eyebrow">制約があっても、作業を進める。</span>
+              <h3>施設全体の情報は、持ち出せない。</h3>
+              <p>
+                この建物は複数のお客様が利用しています。Alexが点検できるのは、ラックR12のサーバーS-12。接続先のパネルは、点検権限を伴わない限定的な接続情報として持ち出します。
+              </p>
+              <p>
+                通信が使えない設備エリアでは、オンラインの台帳を開いても次の疑問に答えられません。端末に保存したグラフなら、その場で参照できます。
+              </p>
+              <div class="quote">
+                このケーブルの先はどこ？ ラベルは台帳と合っている？
+              </div>
+              <p class="note">
+                施設管理者のMorganは施設全体を見ます。Alexが持ち出すのは、自分の作業に合わせて準備された範囲だけです。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="workflow" class="workflow">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">02 / 作業の流れ</span>
+              <h2>準備する。たどる。持ち帰る。</h2>
+            </div>
+            <p>
+              中央の設備知識から、現場での確認へ。短いデモ動画も、この3つの場面で進みます。
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">01 — 現場へ行く前に</span>
+              <h3>必要なグラフを持ち出す。</h3>
+              <p>
+                サーバー側でAlexの作業を起点に関係をたどり、情報の閲覧権限を適用します。Alexは、できあがったパッケージを入場前に保存します。
+              </p>
+              <div class="screen">
+                <span class="tag">オフライン利用の準備</span
+                ><strong>作業 + 関係性 + 権限</strong
+                ><span class="good">Relateへ保存 → 閉じる → 開き直す</span
+                ><br />ローカルグラフの検証完了
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">02 — 通信できない現場で</span>
+              <h3>接続関係をたどる。</h3>
+              <p>
+                アプリを開き直し、保存したグラフを参照。ポートを選ぶと、ケーブルと接続先をRelateが端末内で検索します。
+              </p>
+              <div class="screen">
+                <span class="tag">端末内でたどる接続</span
+                ><strong class="route"
+                  >P-3 / ポート 8 → ケーブル C-10<br />→ S-12 / NIC 2</strong
+                ><span>台帳のラベル：C-10</span><br /><span class="good"
+                  >現地のラベル：C-10 · 一致</span
+                >
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">03 — 通信が戻ったら</span>
+              <h3>確認結果を持ち帰る。</h3>
+              <p>
+                Alexは端末に保存した5件を同期。Morganは、交換作業の前にその結果を確認できます。元の設備台帳は書き換えません。
+              </p>
+              <div class="screen">
+                <span class="tag">受領確認を伴う同期</span
+                ><strong class="good">確認結果を受領</strong
+                ><span>再送しても、証跡は重複しません。</span><br /><span
+                  >権限に変更があれば、レビューへ。</span
+                >
+              </div>
+            </article>
+          </div>
+          <p class="note" style="color: #acc0d4; margin-top: 25px">
+            メインのデモは、すべての確認が一致する流れです。ラベルが違う場合や読めない場合も、観察結果は台帳とは別に保持します。
+          </p>
+        </div>
+      </section>
+      <section id="ontology">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">03 / 関係性を持ち出す仕組み</span>
+              <h2>情報のつながりを支える、<br />オントロジー。</h2>
+            </div>
+            <p>
+              設備IDだけでは、施設のことはわかりません。リソースの種類と明示された関係が、「何か」「どこに属するか」「何につながるか」を表します。
+            </p>
+          </div>
+          <div class="ontology-grid">
+            <div class="ontology-copy">
+              <p>
+                GraphSatchelは、建物・階・エリア・ラック・機器・ポート・ケーブルを軽量なRDFオントロジーで表します。その関係をたどり、作業に合った情報を組み立てます。
+              </p>
+              <div class="quote">
+                オントロジーに基づき、<br />作業と権限で範囲を絞る。
+              </div>
+              <p>
+                オントロジーが設備の世界を表し、サーバー側の方針がAlexの持ち出せる範囲を決めます。Relateは、その許可されたグラフを端末で参照できるようにします。
+              </p>
+              <p class="note">
+                この試作は、明示的なRDFの型と関係を使います。OWL推論や汎用的なオントロジー編集機能は実装していません。
+              </p>
+            </div>
+            <table class="ontology-table">
+              <caption>
+                架空の施設モデルに含まれる関係の例
+              </caption>
+              <thead>
+                <tr>
+                  <th>関係</th>
+                  <th>Alexがわかること</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>locatedIn</code></td>
+                  <td>サーバーS-12は、ラックR12にある。</td>
+                </tr>
+                <tr>
+                  <td><code>partOf</code></td>
+                  <td>NIC 2は、サーバーS-12の一部。</td>
+                </tr>
+                <tr>
+                  <td><code>endpoint</code></td>
+                  <td>ケーブルC-10は、パネルのPort 8とS-12のNIC 2をつなぐ。</td>
+                </tr>
+                <tr>
+                  <td><code>servesCustomer</code></td>
+                  <td>
+                    中央のグラフは設備と顧客を関連づける。持ち出すのは、許可された情報だけ。
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="tech" id="technology">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">04 / 内部の仕組み</span>
+              <h2>現場での検索を、Relateが担う。</h2>
+            </div>
+            <p>
+              React Flowがグラフを描画し、Relateが保存と検索を担います。現場画面は、ダウンロードした表示用JSONではなく、実際のローカルDBから読み戻した情報を使います。
+            </p>
+          </div>
+          <div class="architecture" aria-label="システム構成">
+            <article class="arch-box">
+              <span class="eyebrow">中央サービス · オンライン</span>
+              <h3>施設全体の設備知識</h3>
+              <p>
+                FastAPIが作業の担当、物理アクセス権、情報の閲覧権限を確認します。
+              </p>
+              <div class="store">
+                <strong>RDFLib + Turtleの設備台帳</strong
+                ><span>設備・場所・接続関係</span>
+              </div>
+              <div class="store">
+                <strong>SQLite</strong
+                ><span>作業指示・発行済みパッケージ・受領確認</span>
+              </div>
+            </article>
+            <article class="arch-box transfer">
+              <span class="eyebrow">入場前に準備</span>
+              <div class="arrow" aria-hidden="true">→</div>
+              <h3>作業範囲のTTLパッケージ</h3>
+              <p>
+                許可されたリソース、点検項目、スナップショットのバージョン。
+              </p>
+              <p>整合性確認、取り込み、開き直しによる検証。</p>
+            </article>
+            <article class="arch-box device">
+              <span class="eyebrow">現場の端末 · オフラインで利用</span>
+              <h3>React PWA</h3>
+              <p>
+                管理者はデスクトップで確認。現場ではiPadでの作業を想定。
+              </p>
+              <div class="store">
+                <strong>Relate WASM + OPFS</strong
+                ><span>専用ワーカー · 永続グラフ · ローカルCypher</span>
+              </div>
+              <div class="store">
+                <strong>IndexedDB</strong
+                ><span>パッケージのメタデータと確認結果の送信待ち</span>
+              </div>
+            </article>
+          </div>
+          <div class="return-path">
+            <b>← 再接続して確認結果を同期</b
+            ><span
+              >サーバーは権限を再確認し、受領確認を返します。元のグラフは上書きしません。</span
+            >
+          </div>
+          <div class="relate-proof">
+            <div>
+              <h3>開き直しても、グラフが残る。</h3>
+              <p>
+                準備時に、許可されたグラフをRelateへ保存。DBを閉じて開き直し、ノードと関係の数を確かめて初めて、準備完了と表示します。
+              </p>
+              <p>
+                再読み込み後にリソースを選ぶと、同じローカルDBへパラメーター付きCypherクエリを実行します。中央のグラフサーバーへの通信は不要です。
+              </p>
+              <span class="caption"
+                ><i></i> Relate WASM 1.2.0 · ブラウザーワーカー · OPFS</span
+              >
+            </div>
+            <pre><span class="code-label">ローカルの接続関係を読むクエリ</span>MATCH (a:Resource)-[r:LINK]-&gt;(b:Resource)
+WHERE a.key = $key OR b.key = $key
+RETURN a.key AS source,
+       b.key AS target,
+       r.relation AS relation
+
+// Example parameter: { "key": "P-3-Port8" }</pre>
+          </div>
+        </div>
+      </section>
+      <section id="try">
+        <div class="wrap">
+          <div class="demo-band">
+            <div>
+              <span class="eyebrow">05 / 実際に試す</span>
+              <h2>小さな作業で、<br />ひと通りを体験する。</h2>
+              <p class="lead">
+                デモと同じ流れで、範囲の確認から、切断、点検、再接続まで試せます。
+              </p>
+              <div class="actions">
+                <a class="button" href="/">実アプリを開く →</a>
+              </div>
+              <p class="micro">
+                架空のデモアカウントを使います。この試作では登録不要です。
+              </p>
+            </div>
+            <ol class="demo-list">
+              <li>
+                <div>
+                  <strong>Morgan → 持ち出す範囲を見る</strong>
+                  <p>
+                    管理者の概要からAlexのWO-1042をプレビューし、持ち出し範囲と施設全体を見比べます。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Alex → 作業を準備する</strong>
+                  <p>
+                    入口で「Start Alex’s demo」を選びます。サーバー点検を開き、通信できる状態で作業を準備します。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>切断 → 関係をたどり、点検する</strong>
+                  <p>
+                    画面のオフラインシミュレーションを使い、再読み込みして作業を開き直します。識別情報・ラック位置・2本のケーブルを確認し、各項目で「Matches」→「Save observation」を選びます。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>再接続 → 結果を返す</strong>
+                  <p>
+                    再接続して5件を同期し、Morganに切り替えます。受信した結果を開き、持ち帰った証跡を確認します。
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="video-supplement" id="videos"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">動画で作業を見る</span><h2>操作の流れを、動画でも。</h2></div><p>短い紹介と、作業者・管理者それぞれの操作動画です。この場で再生でき、大きく開くこともできます。</p></div><div class="video-grid"><article class="video-item" id="demo-movie"><video id="concept-video" controls playsinline preload="metadata" poster="/media/concept-ja-poster.jpg" src="/media/graphsatchel-demo-ja-calm-v1.mp4" aria-label="concept-video">
+ <track kind="captions" src="/media/graphsatchel-demo-ja-calm-v1.en.vtt" srclang="en" label="English">
+ <track kind="captions" src="/media/graphsatchel-demo-ja-calm-v1.vtt" srclang="ja" label="日本語">
+ </video><div class="video-copy"><h3>GraphSatchelでできること</h3><p>設備の知識を持ち出し、現場で確認して結果を返す。</p><div class="video-meta"><span>1:56 · 日本語音声</span><a href="/media/graphsatchel-demo-ja-calm-v1.mp4">動画を大きく開く ↗</a></div></div></article><article class="video-item" id="alex-guide"><video id="alex-video" controls playsinline preload="metadata" poster="/media/alex-ja-poster.jpg" src="/media/graphsatchel-alex-guide-ja-v1.mp4" aria-label="alex-video">
+ <track kind="captions" src="/media/graphsatchel-alex-guide-ja-v1.en.vtt" srclang="en" label="English">
+ <track kind="captions" src="/media/graphsatchel-alex-guide-ja-v1.vtt" srclang="ja" label="日本語">
+ </video><div class="video-copy"><h3>Alex編 · 現場での操作</h3><p>作業を準備し、5項目を点検。ローカルで参照して同期。</p><div class="video-meta"><span>5:17 · 日本語音声</span><a href="/media/graphsatchel-alex-guide-ja-v1.mp4">動画を大きく開く ↗</a></div><details><summary>手順を選んで再生</summary><ol class="chapters"><li><button type="button" data-video="alex-video" data-time="0.000000"><time>0:00</time><span>Alexで始める</span></button></li><li><button type="button" data-video="alex-video" data-time="22.466667"><time>0:22</time><span>通信できるうちに準備</span></button></li><li><button type="button" data-video="alex-video" data-time="41.700000"><time>0:41</time><span>通信を切って開き直す</span></button></li><li><button type="button" data-video="alex-video" data-time="60.033333"><time>1:00</time><span>資産タグを確認</span></button></li><li><button type="button" data-video="alex-video" data-time="91.033333"><time>1:31</time><span>シリアル番号を確認</span></button></li><li><button type="button" data-video="alex-video" data-time="123.866667"><time>2:03</time><span>ラックの搭載位置を確認</span></button></li><li><button type="button" data-video="alex-video" data-time="148.400000"><time>2:28</time><span>アップリンクAをたどる</span></button></li><li><button type="button" data-video="alex-video" data-time="195.933333"><time>3:15</time><span>アップリンクBをたどる</span></button></li><li><button type="button" data-video="alex-video" data-time="234.966667"><time>3:54</time><span>持ち出したグラフを参照</span></button></li><li><button type="button" data-video="alex-video" data-time="265.800000"><time>4:25</time><span>結果を同期して持ち帰る</span></button></li><li><button type="button" data-video="alex-video" data-time="297.133333"><time>4:57</time><span>最初からやり直す</span></button></li></ol></details></div></article><article class="video-item" id="manager-guide"><video id="manager-video" controls playsinline preload="metadata" poster="/media/manager-ja-poster.jpg" src="/media/graphsatchel-manager-guide-ja-v1.mp4" aria-label="manager-video">
+ <track kind="captions" src="/media/graphsatchel-manager-guide-ja-v1.en.vtt" srclang="en" label="English">
+ <track kind="captions" src="/media/graphsatchel-manager-guide-ja-v1.vtt" srclang="ja" label="日本語">
+ </video><div class="video-copy"><h3>管理者編 · Morganの操作</h3><p>持ち出す範囲、受け渡し、戻った結果を確認。</p><div class="video-meta"><span>2:31 · 日本語音声</span><a href="/media/graphsatchel-manager-guide-ja-v1.mp4">動画を大きく開く ↗</a></div><details><summary>手順を選んで再生</summary><ol class="chapters"><li><button type="button" data-video="manager-video" data-time="0.000000"><time>0:00</time><span>管理者の3ステップ</span></button></li><li><button type="button" data-video="manager-video" data-time="22.133333"><time>0:22</time><span>Alexの持ち出し範囲を確認</span></button></li><li><button type="button" data-video="manager-video" data-time="40.000000"><time>0:40</time><span>切り出したTTLを見る</span></button></li><li><button type="button" data-video="manager-video" data-time="58.100000"><time>0:58</time><span>作業者への受け渡し</span></button></li><li><button type="button" data-video="manager-video" data-time="82.000000"><time>1:22</time><span>端末への保存完了を確認</span></button></li><li><button type="button" data-video="manager-video" data-time="103.366667"><time>1:43</time><span>実際に持ち出した範囲を見る</span></button></li><li><button type="button" data-video="manager-video" data-time="121.733333"><time>2:01</time><span>戻ってきた結果を読む</span></button></li></ol></details></div></article></div></div></section>
+      <section class="details" id="details">
+        <div class="wrap">
+          <span class="eyebrow">技術について詳しく知る</span>
+          <h2 style="margin-bottom: 25px">実装したこと。これからのこと。</h2>
+          <details>
+            <summary>何を検証していますか？</summary>
+            <div>
+              <p>
+                デスクトップのChromiumで、実際のRelateへの取り込み、OPFSへの保存、閉じて開き直す処理、ローカルの関係検索、確認結果の保存、受領確認を伴う同期を確認しました。最新の収録では、ブラウザーの通信を無効にし、アプリのオフラインシミュレーションも有効にして、Alexの5項目とローカル検索を確認しています。
+              </p>
+              <p>
+                バックエンド16件とフロントエンド16件のテストが通っています。持ち出す範囲、権限、重複送信、権限の取り消し、関係の探索、機器の操作を確認しています。ビルドでは、WASMとワーカーもオフラインキャッシュに含めます。
+              </p>
+              <p>
+                実機iPadのSafariへのインストール、機内モードでの再起動、Dockerでの起動は未検証です。
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>永続化したRelateのグラフはどこにありますか？</summary>
+            <div>
+              <p>
+                ワーカーは作業ごとの保存領域を、次の呼び出しで開きます：
+                <code>RelateDb.open("opfs://" + name)</code>。名前の形式は
+                <code>fs_&lt;user&gt;_&lt;package-id-without-hyphens&gt;</code>。保存先は、このオリジン専用のブラウザー内ファイルシステムです。ソースコードのフォルダーには保存しません。
+              </p>
+              <p>
+                永続化の確認では、パッケージを準備して「Local graph verified」を待ち、アプリのサーバーを停止して再読み込みします。保存済みの作業を開き、リソースを選んで接続を検索します。同期前にサーバーを再起動してください。アプリのキャッシュと準備済みパッケージが必要です。
+              </p>
+              <p>
+                Package detailsから、作業範囲のTTLを出力できます。これは元のスナップショットで、RelateのDBファイルそのものの出力ではありません。DBファイルのダウンロードは実装していません。
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>この試作の範囲はどこまでですか？</summary>
+            <div>
+              <ul>
+                <li>
+                  アカウント・顧客・設備・観察結果はすべて架空です。動作する試作であり、本番用のセキュリティ製品ではありません。
+                </li>
+                <li>
+                  権限はサーバー側で管理する明示的なデモ設定です。物理アクセス権をパッケージの発行時に確認しますが、ドアやラックの鍵を制御するものではありません。
+                </li>
+                <li>
+                  中央で権限を取り消しても、切断中のコピーは消せません。権限に変更があった後の証跡はレビューへ送ります。アプリ独自のローカル暗号化はなく、デモ利用者の切り替えは端末単位の隔離ではありません。
+                </li>
+                <li>
+                  中央の台帳とチェックリストは初期データです。作業指示の作成画面、台帳編集の承認フロー、自動的な突き合わせは含みません。
+                </li>
+                <li>
+                  オントロジーはRelateのプロパティグラフへ変換します。任意のRDFの意味論、OWL推論、SPARQLはこの試作の対象外です。
+                </li>
+                <li>
+                  iPadの検証には、信頼されたHTTPSオリジンと実機を使ってください。ストレージの永続性や保存期間には、運用上の設計が必要です。
+                </li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>ローカルでの起動方法は？</summary>
+            <div>
+              <p>
+                Node.js 22以上とPython 3.11以上を用意し、ダウンロードしたソースのルートで実行します：
+              </p>
+              <pre>
+npm run setup
+npm run build
+npm run dev</pre>
+              <p>
+                開くURL： <code>http://localhost:3000</code>。入口でAlexかMorganを選びます。初回の依存関係の取得にはインターネットが必要です。テストは <code>npm test</code> で実行します。
+              </p>
+              <p>
+                ルートのREADMEに、セットアップとオフライン検証の詳しい手順があります。 <code>docs/demo-script.md</code> には台本のメモがあります。短いデモと2本の操作動画は、このページの動画欄で再生できます。
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>利用技術・クレジット・AIの支援</summary>
+            <div>
+              <p>
+                実行環境：Relate WASM、React、TypeScript、React Flow、D3、N3、IndexedDB、FastAPI、RDFLib、SQLite。ViteとWorkboxでPWAのビルドとキャッシュを行います。アプリの実行にAWS、Neo4jサーバー、有料APIは不要です。
+              </p>
+              <p>
+                OpenAI Codexが計画、実装、修正、検証、文書化を支援しました。GraphSatchelのアイコンはAI生成です。任意の端末内アシスタントは、WebLLM上のGoogle Gemma 3 1Bで質問を解釈し、Relateから取得した証跡を要約します。モデルの準備には初回ダウンロードが必要で、質問はローカルで処理します。要約は表示されたグラフの証跡と照合してください。実機iPadでの検証は未実施です。各ライブラリーのライセンスは提供元に帰属します。
+              </p>
+              <p>
+                Relateは、この試作で使用する組み込みグラフ技術です。本プロジェクトはNeo4jの公認や推奨を意味しません。
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="cta">
+        <div class="wrap">
+          <div>
+            <div class="tagline">オントロジーを、Relateとともに。</div>
+            <h2>必要な設備の知識を、現場へ。</h2>
+            <p>GraphSatchelなら、関係性をどこへでも持ち歩けます。</p>
+          </div>
+          <a class="button" href="/">GraphSatchelを試す →</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap copyright"><span>© 2026 fukushiki</span><a href="/license.txt">MIT License</a></div>
+      <div class="wrap">
+        <span
+          >GraphSatchel · プロジェクト紹介 · 架空の施設を使った試作</span
+        ><span
+          ><a href="#technology">Relateの使い方</a> ·
+          <a href="#main">先頭へ ↑</a></span
+        >
+      </div>
+    </footer>
+  <script>
+const videos=[...document.querySelectorAll('video')];
+videos.forEach(video=>video.addEventListener('play',()=>videos.forEach(other=>{if(other!==video)other.pause()})));
+document.querySelectorAll('[data-time]').forEach(button=>button.addEventListener('click',()=>{const video=document.getElementById(button.dataset.video);const play=()=>{video.currentTime=Number(button.dataset.time);video.play().catch(()=>video.focus())};if(video.readyState)play();else video.addEventListener('loadedmetadata',play,{once:true})}));
+videos.forEach(video=>video.addEventListener('timeupdate',()=>{const buttons=[...document.querySelectorAll(`[data-video="${video.id}"]`)];let active=null;buttons.forEach(b=>{if(Number(b.dataset.time)<=video.currentTime+.1)active=b});buttons.forEach(b=>b.setAttribute('aria-current',String(b===active)))}));
+</script></body>
+</html>

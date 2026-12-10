@@ -1,0 +1,247 @@
+1
+00:00:00,300 --> 00:00:03,467
+Start at the entry page and choose Start Alex's demo.
+
+2
+00:00:03,467 --> 00:00:07,932
+You are Alex Rivera, the technician checking Server S twelve before its refresh.
+
+3
+00:00:08,600 --> 00:00:10,092
+Open Prepare work.
+
+4
+00:00:10,092 --> 00:00:16,160
+This work order contains five checks: the asset tag, serial number, rack position, and two uplinks.
+
+5
+00:00:16,833 --> 00:00:19,825
+While connected, choose Prepare for offline use.
+
+6
+00:00:19,825 --> 00:00:23,355
+The server selects the equipment context allowed for this work order.
+
+7
+00:00:23,355 --> 00:00:28,569
+Wait for Local graph verified: the saved graph has been reopened and read from the local Relate engine.
+
+8
+00:00:29,233 --> 00:00:33,800
+Choose Simulate offline, reload the page, and open the inspection again.
+
+9
+00:00:33,800 --> 00:00:37,305
+In this recording, browser networking is also disabled.
+
+10
+00:00:37,305 --> 00:00:42,577
+The prepared graph stays on this device; you do not need to return online to look up the server's connections.
+
+11
+00:00:43,233 --> 00:00:46,963
+Select Verify asset tag, then magnify the front label.
+
+12
+00:00:46,963 --> 00:00:50,805
+This is the saved inventory reference, not a live camera reading.
+
+13
+00:00:50,805 --> 00:00:53,481
+Compare it with the label on the equipment you are inspecting.
+
+14
+00:00:54,133 --> 00:00:56,938
+In this fictional walkthrough, the tag matches.
+
+15
+00:00:56,938 --> 00:01:01,405
+Enter the observed value, choose Matches, and press Save observation.
+
+16
+00:01:01,405 --> 00:01:03,760
+Choosing a verdict alone does not save.
+
+17
+00:01:03,760 --> 00:01:05,869
+Saving opens the next unchecked item.
+
+18
+00:01:06,533 --> 00:01:10,050
+For Verify serial number, pull out the identification plate.
+
+19
+00:01:10,050 --> 00:01:15,180
+The enlarged reference shows serial A X zero one two, together with the server and model.
+
+20
+00:01:15,180 --> 00:01:17,429
+These values are read from the saved graph.
+
+21
+00:01:18,100 --> 00:01:20,017
+Record what you found and save.
+
+22
+00:01:20,017 --> 00:01:23,672
+If the physical value differs, choose Mismatch and describe it.
+
+23
+00:01:23,672 --> 00:01:26,540
+If you cannot read it, choose Unable to verify.
+
+24
+00:01:26,540 --> 00:01:28,972
+The inventory baseline remains unchanged.
+
+25
+00:01:29,633 --> 00:01:33,125
+For Verify rack position, highlight the saved location.
+
+26
+00:01:33,125 --> 00:01:37,755
+Server S twelve occupies rack positions twelve and thirteen in Rack R twelve.
+
+27
+00:01:37,755 --> 00:01:40,649
+Compare that highlighted range with the physical rack markings.
+
+28
+00:01:41,300 --> 00:01:44,280
+Choose the appropriate verdict and save the observation.
+
+29
+00:01:44,280 --> 00:01:46,148
+The next check is Trace uplink A.
+
+30
+00:01:46,800 --> 00:01:51,855
+Start the cable check, select N I C one on the server rear, and turn the cable tag.
+
+31
+00:01:51,855 --> 00:01:53,972
+The fictional tag reads C eight.
+
+32
+00:01:53,972 --> 00:01:56,472
+This exercise is clearly labeled as a demo.
+
+33
+00:01:57,133 --> 00:02:01,188
+Drag the loose connector onto the Port seven reference, or select that port.
+
+34
+00:02:01,188 --> 00:02:04,843
+The light traces the saved relationship to Patch panel P three.
+
+35
+00:02:04,843 --> 00:02:08,797
+This joins endpoint references; it does not perform physical recabling.
+
+36
+00:02:09,467 --> 00:02:12,022
+The cable label and saved connection match.
+
+37
+00:02:12,022 --> 00:02:15,602
+Choose Use in observation form, then Save observation.
+
+38
+00:02:15,602 --> 00:02:19,259
+The evidence is marked as a demo simulation and kept in the local outbox.
+
+39
+00:02:19,933 --> 00:02:21,863
+Uplink B is a separate check.
+
+40
+00:02:21,863 --> 00:02:25,018
+Select N I C two and turn the tag on the blue cable.
+
+41
+00:02:25,018 --> 00:02:26,893
+This time the label is C ten.
+
+42
+00:02:27,567 --> 00:02:30,809
+Join the cable end to Port eight on Patch panel P three.
+
+43
+00:02:30,809 --> 00:02:36,177
+The saved-reference panel names the inspection port, cable label, and destination separately.
+
+44
+00:02:36,177 --> 00:02:38,727
+The remote destination remains context only.
+
+45
+00:02:39,400 --> 00:02:42,617
+Use the successful result in the form, then save.
+
+46
+00:02:42,617 --> 00:02:45,472
+All five checks are now recorded on this device.
+
+47
+00:02:45,472 --> 00:02:48,112
+They still need to be synced before the manager can read them.
+
+48
+00:02:48,767 --> 00:02:51,072
+Open Local graph and expand the view.
+
+49
+00:02:51,072 --> 00:02:55,552
+The hierarchy shows where equipment belongs, while the network shows how it connects.
+
+50
+00:02:55,552 --> 00:02:59,159
+Select a cable to follow the actual relationships read from local Relate.
+
+51
+00:02:59,833 --> 00:03:02,563
+Open Ask and evidence and choose What connects to it.
+
+52
+00:03:02,563 --> 00:03:06,418
+This direct question runs against the prepared graph without a language model.
+
+53
+00:03:06,418 --> 00:03:09,625
+It works offline and shows the relationships supporting the answer.
+
+54
+00:03:10,300 --> 00:03:11,692
+Open Sync center.
+
+55
+00:03:11,692 --> 00:03:16,822
+The five observations are pending, including the two explicitly labeled cable simulations.
+
+56
+00:03:16,822 --> 00:03:19,732
+Saving on the device is separate from submitting to the manager.
+
+57
+00:03:20,400 --> 00:03:23,155
+When connected again, choose Sync results.
+
+58
+00:03:23,155 --> 00:03:26,610
+Each event stays pending until the server returns its receipt.
+
+59
+00:03:26,610 --> 00:03:31,056
+Here the count falls from five to zero, and Morgan can now read the returned findings.
+
+60
+00:03:31,733 --> 00:03:36,113
+To repeat the walkthrough, return to My work orders and choose Restart demo.
+
+61
+00:03:36,113 --> 00:03:41,630
+The checklist starts again at zero of five, while previous saved observations and receipts are kept.
+
+62
+00:03:41,630 --> 00:03:45,005
+Continue with the manager video to see the other side of the handoff.

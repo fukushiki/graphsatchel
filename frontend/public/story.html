@@ -826,8 +826,16 @@
           break-inside: avoid;
         }
       }
-    </style>
-  </head>
+
+.copyright{font-size:12px;padding-bottom:16px}.copyright a{color:var(--blue)}
+html[lang=ja] .hero h1{font-size:clamp(38px,4.2vw,58px);line-height:1.28;letter-spacing:-2px}
+.language{display:flex;align-items:center;gap:9px;font-size:12px;white-space:nowrap}.language [aria-current]{color:var(--blue);font-weight:750}.header .wrap{gap:20px}.nav{gap:20px}.language a{text-decoration:none}
+.video-supplement{border-top:1px solid var(--line);background:#eef3f8;padding:40px 0}.video-supplement .section-heading{margin-bottom:20px}.video-supplement h2{font-size:28px;letter-spacing:-.7px}.video-supplement .section-heading p{font-size:14px}.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}.video-item{min-width:0;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:100px}.video-item video{display:block;width:100%;aspect-ratio:16/9;background:#102338}.video-item .video-copy{padding:15px 17px}.video-item h3{font-size:17px;line-height:1.5;margin:0 0 7px}.video-item p{font-size:12px;color:var(--muted);margin:0 0 12px}.video-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}.video-meta a{color:var(--blue)}.video-item details{margin:13px 0 0;padding:10px 0 0;border:0;border-radius:0;border-top:1px solid var(--line);background:transparent}.video-item summary{font-size:12px;padding:0;cursor:pointer}.chapters{list-style:none;padding:0;margin:10px 0 0;max-height:220px;overflow:auto}.chapters li{margin:0}.chapters button{border:0;width:100%;display:flex;gap:8px;align-items:baseline;background:none;padding:8px 3px;color:var(--muted);text-align:left;cursor:pointer;font:inherit;font-size:12px;line-height:1.5}.chapters button:hover,.chapters button[aria-current=true]{color:var(--blue);background:#eef4ff}.chapters time{font:11px ui-monospace,monospace;flex:0 0 34px}video::cue{background:#102338e8;color:white}button:focus-visible{outline:3px solid #2d73ef;outline-offset:3px}
+@media(max-width:980px){.nav{gap:13px}.header .wrap{gap:12px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.video-grid{grid-template-columns:1fr;max-width:420px;margin:auto}.video-supplement{padding:30px 0}.language{gap:7px;font-size:11px}.header .wrap{gap:8px}.nav{gap:9px}.header .brand{gap:6px;font-size:17px}.nav .button{padding:8px;font-size:11px}html[lang=ja] .hero h1{font-size:39px;letter-spacing:-1.8px}html[lang=ja] h2{letter-spacing:-1px}}
+
+</style>
+  <link rel="alternate" hreflang="en" href="/story.html"><link rel="alternate" hreflang="ja" href="/story.ja.html"></head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="header">
@@ -838,11 +846,11 @@
         <nav class="nav" aria-label="Project navigation">
           <a href="#story">The story</a
           ><a href="#technology" class="desktop-link">Under the hood</a
-          ><a href="#try" class="desktop-link">Try it</a
+          ><a href="#videos" class="desktop-link">Videos</a
           ><a class="button" href="/"
             >Open prototype <span aria-hidden="true">→</span></a
           >
-        </nav>
+        <div class="language"><a href="/story.html" lang="en" aria-current="page">EN</a><a href="/story.ja.html" lang="ja">日本語</a></div></nav>
       </div>
     </header>
     <main id="main">
@@ -861,7 +869,7 @@
                 <a class="button" href="/"
                   >Explore the prototype <span aria-hidden="true">→</span></a
                 ><a class="button secondary" href="#story"
-                  >Meet Sam’s next task <span aria-hidden="true">↓</span></a
+                  >Meet Alex’s next task <span aria-hidden="true">↓</span></a
                 >
               </div>
               <p class="micro">
@@ -870,7 +878,7 @@
             </div>
             <div class="graph-art">
               <div class="art-head">
-                <span>SAM’S PORTABLE CONTEXT</span><span>LOCAL GRAPH</span>
+                <span>ALEX’S PORTABLE CONTEXT</span><span>LOCAL GRAPH</span>
               </div>
               <svg
                 viewBox="0 0 520 350"
@@ -878,12 +886,10 @@
                 aria-labelledby="graph-title graph-desc"
               >
                 <title id="graph-title">
-                  A connected view of Sam’s cable inspection
+                  A connected view of Alex’s server inspection
                 </title>
                 <desc id="graph-desc">
-                  Patch panel P-3 is located in Rack R13. Port 8 belongs to the
-                  panel and connects through cable C-10 to NIC 2 on Server S-12,
-                  which is visible as context only.
+                  Server S-12 connects from NIC 2 through cable C-10 to Port 8 on Patch panel P-3 in Rack R13. The panel is connection context; Alex inspects the server.
                 </desc>
                 <defs>
                   <pattern
@@ -993,7 +999,7 @@
                       Server S-12
                     </text>
                     <text x="80" y="263" fill="#8da9bd" font-size="9">
-                      CONTEXT ONLY
+                      INSPECTION TARGET
                     </text>
                   </g>
                 </g>
@@ -1035,58 +1041,52 @@
               <h2>Tomorrow’s replacement.<br />Today’s unanswered question.</h2>
             </div>
             <p>
-              Aster’s server is scheduled for replacement. Before the work
-              begins, someone must check whether the shared patch panel’s cable
-              labels match the inventory. That someone is Sam.
+              Aster’s Server S-12 is scheduled for replacement. Before the work begins, Alex checks its identity, rack position and two network uplinks against the saved inventory.
             </p>
           </div>
           <div class="story-grid">
             <article class="story-card">
               <div class="person">
-                <div class="avatar">SO</div>
+                <div class="avatar">AR</div>
                 <div>
-                  <strong>Sam Okafor</strong
-                  ><small>Interconnect technician · Harbor Data Center</small>
+                  <strong>Alex Rivera</strong
+                  ><small>Field technician · Harbor Data Center</small>
                 </div>
               </div>
               <div class="task">
-                <small>WORK ORDER WO-1043</small>
-                <h3>Check two ports. Bring back evidence.</h3>
+                <small>WORK ORDER WO-1042</small>
+                <h3>Check five items. Bring back evidence.</h3>
                 <p>
-                  Verify the cable labels at ports 7 and 8 of Patch panel P-3
-                  before Server S-12 is replaced.
+                  Verify the asset tag, serial number, rack position and both uplinks of Server S-12 before replacement.
                 </p>
                 <span class="pill">Pre-replacement inspection</span>
               </div>
               <ul class="checklist">
                 <li>
-                  <b>✓</b> Work in the shared interconnect area and Rack R13.
+                  <b>✓</b> Inspect the assigned server in Rack R12.
                 </li>
                 <li>
                   <b>✓</b> Trace permitted cable and endpoint relationships.
                 </li>
                 <li>
-                  <b>✓</b> Record matches, mismatches, or unreadable labels.
+                  <b>✓</b> Save each check on the device before moving on.
                 </li>
               </ul>
             </article>
             <article class="story-card restrictions">
               <span class="eyebrow">Three constraints. One real workflow.</span>
-              <h3>Sam cannot take the whole data center with him.</h3>
+              <h3>Alex cannot take the whole data center with him.</h3>
               <p>
-                Multiple customers share the building. Sam can inspect the
-                panel, but cannot enter Aster’s Rack R12. The remote server is
-                visible only as limited connection context.
+                Multiple customers share the building. Alex can inspect the assigned Server S-12 in Rack R12. The remote panel is carried as limited connection context, without permission to inspect it.
               </p>
               <p>
-                Inside this fictional secure area, his tablet must stay offline.
-                A live inventory portal cannot answer the next question.
+                Inside a secure equipment area with no usable network, a live inventory portal cannot answer Alex’s next question. The saved graph still can.
               </p>
               <div class="quote">
                 Where does this cable go—and is its label what we expected?
               </div>
               <p class="note">
-                Morgan, the facility manager, sees the whole facility. Sam
+                Morgan, the facility manager, sees the whole facility. Alex
                 carries only the scope prepared for his assigned task.
               </p>
             </article>
@@ -1110,8 +1110,8 @@
               <span class="step-num">01 — BEFORE THE FIELD</span>
               <h3>Pack the right graph.</h3>
               <p>
-                The server starts from Sam’s task, follows relevant
-                relationships and applies his information permissions. Sam saves
+                The server starts from Alex’s task, follows relevant
+                relationships and applies his information permissions. Alex saves
                 the resulting package before entering.
               </p>
               <div class="screen">
@@ -1132,8 +1132,8 @@
                 <span class="tag">LOCAL CONNECTION PATH</span
                 ><strong class="route"
                   >P-3 / Port 8 → Cable C-10<br />→ S-12 / NIC 2</strong
-                ><span>Inventory label: C-10</span><br /><span class="warn"
-                  >Observed label: C-18 · Mismatch</span
+                ><span>Inventory label: C-10</span><br /><span class="good"
+                  >Observed label: C-10 · Matches</span
                 >
               </div>
             </article>
@@ -1141,8 +1141,7 @@
               <span class="step-num">03 — BACK ONLINE</span>
               <h3>Bring back the evidence.</h3>
               <p>
-                Sam syncs the observation. Morgan receives the mismatch for
-                review before replacement. The inventory baseline stays intact.
+                Alex syncs the five saved observations. Morgan receives the results before replacement. The inventory baseline stays intact.
               </p>
               <div class="screen">
                 <span class="tag">RECEIPT-CONFIRMED SYNC</span
@@ -1154,9 +1153,7 @@
             </article>
           </div>
           <p class="note" style="color: #acc0d4; margin-top: 25px">
-            C-18 is an example field observation, not a new graph resource. A
-            label mismatch is evidence to investigate, not proof of incorrect
-            wiring.
+            The current main demo follows successful checks. Observations remain separate from the inventory, including when a label differs or cannot be read.
           </p>
         </div>
       </section>
@@ -1186,7 +1183,7 @@
               </div>
               <p>
                 The ontology describes the world. Server-side policy decides
-                what Sam may carry. Relate makes that permitted graph available
+                what Alex may carry. Relate makes that permitted graph available
                 on the device.
               </p>
               <p class="note">
@@ -1202,17 +1199,17 @@
               <thead>
                 <tr>
                   <th>Relationship</th>
-                  <th>What it tells Sam</th>
+                  <th>What it tells Alex</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><code>locatedIn</code></td>
-                  <td>Patch panel P-3 is in Rack R13.</td>
+                  <td>Server S-12 is in Rack R12.</td>
                 </tr>
                 <tr>
                   <td><code>partOf</code></td>
-                  <td>Port 8 belongs to Patch panel P-3.</td>
+                  <td>NIC 2 belongs to Server S-12.</td>
                 </tr>
                 <tr>
                   <td><code>endpoint</code></td>
@@ -1341,18 +1338,15 @@ RETURN a.key AS source,
                 <div>
                   <strong>Morgan → Find the scope</strong>
                   <p>
-                    Open Knowledge graph, select WO-1043 and isolate the
-                    package. Compare it with the facility-wide view.
+                    Open the manager overview, preview Alex’s WO-1042 and compare the portable scope with the whole facility.
                   </p>
                 </div>
               </li>
               <li>
                 <div>
-                  <strong>Sam → Prepare the task</strong>
+                  <strong>Alex → Prepare the task</strong>
                   <p>
-                    Switch role. Open P-3 cable reconciliation and prepare it
-                    for offline use. If already prepared, choose View local
-                    graph.
+                    Choose Start Alex’s demo at the entry page. Open the server inspection and prepare the assigned task while connected.
                   </p>
                 </div>
               </li>
@@ -1360,9 +1354,7 @@ RETURN a.key AS source,
                 <div>
                   <strong>Disconnect → Explore and inspect</strong>
                   <p>
-                    Use the clearly labeled offline simulation for a quick
-                    walkthrough. Reload, reopen the task, trace Port 8 to Cable
-                    C-10, then save a mismatch with observed value C-18.
+                    Use the labeled offline simulation, then reload and reopen the task. Check the server identity, rack position and both cables. Choose Matches, then Save observation for each check.
                   </p>
                 </div>
               </li>
@@ -1370,9 +1362,7 @@ RETURN a.key AS source,
                 <div>
                   <strong>Reconnect → Return the result</strong>
                   <p>
-                    Reconnect the demo, sync the observation and switch to
-                    Morgan’s Inspection results. The mismatch is ready for
-                    review.
+                    Reconnect, sync the five observations and switch to Morgan. Open received results to read the returned evidence.
                   </p>
                 </div>
               </li>
@@ -1380,6 +1370,16 @@ RETURN a.key AS source,
           </div>
         </div>
       </section>
+      <section class="video-supplement" id="videos"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">WATCH THE WORKFLOW</span><h2>A closer look, in three short films.</h2></div><p>A short overview and two walkthroughs. Play here or open a larger view.</p></div><div class="video-grid"><article class="video-item" id="demo-movie"><video id="concept-video" controls playsinline preload="metadata" poster="/media/concept-poster.jpg" src="/media/graphsatchel-demo-en-calm-v3.mp4" aria-label="concept-video">
+ <track kind="captions" src="/media/graphsatchel-demo-en-calm-v3.vtt" srclang="en" label="English">
+ <track kind="captions" src="/media/graphsatchel-demo-en-calm-v3.ja.vtt" srclang="ja" label="日本語">
+ </video><div class="video-copy"><h3>GraphSatchel in brief</h3><p>Take the right equipment knowledge offline, then bring the findings back.</p><div class="video-meta"><span>1:37 · English audio</span><a href="/media/graphsatchel-demo-en-calm-v3.mp4">Open video ↗</a></div></div></article><article class="video-item" id="alex-guide"><video id="alex-video" controls playsinline preload="metadata" poster="/media/alex-poster.jpg" src="/media/graphsatchel-alex-guide-en-v1.mp4" aria-label="alex-video">
+ <track kind="captions" src="/media/graphsatchel-alex-guide-en-v1.vtt" srclang="en" label="English">
+ <track kind="captions" src="/media/graphsatchel-alex-guide-en-v1.ja.vtt" srclang="ja" label="日本語">
+ </video><div class="video-copy"><h3>Alex · Field walkthrough</h3><p>Prepare one job, inspect five items, query locally and sync.</p><div class="video-meta"><span>3:45 · English audio</span><a href="/media/graphsatchel-alex-guide-en-v1.mp4">Open video ↗</a></div><details><summary>Jump to a step</summary><ol class="chapters"><li><button type="button" data-video="alex-video" data-time="0.000000"><time>0:00</time><span>Start with Alex</span></button></li><li><button type="button" data-video="alex-video" data-time="16.533333"><time>0:16</time><span>Prepare before you disconnect</span></button></li><li><button type="button" data-video="alex-video" data-time="28.933333"><time>0:28</time><span>Reopen without a network</span></button></li><li><button type="button" data-video="alex-video" data-time="42.933333"><time>0:42</time><span>Check the asset tag</span></button></li><li><button type="button" data-video="alex-video" data-time="66.233333"><time>1:06</time><span>Pull out the serial reference</span></button></li><li><button type="button" data-video="alex-video" data-time="89.333333"><time>1:29</time><span>Locate the installed U range</span></button></li><li><button type="button" data-video="alex-video" data-time="106.500000"><time>1:46</time><span>Trace uplink A</span></button></li><li><button type="button" data-video="alex-video" data-time="139.633333"><time>2:19</time><span>Trace uplink B</span></button></li><li><button type="button" data-video="alex-video" data-time="168.466667"><time>2:48</time><span>Explore the graph you carried</span></button></li><li><button type="button" data-video="alex-video" data-time="190.000000"><time>3:10</time><span>Bring the evidence back</span></button></li><li><button type="button" data-video="alex-video" data-time="211.433333"><time>3:31</time><span>Run the demo again</span></button></li></ol></details></div></article><article class="video-item" id="manager-guide"><video id="manager-video" controls playsinline preload="metadata" poster="/media/manager-poster.jpg" src="/media/graphsatchel-manager-guide-en-v1.mp4" aria-label="manager-video">
+ <track kind="captions" src="/media/graphsatchel-manager-guide-en-v1.vtt" srclang="en" label="English">
+ <track kind="captions" src="/media/graphsatchel-manager-guide-en-v1.ja.vtt" srclang="ja" label="日本語">
+ </video><div class="video-copy"><h3>Morgan · Manager walkthrough</h3><p>Check the portable scope, handoff and returned observations.</p><div class="video-meta"><span>1:52 · English audio</span><a href="/media/graphsatchel-manager-guide-en-v1.mp4">Open video ↗</a></div><details><summary>Jump to a step</summary><ol class="chapters"><li><button type="button" data-video="manager-video" data-time="0.000000"><time>0:00</time><span>Follow the three-step workflow</span></button></li><li><button type="button" data-video="manager-video" data-time="18.300000"><time>0:18</time><span>Check what Alex can take</span></button></li><li><button type="button" data-video="manager-video" data-time="32.266667"><time>0:32</time><span>Inspect the portable equipment model</span></button></li><li><button type="button" data-video="manager-video" data-time="45.333333"><time>0:45</time><span>The technician saves the copy</span></button></li><li><button type="button" data-video="manager-video" data-time="61.200000"><time>1:01</time><span>Confirm the device save</span></button></li><li><button type="button" data-video="manager-video" data-time="77.166667"><time>1:17</time><span>See exactly what was carried</span></button></li><li><button type="button" data-video="manager-video" data-time="90.033333"><time>1:30</time><span>Read the returned findings</span></button></li></ol></details></div></article></div></div></section>
       <section class="details" id="details">
         <div class="wrap">
           <span class="eyebrow">For the technically curious</span>
@@ -1388,19 +1388,10 @@ RETURN a.key AS source,
             <summary>What has been verified?</summary>
             <div>
               <p>
-                Desktop Chromium checks covered actual Relate import, OPFS
-                persistence, close/reopen, local relationship queries,
-                inspection storage and receipt-confirmed sync. An earlier
-                end-to-end check stopped the application server and reloaded the
-                cached app before querying and saving observations. The newer
-                Sam graph views were also checked with the app’s offline
-                simulation.
+                Desktop Chromium checks covered actual Relate import, OPFS persistence, close/reopen, local relationship queries, observation storage and receipt-confirmed sync. The current recording checked all five Alex items and local queries with browser networking disabled and the app’s offline simulation enabled.
               </p>
               <p>
-                Seven backend tests cover scope exclusions, cross-user denial,
-                context-only properties, duplicate submissions, revocation and
-                transactional rollback. Production builds include the WASM
-                module and worker in the offline cache.
+                Sixteen backend and sixteen frontend tests passed. Checks cover scoped exports, permissions, duplicate submissions, revoked authority, relationship traversal and equipment interactions. Production builds include the WASM module and worker in the offline cache.
               </p>
               <p>
                 Physical iPad Safari installation, actual airplane-mode restart
@@ -1482,17 +1473,11 @@ npm run setup
 npm run build
 npm run dev</pre>
               <p>
-                Open <code>http://localhost:3000</code>. Choose Morgan or Sam at
-                the demo entry screen. The initial setup requires internet
-                access to install dependencies. Run <code>npm test</code> for
-                backend checks.
+                Open <code>http://localhost:3000</code>. Choose Alex or Morgan at the demo entry screen. Initial dependency setup needs internet access. Run <code>npm test</code> for the automated checks.
               </p>
               <p>
                 The root README contains detailed setup and offline-testing
-                guidance. <code>docs/demo-script.md</code> contains the matching
-                two-minute English storyboard and recording notes. This page
-                accompanies the planned movie; it does not contain a recorded
-                video yet.
+                guidance. <code>docs/demo-script.md</code> contains storyboard notes. The short demo and both walkthroughs can be played in the videos section above.
               </p>
             </div>
           </details>
@@ -1535,6 +1520,7 @@ npm run dev</pre>
       </section>
     </main>
     <footer>
+      <div class="wrap copyright"><span>© 2026 fukushiki</span><a href="/license.txt">MIT License</a></div>
       <div class="wrap">
         <span
           >GraphSatchel · Project overview · Fictional facility / working
@@ -1545,5 +1531,10 @@ npm run dev</pre>
         >
       </div>
     </footer>
-  </body>
+  <script>
+const videos=[...document.querySelectorAll('video')];
+videos.forEach(video=>video.addEventListener('play',()=>videos.forEach(other=>{if(other!==video)other.pause()})));
+document.querySelectorAll('[data-time]').forEach(button=>button.addEventListener('click',()=>{const video=document.getElementById(button.dataset.video);const play=()=>{video.currentTime=Number(button.dataset.time);video.play().catch(()=>video.focus())};if(video.readyState)play();else video.addEventListener('loadedmetadata',play,{once:true})}));
+videos.forEach(video=>video.addEventListener('timeupdate',()=>{const buttons=[...document.querySelectorAll(`[data-video="${video.id}"]`)];let active=null;buttons.forEach(b=>{if(Number(b.dataset.time)<=video.currentTime+.1)active=b});buttons.forEach(b=>b.setAttribute('aria-current',String(b===active)))}));
+</script></body>
 </html>

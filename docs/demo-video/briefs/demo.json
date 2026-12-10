@@ -7,6 +7,7 @@
       "layout": "asset",
       "title": "One job, no network",
       "label": "01 / FIELD WORK",
+      "actor": "alex",
       "image": "assets/cover-orientation.png",
       "lines": ["通信できない現場でも、", "設備のつながりを調べたい。"]
     },
@@ -15,14 +16,17 @@
       "layout": "asset",
       "title": "Morgan plans across the facility",
       "label": "02 / OPERATIONS",
+      "actor": "morgan",
       "image": "assets/manager.png",
       "lines": ["管理者のモーガンは施設全体を把握し、", "点検の作業を割り当てます。"]
     },
     {
       "id": "permitted-context",
       "layout": "asset",
-      "title": "Alex carries permitted context",
+      "title": "Carry a graph for one job",
       "label": "03 / WO-1042",
+      "actor": "alex",
+      "visual": "carry",
       "image": "assets/destination.png",
       "lines": ["アレックスが持ち出すのは、", "作業に必要で、許可された情報だけです。"]
     },
@@ -31,16 +35,18 @@
       "layout": "asset",
       "title": "Level 02 / Aster compute / R12",
       "label": "04 / DESTINATION",
+      "actor": "alex",
       "image": "assets/destination.png",
       "lines": ["目的地は、ハーバー・データセンターの２階。", "アスターのエリアにある、ラックＲ１２です。"]
     },
     {
       "id": "local-relate",
       "layout": "asset",
-      "title": "Relate keeps relationships local",
+      "title": "Relate keeps graph queries offline",
       "label": "05 / RELATE WASM",
+      "actor": "alex",
       "image": "assets/local-graph-focused.png",
-      "lines": ["場所と配線の関係は、端末内のリレートに保存。", "同じグラフを、階層と接続の両方から調べられます。"]
+      "lines": ["Relateが、設備のつながりを端末に保存。", "通信が切れても、場所や接続先をその場で検索できます。"]
     }
   ]
 }

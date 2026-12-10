@@ -1,0 +1,505 @@
+{
+  "title": "GraphSatchel / English submission demo",
+  "theme": "paper",
+  "fps": 30,
+  "totalFrames": 3542,
+  "scenes": [
+    {
+      "id": "facility-background",
+      "layout": "asset",
+      "title": "Before the server refresh",
+      "label": "01 / BACKGROUND",
+      "actor": "morgan",
+      "visual": "facility",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [],
+      "note": "",
+      "steps": [],
+      "image": "assets/datacenter-morgan-v1.png",
+      "video": "",
+      "trimBefore": 0,
+      "start": 0,
+      "frames": 244,
+      "cues": [
+        {
+          "text": "Harbor Data Center has separate server rooms for many customers.",
+          "start": 8,
+          "frames": 102,
+          "file": "generated/2a068b28ba19e65aeb411a897a96ba41b9c759b4d9aba50f242c57e234f2f2a0.wav"
+        },
+        {
+          "text": "Morgan, the facility manager, is preparing a server refresh.",
+          "start": 115,
+          "frames": 120,
+          "file": "generated/7b0dbac73c771df8acf2487c1aa255ef8a3d1fb1912c2fb2d9550692492cfb04.wav"
+        }
+      ]
+    },
+    {
+      "id": "assignment-handoff",
+      "layout": "asset",
+      "title": "Morgan asks Alex to inspect S-12",
+      "label": "02 / WO-1042",
+      "actor": "alex",
+      "visual": "handoff",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [],
+      "note": "",
+      "steps": [],
+      "image": "",
+      "video": "",
+      "trimBefore": 0,
+      "start": 244,
+      "frames": 225,
+      "cues": [
+        {
+          "text": "Morgan assigns Alex to inspect server S-12 before replacement.",
+          "start": 8,
+          "frames": 114,
+          "file": "generated/4e574d8fb96799982289c1f7c74d6477d5ad69c40f22d10b3edccca2c7571bbb.wav"
+        },
+        {
+          "text": "Alex must check its rack position and both uplinks.",
+          "start": 127,
+          "frames": 89,
+          "file": "generated/cbd6dd9fbbcb6e048a25afc0d7197cbf2211a4e0da81f34b59389b297c152570.wav"
+        }
+      ]
+    },
+    {
+      "id": "network-policy",
+      "layout": "asset",
+      "title": "No wireless in the work area",
+      "label": "03 / FIELD CONDITIONS",
+      "actor": "alex",
+      "visual": "policy",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [],
+      "note": "",
+      "steps": [],
+      "image": "",
+      "video": "",
+      "trimBefore": 0,
+      "start": 469,
+      "frames": 206,
+      "cues": [
+        {
+          "text": "Wireless communication is not allowed in this work area.",
+          "start": 8,
+          "frames": 87,
+          "file": "generated/250f610ef1afde51680d51c9c93cf0cb9af23a1f30bc6bb779223f67adfe6ee4.wav"
+        },
+        {
+          "text": "Alex needs to inspect offline, with no server connection.",
+          "start": 100,
+          "frames": 97,
+          "file": "generated/e73dd10173c95438d1b9c94ecc0110658325ff4a41f0fed272908ff4b351b705.wav"
+        }
+      ]
+    },
+    {
+      "id": "permitted-context",
+      "layout": "asset",
+      "title": "Carry a graph for one job",
+      "label": "04 / PREPARE ONLINE",
+      "actor": "alex",
+      "visual": "carry",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [],
+      "note": "",
+      "steps": [],
+      "image": "",
+      "video": "",
+      "trimBefore": 0,
+      "start": 675,
+      "frames": 344,
+      "cues": [
+        {
+          "text": "Before entering, Alex prepares work order WO-1042.",
+          "start": 8,
+          "frames": 140,
+          "file": "generated/efb327663ed18f89f95fef6a44c332074d7417409e416f3b2a62bd8207212c6a.wav"
+        },
+        {
+          "text": "Only information allowed for this job goes onto the device.",
+          "start": 153,
+          "frames": 98,
+          "file": "generated/34aba5cdd03a8d7ae709ea7076c924e0af77eb9a67deb10dc674da3f154c6153.wav"
+        },
+        {
+          "text": "Other customers’ equipment stays outside the package.",
+          "start": 256,
+          "frames": 79,
+          "file": "generated/8dfc77455204dbd03041b432214b39ffd82f71e5a59638ef8a37ad50338e9968.wav"
+        }
+      ]
+    },
+    {
+      "id": "prepare-relate",
+      "layout": "asset",
+      "title": "Ontology to an offline Relate graph",
+      "label": "05 / RELATE WASM",
+      "actor": "alex",
+      "visual": "workflow",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [
+        {
+          "heading": "Scoped RDF graph",
+          "detail": "Task + permissions"
+        },
+        {
+          "heading": "Relate WASM",
+          "detail": "Import the graph"
+        },
+        {
+          "heading": "OPFS store",
+          "detail": "Persist on device"
+        },
+        {
+          "heading": "Reopen + verify",
+          "detail": "Before field use"
+        }
+      ],
+      "note": "Ontology: REC + Brick + IT extension / equipment, locations and connections.",
+      "steps": [],
+      "image": "",
+      "video": "",
+      "trimBefore": 0,
+      "start": 1019,
+      "frames": 349,
+      "cues": [
+        {
+          "text": "An ontology links equipment, locations, ports and cables.",
+          "start": 8,
+          "frames": 133,
+          "file": "generated/6c5c3516ac7d8447042c6a7ee2132f92278851f8c90b49df1e92fc37c133dd31.wav"
+        },
+        {
+          "text": "Relate stores the scoped graph on the device.",
+          "start": 146,
+          "frames": 82,
+          "file": "generated/02032ac8f813a723ce00872513e90457de2f2b8b9f08afbc81246e3adffffb63.wav"
+        },
+        {
+          "text": "Reopening and querying it verifies it is ready offline.",
+          "start": 233,
+          "frames": 107,
+          "file": "generated/7664d84fb9ccadce9101fe3b31c0de7bf0c45b2a33efcbe1eeb5c9fa4f19a870.wav"
+        }
+      ]
+    },
+    {
+      "id": "destination",
+      "layout": "asset",
+      "title": "Level 02 / Aster compute / R12",
+      "label": "06 / ARRIVE ON SITE",
+      "actor": "alex",
+      "visual": "capture",
+      "device": "tablet",
+      "introImage": "assets/tablet-menu.png",
+      "calloutHeading": "Go to the assigned location",
+      "calloutLines": [
+        "Level 02",
+        "Aster compute (A2)",
+        "Rack R12 / Server S-12"
+      ],
+      "stages": [],
+      "note": "",
+      "steps": [],
+      "image": "assets/tablet-destination.png",
+      "video": "",
+      "trimBefore": 0,
+      "start": 1368,
+      "frames": 265,
+      "cues": [
+        {
+          "text": "The destination is Level 02, Aster compute, then Rack R12.",
+          "start": 8,
+          "frames": 146,
+          "file": "generated/1538269064d3b98dde978c8a9e32a2c0d67cc72de3f55c811a8963b6f7bd7177.wav"
+        },
+        {
+          "text": "The same local graph drives the location and network views.",
+          "start": 159,
+          "frames": 97,
+          "file": "generated/574a6673a94c79ae805fd44a1b52bcdc2610fffc435d5199cfa9577178fee477.wav"
+        }
+      ]
+    },
+    {
+      "id": "rack-position",
+      "layout": "asset",
+      "title": "Find S-12 at 12–13U",
+      "label": "07 / VERIFY POSITION",
+      "actor": "alex",
+      "visual": "capture",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [],
+      "note": "Rack R12 / U positions 12 and 13. Verify the installed position against the physical label.",
+      "steps": [],
+      "image": "assets/rack-front.png",
+      "video": "",
+      "trimBefore": 0,
+      "start": 1633,
+      "frames": 321,
+      "cues": [
+        {
+          "text": "Rack positions are numbered from the bottom.",
+          "start": 8,
+          "frames": 65,
+          "file": "generated/79f78155b3471fef89d792f17089140874d9ad2dfb0dc069a15d7a54ccfec50d.wav"
+        },
+        {
+          "text": "S-12 spans positions twelve and thirteen, marked 12U and 13U.",
+          "start": 78,
+          "frames": 161,
+          "file": "generated/a8af054df2b0786770b3955172000764726f8fb177a1a5c448b34e6f8dacba72.wav"
+        },
+        {
+          "text": "Alex checks these against the physical server.",
+          "start": 244,
+          "frames": 68,
+          "file": "generated/09ac56542957a6c3e6a8753f659d192c48b9a103c681baf1e3db1058106d1f5b.wav"
+        }
+      ]
+    },
+    {
+      "id": "uplink-a",
+      "layout": "asset",
+      "title": "Trace NIC 1 / C-8 / P-3 Port 7",
+      "label": "08 / TRACE UPLINK A",
+      "actor": "alex",
+      "visual": "capture",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [],
+      "note": "",
+      "steps": [],
+      "image": "assets/uplink-a.png",
+      "video": "",
+      "trimBefore": 0,
+      "start": 1954,
+      "frames": 468,
+      "cues": [
+        {
+          "text": "Uplink A starts at S-12’s network port, NIC 1.",
+          "start": 8,
+          "frames": 126,
+          "file": "generated/715184eee82df4c635019349bf73ae3bda8fb587010c353a193ee08c0dece8b0.wav"
+        },
+        {
+          "text": "C-8 is the cable label Alex checks on the equipment.",
+          "start": 139,
+          "frames": 92,
+          "file": "generated/4e1b2d6e674307ede14e1b2224a04ae48e41208d63af29c3c8af4d76c994fb69.wav"
+        },
+        {
+          "text": "It connects to patch panel P-3, Port 7.",
+          "start": 236,
+          "frames": 93,
+          "file": "generated/418b23250cb486a92298599a3c0f646da5303936fb69cec7a9d46b1e5401ea9b.wav"
+        },
+        {
+          "text": "P-3 is in another rack, R13; the line is schematic.",
+          "start": 334,
+          "frames": 125,
+          "file": "generated/9a578d6f7503bc228a325fe5e57cfbed5d67d58f92f8294477437c8240ff0bd6.wav"
+        }
+      ]
+    },
+    {
+      "id": "local-relate",
+      "layout": "asset",
+      "title": "Query the carried graph offline",
+      "label": "09 / LOCAL EVIDENCE",
+      "actor": "alex",
+      "visual": "capture",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [],
+      "note": "",
+      "steps": [],
+      "image": "assets/local-graph-focused.png",
+      "video": "",
+      "trimBefore": 0,
+      "start": 2422,
+      "frames": 216,
+      "cues": [
+        {
+          "text": "Without a network, Relate still queries these relationships.",
+          "start": 8,
+          "frames": 102,
+          "file": "generated/c653f7131fe0d9be9ff16a4f5625692f3b935547a9a293bf3258fba0bc91b617.wav"
+        },
+        {
+          "text": "Alex can follow the evidence for locations and connections.",
+          "start": 115,
+          "frames": 92,
+          "file": "generated/f0830457d9d2957a5a30015903bae7ce467ad960bb7ee82f17db03279cfc4d9b.wav"
+        }
+      ]
+    },
+    {
+      "id": "local-llm-scenario",
+      "layout": "asset",
+      "title": "Ask a local LLM, verify with Relate",
+      "label": "10 / LOCAL LLM + RELATE",
+      "actor": "alex",
+      "visual": "capture",
+      "device": "tablet",
+      "introImage": "",
+      "calloutHeading": "Where does cable C-8 go?",
+      "calloutLines": [
+        "C-8 connects S-12-NIC1",
+        "and P-3-Port7."
+      ],
+      "stages": [],
+      "note": "",
+      "steps": [],
+      "image": "assets/tablet-ai.png",
+      "video": "",
+      "trimBefore": 0,
+      "start": 2638,
+      "frames": 337,
+      "cues": [
+        {
+          "text": "Alex asks a local LLM: Where does cable C-8 go?",
+          "start": 8,
+          "frames": 120,
+          "file": "generated/610a7a5c2cb576641cd322ab37ed8dcf3f4e6b786fcf10415d009975ae5a53b1.wav"
+        },
+        {
+          "text": "Relate retrieves evidence from the graph on the device.",
+          "start": 133,
+          "frames": 89,
+          "file": "generated/8ccac3e0e8f26a900fba0e6e00e3c9a010760eeb503d92fa34a86b07593127b9.wav"
+        },
+        {
+          "text": "The answer identifies both ports, with no cloud inference.",
+          "start": 227,
+          "frames": 101,
+          "file": "generated/1320f70c68d851a21b2527e7fc7aebfd0fda4eb4ec43ff5419085af4e50e7acc.wav"
+        }
+      ]
+    },
+    {
+      "id": "return-evidence",
+      "layout": "asset",
+      "title": "Return observations to Morgan",
+      "label": "11 / RECONNECT + REVIEW",
+      "actor": "morgan",
+      "visual": "workflow",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [
+        {
+          "heading": "Alex records",
+          "detail": "Offline observation"
+        },
+        {
+          "heading": "Device outbox",
+          "detail": "Keep until receipt"
+        },
+        {
+          "heading": "Reconnect + sync",
+          "detail": "Server acknowledgement"
+        },
+        {
+          "heading": "Morgan reviews",
+          "detail": "Inventory stays intact"
+        }
+      ],
+      "note": "Record offline. Sync after reconnecting. Morgan reviews the evidence.",
+      "steps": [],
+      "image": "",
+      "video": "",
+      "trimBefore": 0,
+      "start": 2975,
+      "frames": 276,
+      "cues": [
+        {
+          "text": "Alex records observations on the device while offline.",
+          "start": 8,
+          "frames": 92,
+          "file": "generated/90f456ceca3c8c95f019b544682738470523b5c419035daf8af70943b6ba4499.wav"
+        },
+        {
+          "text": "After reconnecting, they sync for Morgan to review.",
+          "start": 105,
+          "frames": 85,
+          "file": "generated/b553523c7bd5d7213c111c73e3c98f1071d6014ac94f72f87c89bf9575d2da40.wav"
+        },
+        {
+          "text": "The inventory is not changed automatically.",
+          "start": 195,
+          "frames": 72,
+          "file": "generated/e6ee412da32b032718d29cb009a4047e4767590b2f7d5c810b35338d236a9697.wav"
+        }
+      ]
+    },
+    {
+      "id": "relate-outcome",
+      "layout": "asset",
+      "title": "Carry knowledge. Keep inspecting.",
+      "label": "12 / GRAPHSATCHEL",
+      "actor": "alex",
+      "visual": "endcard",
+      "device": "",
+      "introImage": "",
+      "calloutHeading": "",
+      "calloutLines": [],
+      "stages": [],
+      "note": "",
+      "steps": [],
+      "image": "",
+      "video": "",
+      "trimBefore": 0,
+      "start": 3251,
+      "frames": 291,
+      "cues": [
+        {
+          "text": "Carry the knowledge for one job. Keep inspecting offline.",
+          "start": 8,
+          "frames": 101,
+          "file": "generated/5cd243b47086904310b07ca3bc5f97c654487697d91b8e94130f9d03c236629a.wav"
+        },
+        {
+          "text": "GraphSatchel brings equipment relationships into the field,",
+          "start": 114,
+          "frames": 92,
+          "file": "generated/bb5257cb4787b2e75532f0f0fcea2105e98ccfa64bc867fff5921a25c2bdc1d7.wav"
+        },
+        {
+          "text": "powered by Relate.",
+          "start": 211,
+          "frames": 41,
+          "file": "generated/6224dfd8994429437f6d76464922a0e08dbf2977356da6f558a9de68441ab493.wav"
+        }
+      ]
+    }
+  ]
+}

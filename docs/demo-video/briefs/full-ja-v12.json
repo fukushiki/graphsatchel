@@ -1,0 +1,108 @@
+{
+  "title": "GraphSatchel / From central ontology to offline equipment knowledge",
+  "language": "ja",
+  "voice": "Kazuha",
+  "engine": "neural",
+  "region": "us-east-1",
+  "maxSeconds": 120,
+  "scenes": [
+    {
+      "id": "assignment",
+      "title": "点検に必要な設備の知識を、現場へ",
+      "actor": "morgan",
+      "chapter": "01 / 何を持ち出すのか",
+      "visual": "assignment",
+      "seconds": 10,
+      "lines": [
+        "管理者が、作業者にサーバーの点検を依頼しました。",
+        "通信できない現場へ、必要な設備情報を持っていきます。"
+      ]
+    },
+    {
+      "id": "ontology",
+      "title": "持ち出す元は、管理者側の設備オントロジー",
+      "actor": "morgan",
+      "chapter": "01 / 何を持ち出すのか",
+      "visual": "ontology",
+      "seconds": 16,
+      "lines": [
+        "持ち出す元は、管理者側の設備オントロジーです。",
+        "ここには、施設全体の設備と、場所や接続の関係があります。",
+        "持ち出すのは、この全体の一部です。"
+      ]
+    },
+    {
+      "id": "slice",
+      "title": "施設全体から、担当する設備と関係を切り出す",
+      "actor": "morgan",
+      "chapter": "02 / どの範囲を持ち出すのか",
+      "visual": "slice",
+      "seconds": 16,
+      "lines": [
+        "施設全体から、担当するサーバーと、その場所や配線の関係を切り出します。",
+        "作業と権限に合う範囲を、関係を保ったまま端末へ持ち出します。"
+      ]
+    },
+    {
+      "id": "local",
+      "title": "端末内のRelateに保存して、ローカルで読む",
+      "actor": "alex",
+      "chapter": "03 / ローカルで何を読めるのか",
+      "visual": "local",
+      "seconds": 12,
+      "lines": [
+        "この設備モデルを、端末内のRelateに保存します。",
+        "通信がなくても、持ち出した設備と関係をローカルで参照できます。"
+      ]
+    },
+    {
+      "id": "locate",
+      "title": "このサーバーは、どの機器棚の、どの位置？",
+      "actor": "alex",
+      "chapter": "04 / 持ち出した関係をたどる",
+      "visual": "locate",
+      "seconds": 14,
+      "lines": [
+        "現場でまず調べたいのは、このサーバーがどこにあるか。",
+        "設置場所の関係をたどり、機器棚と、その中の搭載位置を確認します。"
+      ]
+    },
+    {
+      "id": "trace",
+      "title": "このケーブルの反対側は、どこ？",
+      "actor": "alex",
+      "chapter": "04 / 持ち出した関係をたどる",
+      "visual": "trace",
+      "seconds": 22,
+      "lines": [
+        "次は、このサーバーのケーブルが、どこにつながっているか。",
+        "差し込み口であるポートから、ケーブルをたどります。",
+        "その先の接続パネルと、つながるポートまで、端末だけで確認できます。"
+      ]
+    },
+    {
+      "id": "meaning",
+      "title": "オントロジーに基づく設備の関係を、ローカルで参照",
+      "actor": "alex",
+      "chapter": "05 / 現場で使える設備モデル",
+      "visual": "meaning",
+      "seconds": 16,
+      "lines": [
+        "ローカルでも、オントロジーに基づく設備同士の関係を参照できます。",
+        "場所も、部品も、接続先も。同じ設備モデルをたどって調べられます。"
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "GraphSatchel",
+      "actor": "alex",
+      "chapter": "05 / 現場で使える設備モデル",
+      "visual": "closing",
+      "seconds": 14,
+      "lines": [
+        "中央の設備オントロジーから、仕事に必要な知識を現場へ。",
+        "GraphSatchelは、Relateでその知識をオフラインでも調べられるアプリです。"
+      ]
+    }
+  ]
+}

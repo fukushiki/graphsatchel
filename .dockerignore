@@ -6,3 +6,11 @@ backend/data
 frontend/dist
 .git
 *.zip
+
+artifacts
+docs/demo-video/out
+docs/demo-video/public
+.env
+.env.*
+*.sqlite
+*.sqlite-*

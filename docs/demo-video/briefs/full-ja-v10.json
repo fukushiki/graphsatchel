@@ -1,0 +1,121 @@
+{
+  "title": "GraphSatchel / Carry the knowledge. Inspect offline.",
+  "language": "ja",
+  "voice": "Kazuha",
+  "engine": "neural",
+  "region": "us-east-1",
+  "maxSeconds": 120,
+  "scenes": [
+    {
+      "id": "problem",
+      "title": "通信できない現場で、設備について調べたい",
+      "actor": "morgan",
+      "chapter": "01 / 点検を任される",
+      "visual": "facility",
+      "lines": [
+        "サーバーの点検中に、場所や配線の接続先を調べたい。",
+        "でも、作業エリアでは通信が使えません。"
+      ],
+      "seconds": 10
+    },
+    {
+      "id": "assignment",
+      "title": "管理者から、S-12の点検を任される",
+      "actor": "morgan",
+      "chapter": "01 / 点検を任される",
+      "visual": "assignment",
+      "lines": [
+        "管理者のモーガンは、アレックスにサーバーS-12の点検を依頼します。",
+        "管理画面では、担当者と確認する項目をまとめて見られます。"
+      ],
+      "seconds": 12
+    },
+    {
+      "id": "prepare",
+      "title": "担当する設備の情報を、端末へ保存",
+      "actor": "alex",
+      "chapter": "02 / 必要な知識を持っていく",
+      "visual": "prepare",
+      "lines": [
+        "アレックスは入室前に、担当するサーバーの情報を端末に保存。",
+        "必要な場所と配線の情報だけを持ち出せます。",
+        "一度保存すれば、現場でネットにつながなくても使えます。"
+      ],
+      "seconds": 15
+    },
+    {
+      "id": "arrive",
+      "title": "このサーバーは、どこにある？",
+      "actor": "alex",
+      "chapter": "03 / 現場の疑問を調べる",
+      "visual": "arrive",
+      "lines": [
+        "現場では、保存した作業票からサーバーの場所を確認。",
+        "2階のラックR12。取り付け位置は12Uと13Uです。"
+      ],
+      "seconds": 13
+    },
+    {
+      "id": "connection",
+      "title": "このケーブルは、どこにつながっている？",
+      "actor": "alex",
+      "chapter": "03 / 現場の疑問を調べる",
+      "visual": "connection",
+      "lines": [
+        "通信がなくても、配線の接続先を調べられます。",
+        "S-12からケーブルC-8をたどると、接続先はP-3のポート7です。",
+        "サーバーとポート、ケーブルのつながりごと持ち出しています。"
+      ],
+      "seconds": 17
+    },
+    {
+      "id": "rights",
+      "title": "接続先も、自分が点検していい？",
+      "actor": "alex",
+      "chapter": "03 / 現場の疑問を調べる",
+      "visual": "rights",
+      "lines": [
+        "では、接続先のパネルも、自分が点検してよいのでしょうか。",
+        "ここは接続先として参照できますが、立ち入りや点検は今回の対象外です。",
+        "今回は、担当するS-12側の確認を進めます。"
+      ],
+      "seconds": 17
+    },
+    {
+      "id": "another",
+      "title": "では、もう一本の配線は？",
+      "actor": "alex",
+      "chapter": "03 / 現場の疑問を調べる",
+      "visual": "another",
+      "lines": [
+        "もう一本の配線も、同じ情報からたどれます。",
+        "NIC2からケーブルC-10を通り、同じパネルのポート8につながっています。"
+      ],
+      "seconds": 11.5
+    },
+    {
+      "id": "reopen",
+      "title": "開き直しても、その場で調べ続けられる",
+      "actor": "alex",
+      "chapter": "04 / 点検を進める",
+      "visual": "reopen",
+      "lines": [
+        "アプリを開き直しても、保存した場所や接続先を確認できます。",
+        "情報を取りに戻らず、その場で次の確認に進めます。"
+      ],
+      "seconds": 11
+    },
+    {
+      "id": "closing",
+      "title": "GraphSatchel",
+      "actor": "alex",
+      "chapter": "04 / 点検を進める",
+      "visual": "closing",
+      "lines": [
+        "場所も、配線も、作業の範囲も。その場で調べて、点検を進める。",
+        "GraphSatchelは、Relateで必要な知識を現場に持ち運ぶアプリです。"
+      ],
+      "seconds": 13.5
+    }
+  ]
+}

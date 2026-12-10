@@ -2,5 +2,12 @@ node_modules
 out/
 public/assets/
 public/generated/
-src/generated.json
 src/generated.json.tmp
+
+# Narration/music caches and intermediate footage; selected exports live in
+# frontend/public/media. Keep text briefs, source art and authoring code.
+public/*-audio/
+public/bgm*/
+public/launch-bgm/
+public/walkthrough-clips/
+public/v8-assets/

@@ -1,0 +1,651 @@
+{
+  "title": "GraphSatchel 操作ガイド",
+  "fps": 30,
+  "totalFrames": 11802,
+  "scenes": [
+    {
+      "id": "opening",
+      "actor": "guide",
+      "title": "GraphSatchel 操作ガイド",
+      "action": "管理者 → 作業者 → 管理者",
+      "success": "ひとつの作業を、準備から結果の確認まで",
+      "lines": [
+        "この動画では、GraphSatchelのデモを実際に操作する手順を紹介します。",
+        "管理者が持ち出す範囲を確認し、作業者が現場で調べ、点検結果を返すところまで進めます。"
+      ],
+      "start": 0,
+      "audio": "walkthrough-audio/d4ebc0657e242d16ff3494730bf75ce0f4da8cc8c4d2d059abda824d72d88244.wav",
+      "audioStart": 12,
+      "audioFrames": 397,
+      "frames": 424,
+      "cues": [
+        {
+          "text": "この動画では、GraphSatchelのデモを実際に操作する手順を紹介します。",
+          "start": 16,
+          "frames": 161
+        },
+        {
+          "text": "管理者が持ち出す範囲を確認し、作業者が現場で調べ、点検結果を返すところまで進めます。",
+          "start": 177,
+          "frames": 232
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "actor": "guide",
+      "title": "まず、ローカルでアプリを起動",
+      "action": "npm run dev → http://localhost:3000",
+      "success": "初回は npm run setup と npm run build",
+      "lines": [
+        "セットアップ済みのプロジェクトで、ターミナルから、エヌピーエム・ラン・デブを実行します。",
+        "ブラウザーでローカルホストの三千番を開きます。初めて起動する場合の手順は、動画とセットの操作ガイドにも載せています。"
+      ],
+      "start": 424,
+      "audio": "walkthrough-audio/fc69f47dbb1457987ee0a4ef4445a7c889868b797f5148453d4f27211cac98a5.wav",
+      "audioStart": 12,
+      "audioFrames": 457,
+      "frames": 484,
+      "cues": [
+        {
+          "text": "セットアップ済みのプロジェクトで、ターミナルから、エヌピーエム・ラン・デブを実行します。",
+          "start": 12,
+          "frames": 164
+        },
+        {
+          "text": "ブラウザーでローカルホストの三千番を開きます。初めて起動する場合の手順は、動画とセットの操作ガイドにも載せています。",
+          "start": 176,
+          "frames": 293
+        }
+      ]
+    },
+    {
+      "id": "manager-login",
+      "actor": "morgan",
+      "title": "管理者 Morgan で入る",
+      "action": "Morgan Chen → Enter as Morgan",
+      "success": "Facility overview が開く",
+      "lines": [
+        "最初は管理者の画面です。モーガンのカードを選び、下のボタンから入ります。",
+        "管理者は施設全体の設備と、誰がどの作業を担当するかを確認できます。"
+      ],
+      "start": 908,
+      "audio": "walkthrough-audio/737b64c3dabfe068c86d1a1892399d8bd6b30dc7d2d0a19a03a90233b2a27b50.wav",
+      "audioStart": 12,
+      "audioFrames": 377,
+      "frames": 404,
+      "cues": [
+        {
+          "text": "最初は管理者の画面です。モーガンのカードを選び、下のボタンから入ります。",
+          "start": 16,
+          "frames": 177
+        },
+        {
+          "text": "管理者は施設全体の設備と、誰がどの作業を担当するかを確認できます。",
+          "start": 193,
+          "frames": 196
+        }
+      ]
+    },
+    {
+      "id": "manager-overview",
+      "actor": "morgan",
+      "title": "担当者と作業対象を確認",
+      "action": "Work going into the field → WO-1042",
+      "success": "Alex のサーバー点検を選ぶ",
+      "lines": [
+        "作業一覧から、アレックスが担当するサーバー点検を探します。",
+        "今回は、表示されている作業番号と対象サーバーを、この後も一貫して使います。別の作業と混ぜないようにしてください。"
+      ],
+      "start": 1312,
+      "audio": "walkthrough-audio/9c1ce1b61f1db8254bfb38b05a2bdf119c887b881e3fc658a6fd9792b9d1c5b0.wav",
+      "audioStart": 12,
+      "audioFrames": 447,
+      "frames": 474,
+      "cues": [
+        {
+          "text": "作業一覧から、アレックスが担当するサーバー点検を探します。",
+          "start": 16,
+          "frames": 147
+        },
+        {
+          "text": "今回は、表示されている作業番号と対象サーバーを、この後も一貫して使います。別の作業と混ぜないようにしてください。",
+          "start": 163,
+          "frames": 296
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "actor": "morgan",
+      "title": "作業者へ渡す範囲をプレビュー",
+      "action": "Preview scope",
+      "success": "対象設備と、許可された関係だけが表示される",
+      "lines": [
+        "プレビュー・スコープを押すと、この担当者が持ち出せる設備と関係が表示されます。",
+        "全施設のデータを渡すのではなく、作業対象から、場所、ポート、ケーブル、接続先の関係を、権限に合わせて切り出しています。"
+      ],
+      "start": 1786,
+      "audio": "walkthrough-audio/e48b665b1db00a382206b866219668d618eac48fb12bc6e0d4bb60d20fae6e96.wav",
+      "audioStart": 12,
+      "audioFrames": 461,
+      "frames": 488,
+      "cues": [
+        {
+          "text": "プレビュー・スコープを押すと、この担当者が持ち出せる設備と関係が表示されます。",
+          "start": 14,
+          "frames": 164
+        },
+        {
+          "text": "全施設のデータを渡すのではなく、作業対象から、場所、ポート、ケーブル、接続先の関係を、権限に合わせて切り出しています。",
+          "start": 178,
+          "frames": 295
+        }
+      ]
+    },
+    {
+      "id": "ttl",
+      "actor": "morgan",
+      "title": "切り出した TTL を確認",
+      "action": "Inspect extracted Turtle",
+      "success": "実際に出力する RDF を読める",
+      "lines": [
+        "下の、抽出したタートルを確認する項目を開くと、実際に渡すティーティーエルを読めます。",
+        "ここは管理者向けの確認です。プレビューしただけでは、作業者の端末に保存されたことにはなりません。"
+      ],
+      "start": 2274,
+      "audio": "walkthrough-audio/9acee93bffa48099bbbbb1d8c728445c98600bef38c8919c7e2c3d64fad650d9.wav",
+      "audioStart": 12,
+      "audioFrames": 440,
+      "frames": 467,
+      "cues": [
+        {
+          "text": "下の、抽出したタートルを確認する項目を開くと、実際に渡すティーティーエルを読めます。",
+          "start": 16,
+          "frames": 196
+        },
+        {
+          "text": "ここは管理者向けの確認です。プレビューしただけでは、作業者の端末に保存されたことにはなりません。",
+          "start": 212,
+          "frames": 240
+        }
+      ]
+    },
+    {
+      "id": "worker-login",
+      "actor": "alex",
+      "title": "作業者 Alex に切り替える",
+      "action": "Switch role → Sign out → Alex Rivera",
+      "success": "My work orders が開く",
+      "lines": [
+        "プレビューを閉じ、画面左下から役割を切り替えます。サインアウトしたら、今度はアレックスを選んで入ります。",
+        "このデモは一つのブラウザーで役割を切り替えられます。同時に開く場合は、別のブラウザープロファイルを使ってください。"
+      ],
+      "start": 2741,
+      "audio": "walkthrough-audio/205a21a164bc14f50b60673ebfd7684a9f645f03fec7fef89d84bf76e602b44e.wav",
+      "audioStart": 12,
+      "audioFrames": 512,
+      "frames": 539,
+      "cues": [
+        {
+          "text": "プレビューを閉じ、画面左下から役割を切り替えます。サインアウトしたら、今度はアレックスを選んで入ります。",
+          "start": 16,
+          "frames": 239
+        },
+        {
+          "text": "このデモは一つのブラウザーで役割を切り替えられます。同時に開く場合は、別のブラウザープロファイルを使ってください。",
+          "start": 255,
+          "frames": 269
+        }
+      ]
+    },
+    {
+      "id": "worker-task",
+      "actor": "alex",
+      "title": "担当する点検を開く",
+      "action": "WO-1042 → Prepare work",
+      "success": "対象サーバーと点検項目を確認",
+      "lines": [
+        "作業者には、自分に割り当てられた作業が表示されます。先ほど管理者が確認した点検を開きます。",
+        "対象サーバーと点検項目を確認してから、オンラインのうちに準備を進めます。"
+      ],
+      "start": 3280,
+      "audio": "walkthrough-audio/18e93aa113e81bbe2c8c2d4fe193872f00da5937c2394eee1b687fd15a57124a.wav",
+      "audioStart": 12,
+      "audioFrames": 420,
+      "frames": 447,
+      "cues": [
+        {
+          "text": "作業者には、自分に割り当てられた作業が表示されます。先ほど管理者が確認した点検を開きます。",
+          "start": 16,
+          "frames": 230
+        },
+        {
+          "text": "対象サーバーと点検項目を確認してから、オンラインのうちに準備を進めます。",
+          "start": 246,
+          "frames": 186
+        }
+      ]
+    },
+    {
+      "id": "prepare",
+      "actor": "alex",
+      "title": "設備と関係を端末へ保存",
+      "action": "Prepare for offline use",
+      "success": "Local graph verified を待つ",
+      "lines": [
+        "オフライン準備の青いボタンを押します。設備の情報と関係が、端末内のリレートに取り込まれます。",
+        "ローカルグラフ・ベリファイドと表示されるまで待ちます。ダウンロードだけでなく、保存したグラフを開き直して読めたことを確認しています。"
+      ],
+      "start": 3727,
+      "audio": "walkthrough-audio/189b2e89775d73d140b3ed2d24f6002bd2be922ad574ee62ee72224f2eae9598.wav",
+      "audioStart": 12,
+      "audioFrames": 531,
+      "frames": 558,
+      "cues": [
+        {
+          "text": "オフライン準備の青いボタンを押します。設備の情報と関係が、端末内のリレートに取り込まれます。",
+          "start": 18,
+          "frames": 222
+        },
+        {
+          "text": "ローカルグラフ・ベリファイドと表示されるまで待ちます。ダウンロードだけでなく、保存したグラフを開き直して読めたことを確認しています。",
+          "start": 240,
+          "frames": 303
+        }
+      ]
+    },
+    {
+      "id": "package",
+      "actor": "alex",
+      "title": "保存された中身を確認",
+      "action": "Package details",
+      "success": "Relate WASM / OPFS と Export TTL",
+      "lines": [
+        "パッケージの詳細を開くと、担当者、作業番号、保存先、チェックサムを確認できます。",
+        "ティーティーエルを書き出すこともできます。現場で表示するグラフは、保存したデータを端末内のリレートから読み戻したものです。"
+      ],
+      "start": 4285,
+      "audio": "walkthrough-audio/743b4b60a8e9f3307069d0459f40f58b6be261fee27c468f31bf120d58fc7b16.wav",
+      "audioStart": 12,
+      "audioFrames": 484,
+      "frames": 511,
+      "cues": [
+        {
+          "text": "パッケージの詳細を開くと、担当者、作業番号、保存先、チェックサムを確認できます。",
+          "start": 16,
+          "frames": 195
+        },
+        {
+          "text": "ティーティーエルを書き出すこともできます。現場で表示するグラフは、保存したデータを端末内のリレートから読み戻したものです。",
+          "start": 211,
+          "frames": 285
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "actor": "alex",
+      "title": "デモのオフラインに切り替える",
+      "action": "Simulate offline",
+      "success": "Offline 表示を確認",
+      "lines": [
+        "準備が終わったら、右上の、シミュレート・オフラインを押します。",
+        "これはアプリ内でサーバーへの要求を止める模擬オフラインです。機内モードや、実際の通信断の検証とは区別して使います。"
+      ],
+      "start": 4796,
+      "audio": "walkthrough-audio/b65ff9eb96b1dca5516e8c71836e95f0e659182f41d46201cb02d070c0bbc215.wav",
+      "audioStart": 12,
+      "audioFrames": 434,
+      "frames": 461,
+      "cues": [
+        {
+          "text": "準備が終わったら、右上の、シミュレート・オフラインを押します。",
+          "start": 18,
+          "frames": 125
+        },
+        {
+          "text": "これはアプリ内でサーバーへの要求を止める模擬オフラインです。機内モードや、実際の通信断の検証とは区別して使います。",
+          "start": 143,
+          "frames": 303
+        }
+      ]
+    },
+    {
+      "id": "reopen",
+      "actor": "alex",
+      "title": "再読み込みして、保存済み作業を開く",
+      "action": "ブラウザーを再読み込み → Open inspection",
+      "success": "準備した作業を開き直せる",
+      "lines": [
+        "ブラウザーを再読み込みし、保存済みの作業をもう一度開きます。",
+        "同じブラウザーと同じアドレスを使ってください。ローカルホストのポートを変えたり、サイトデータを消したりすると、別の保存先になります。"
+      ],
+      "start": 5257,
+      "audio": "walkthrough-audio/07a4f97bfa42e0118879bba779c6d39808f89f95e04a06acca6d29d503e50c9c.wav",
+      "audioStart": 12,
+      "audioFrames": 450,
+      "frames": 477,
+      "cues": [
+        {
+          "text": "ブラウザーを再読み込みし、保存済みの作業をもう一度開きます。",
+          "start": 13,
+          "frames": 151
+        },
+        {
+          "text": "同じブラウザーと同じアドレスを使ってください。ローカルホストのポートを変えたり、サイトデータを消したりすると、別の保存先になります。",
+          "start": 164,
+          "frames": 298
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "actor": "alex",
+      "title": "サーバーの設置位置を調べる",
+      "action": "Inspection → Replay tour → Inspect Server S-12",
+      "success": "ラックと搭載位置を確認できる",
+      "lines": [
+        "点検画面では、対象サーバーの設置場所を確認します。画面の案内に沿って、フロア、区画、ラックへ進みます。",
+        "ラックの中の搭載位置を確認し、どの設備を点検するのかを確かめます。この立体表示は、架空施設の位置を説明する模式図です。"
+      ],
+      "start": 5734,
+      "audio": "walkthrough-audio/9be0bd65cad2938ce3ceb1ad3831d2bc06411844126f942621ed7be6eea4bec1.wav",
+      "audioStart": 12,
+      "audioFrames": 590,
+      "frames": 617,
+      "cues": [
+        {
+          "text": "点検画面では、対象サーバーの設置場所を確認します。画面の案内に沿って、フロア、区画、ラックへ進みます。",
+          "start": 14,
+          "frames": 261
+        },
+        {
+          "text": "ラックの中の搭載位置を確認し、どの設備を点検するのかを確かめます。この立体表示は、架空施設の位置を説明する模式図です。",
+          "start": 275,
+          "frames": 327
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "actor": "alex",
+      "title": "ケーブルの接続先を調べる",
+      "action": "Trace uplink A",
+      "success": "サーバーのポートから対向ポートへ",
+      "lines": [
+        "次に、接続を確認する点検項目を選びます。サーバーのポートから、ケーブルと、その反対側のポートをたどります。",
+        "接続先の情報が見えても、その設備を現物で点検できるとは限りません。ここでの点検対象は、割り当てられたサーバーです。"
+      ],
+      "start": 6351,
+      "audio": "walkthrough-audio/a16b925f0e6e183621ffdd91dd271f366023cfcf1cff4d52164f703c1f937998.wav",
+      "audioStart": 12,
+      "audioFrames": 574,
+      "frames": 601,
+      "cues": [
+        {
+          "text": "次に、接続を確認する点検項目を選びます。サーバーのポートから、ケーブルと、その反対側のポートをたどります。",
+          "start": 16,
+          "frames": 267
+        },
+        {
+          "text": "接続先の情報が見えても、その設備を現物で点検できるとは限りません。ここでの点検対象は、割り当てられたサーバーです。",
+          "start": 283,
+          "frames": 303
+        }
+      ]
+    },
+    {
+      "id": "hands-on",
+      "actor": "alex",
+      "title": "任意：ケーブルのラベルを読む",
+      "action": "Start cable check → NIC 1 → Read cable label",
+      "success": "現場を模したラベルが表示される",
+      "lines": [
+        "ケーブルの操作も試せます。スタート・ケーブル・チェックを押し、サーバー側の一番のポートを選びます。",
+        "ぶら下がったタグを押すと、現場を模したケーブルのラベルが表示されます。設備とラベルは、この体験用の架空データです。"
+      ],
+      "start": 6952,
+      "audio": "walkthrough-audio/7f20cd73d026248dfb2241c40aba64406db8d49eec7d9882d7da0eb6839bed01.wav",
+      "audioStart": 12,
+      "audioFrames": 490,
+      "frames": 517,
+      "cues": [
+        {
+          "text": "ケーブルの操作も試せます。スタート・ケーブル・チェックを押し、サーバー側の一番のポートを選びます。",
+          "start": 16,
+          "frames": 213
+        },
+        {
+          "text": "ぶら下がったタグを押すと、現場を模したケーブルのラベルが表示されます。設備とラベルは、この体験用の架空データです。",
+          "start": 229,
+          "frames": 273
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "actor": "alex",
+      "title": "任意：接続先と結び付けて照合する",
+      "action": "Port 7 → Compare → Back to rack",
+      "success": "接続先の参照と、保存した記録を比較できる",
+      "lines": [
+        "右側のポート七番を選ぶと、ケーブルの接続先が結ばれます。コネクターをドラッグする方法でも操作できます。",
+        "これは画面内で接続先の参照を結び付けるデモです。保存したグラフとラベルを見比べられます。次へ進むときは、バック・トゥー・ラックで元の表示へ戻れます。"
+      ],
+      "start": 7469,
+      "audio": "walkthrough-audio/3dfb546e7c29c302a7809b07c688bc4b3ffede6a2800aba7b5356df0cdd9bfc2.wav",
+      "audioStart": 12,
+      "audioFrames": 634,
+      "frames": 661,
+      "cues": [
+        {
+          "text": "右側のポート七番を選ぶと、ケーブルの接続先が結ばれます。コネクターをドラッグする方法でも操作できます。",
+          "start": 16,
+          "frames": 251
+        },
+        {
+          "text": "これは画面内で接続先の参照を結び付けるデモです。保存したグラフとラベルを見比べられます。次へ進むときは、バック・トゥー・ラックで元の表示へ戻れます。",
+          "start": 267,
+          "frames": 379
+        }
+      ]
+    },
+    {
+      "id": "local-graph",
+      "actor": "alex",
+      "title": "ローカルグラフで同じ関係を読む",
+      "action": "Local graph → Both views → Expand graph",
+      "success": "Read from local Relate を確認",
+      "lines": [
+        "ローカルグラフを開くと、左で所属や設置場所、右で設備同士のつながりを確認できます。",
+        "設備を選ぶと、両方の表示で選択が対応します。サーバー、ポート、ケーブル、接続パネルが、同じ保存済みの関係で結ばれています。"
+      ],
+      "start": 8130,
+      "audio": "walkthrough-audio/0bedd5f98d3fb165b4e1fd3ee49c4edf846b452179977aa50bff39e5d5b31663.wav",
+      "audioStart": 12,
+      "audioFrames": 535,
+      "frames": 562,
+      "cues": [
+        {
+          "text": "ローカルグラフを開くと、左で所属や設置場所、右で設備同士のつながりを確認できます。",
+          "start": 16,
+          "frames": 203
+        },
+        {
+          "text": "設備を選ぶと、両方の表示で選択が対応します。サーバー、ポート、ケーブル、接続パネルが、同じ保存済みの関係で結ばれています。",
+          "start": 219,
+          "frames": 328
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "actor": "alex",
+      "title": "点検結果を入力する",
+      "action": "Inspection → Verify serial number → Matches",
+      "success": "Observed value と Field notes を入力",
+      "lines": [
+        "点検画面へ戻り、シリアル番号の項目を選びます。この例では、現物が記録と一致した想定で入力します。",
+        "一致を選び、観測した値とメモを入れます。確認できない場合は、確認不能を選んで、その理由を残せます。"
+      ],
+      "start": 8692,
+      "audio": "walkthrough-audio/3adf49e208e668cf6b8a1798ca218df29a68cb5ac8e88c0533ac9916faa374c9.wav",
+      "audioStart": 12,
+      "audioFrames": 533,
+      "frames": 560,
+      "cues": [
+        {
+          "text": "点検画面へ戻り、シリアル番号の項目を選びます。この例では、現物が記録と一致した想定で入力します。",
+          "start": 16,
+          "frames": 259
+        },
+        {
+          "text": "一致を選び、観測した値とメモを入れます。確認できない場合は、確認不能を選んで、その理由を残せます。",
+          "start": 275,
+          "frames": 270
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "actor": "alex",
+      "title": "オフラインのまま結果を保存",
+      "action": "Save observation",
+      "success": "Saved on device / Pending sync",
+      "lines": [
+        "セーブ・オブザベーションを押すと、点検結果はまずこの端末に保存されます。",
+        "端末に保存済みと表示されても、管理者にはまだ届いていません。中央の設備情報が、この操作で書き換わるわけでもありません。"
+      ],
+      "start": 9252,
+      "audio": "walkthrough-audio/beaebc8749cbfdeaeb79aece05ca6539768f2abbe2231fa268f4bacb7a247cb2.wav",
+      "audioStart": 12,
+      "audioFrames": 459,
+      "frames": 486,
+      "cues": [
+        {
+          "text": "セーブ・オブザベーションを押すと、点検結果はまずこの端末に保存されます。",
+          "start": 18,
+          "frames": 154
+        },
+        {
+          "text": "端末に保存済みと表示されても、管理者にはまだ届いていません。中央の設備情報が、この操作で書き換わるわけでもありません。",
+          "start": 172,
+          "frames": 299
+        }
+      ]
+    },
+    {
+      "id": "outbox",
+      "actor": "alex",
+      "title": "送信待ちの結果を確認",
+      "action": "Sync center",
+      "success": "1 pending observation を確認",
+      "lines": [
+        "左のシンク・センターを開き、送信待ちの結果が一件あることを確認します。",
+        "ここで、端末に保存した結果と、サーバーが受け取った結果を区別できます。通信が戻るまで、このまま作業を続けられます。"
+      ],
+      "start": 9738,
+      "audio": "walkthrough-audio/df433a592b6b0729bb91c98be2b1762b2ba1fcff1b07995e39576a8e3c8631e7.wav",
+      "audioStart": 12,
+      "audioFrames": 461,
+      "frames": 488,
+      "cues": [
+        {
+          "text": "左のシンク・センターを開き、送信待ちの結果が一件あることを確認します。",
+          "start": 16,
+          "frames": 165
+        },
+        {
+          "text": "ここで、端末に保存した結果と、サーバーが受け取った結果を区別できます。通信が戻るまで、このまま作業を続けられます。",
+          "start": 181,
+          "frames": 292
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "actor": "alex",
+      "title": "通信を戻して、結果を送る",
+      "action": "Reconnect demo → Sync results",
+      "success": "サーバーの受領後に pending が減る",
+      "lines": [
+        "右上の、リコネクト・デモでオンラインに戻し、シンク・リザルツを押します。",
+        "サーバーの受領記録が戻ると、送信待ちが減ります。保存しただけで完了とせず、受領状態まで確認してください。"
+      ],
+      "start": 10226,
+      "audio": "walkthrough-audio/a7f932e54c0a10d201f94e1d16245093dbc41b74fb4071ff900fd6b41d9ecfc1.wav",
+      "audioStart": 12,
+      "audioFrames": 427,
+      "frames": 454,
+      "cues": [
+        {
+          "text": "右上の、リコネクト・デモでオンラインに戻し、シンク・リザルツを押します。",
+          "start": 16,
+          "frames": 150
+        },
+        {
+          "text": "サーバーの受領記録が戻ると、送信待ちが減ります。保存しただけで完了とせず、受領状態まで確認してください。",
+          "start": 166,
+          "frames": 273
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "actor": "morgan",
+      "title": "管理者で受け取った結果を確認",
+      "action": "Morgan → Inspection results",
+      "success": "Alex の作業と観測値が届いている",
+      "lines": [
+        "もう一度モーガンに切り替え、インスペクション・リザルツを開きます。",
+        "アレックスの作業、点検項目、観測した値とメモを確認します。これで、準備、オフラインでの参照、記録、送信、管理者での確認までが一周しました。"
+      ],
+      "start": 10680,
+      "audio": "walkthrough-audio/5149a852498c64536cd0d2b39b19871e7ac38949d91bdfc85b19e063eaf76879.wav",
+      "audioStart": 12,
+      "audioFrames": 507,
+      "frames": 534,
+      "cues": [
+        {
+          "text": "もう一度モーガンに切り替え、インスペクション・リザルツを開きます。",
+          "start": 16,
+          "frames": 125
+        },
+        {
+          "text": "アレックスの作業、点検項目、観測した値とメモを確認します。これで、準備、オフラインでの参照、記録、送信、管理者での確認までが一周しました。",
+          "start": 141,
+          "frames": 378
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "actor": "guide",
+      "title": "自分でも、同じ順番で試してみる",
+      "action": "管理者で範囲確認 → 作業者で準備・参照 → 結果を返す",
+      "success": "この動画と同じ順番を HTML 操作ガイドで確認できます",
+      "lines": [
+        "まずは、この一つの作業を最初から最後まで試してみてください。操作ボタンと確認する表示は、セットのエイチティーエムエル操作ガイドにもまとめています。",
+        "必要な設備の知識を、現場へ。GraphSatchelなら、そのつながりごと、どこへでも持ち歩けます。"
+      ],
+      "start": 11214,
+      "audio": "walkthrough-audio/313d25b2a67e5ce698f1af403772199c64a42f78feba8694640b9443091f3c78.wav",
+      "audioStart": 12,
+      "audioFrames": 561,
+      "frames": 588,
+      "cues": [
+        {
+          "text": "まずは、この一つの作業を最初から最後まで試してみてください。操作ボタンと確認する表示は、セットのエイチティーエムエル操作ガイドにもまとめています。",
+          "start": 16,
+          "frames": 323
+        },
+        {
+          "text": "必要な設備の知識を、現場へ。GraphSatchelなら、そのつながりごと、どこへでも持ち歩けます。",
+          "start": 339,
+          "frames": 234
+        }
+      ]
+    }
+  ]
+}

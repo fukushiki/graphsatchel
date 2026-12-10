@@ -1,0 +1,54 @@
+{
+  "voice": "Matthew", "engine": "neural", "language": "en-US",
+  "films": [
+    {"id":"alex","title":"Try it yourself · Alex Rivera","subtitle":"Inspect one server. Keep its connections offline.","role":"ALEX · FIELD TECHNICIAN","chapters":[
+      {"id":"start","title":"Start with Alex","items":[
+        {"clip":"a-entry","action":"Start Alex’s demo","detail":"Alex is the main interactive demo.","text":"Start at the entry page and choose Start Alex's demo. You are Alex Rivera, the technician checking Server S twelve before its refresh."},
+        {"clip":"a-task","action":"Open the work order","detail":"WO-1042 · Server S-12 · Five checks","text":"Open Prepare work. This work order contains five checks: the asset tag, serial number, rack position, and two uplinks."}]},
+      {"id":"prepare","title":"Prepare before you disconnect","items":[
+        {"clip":"a-prepare","action":"Prepare for offline use","detail":"Wait for Local graph verified.","text":"While connected, choose Prepare for offline use. The server selects the equipment context allowed for this work order. Wait for Local graph verified: the saved graph has been reopened and read from the local Relate engine."}]},
+      {"id":"offline","title":"Reopen without a network","items":[
+        {"clip":"a-offline","action":"Simulate offline · Reopen","detail":"Same browser · Same saved work","text":"Choose Simulate offline, reload the page, and open the inspection again. In this recording, browser networking is also disabled. The prepared graph stays on this device; you do not need to return online to look up the server's connections."}]},
+      {"id":"tag","title":"Check the asset tag","items":[
+        {"clip":"a-tag","action":"Magnify asset tag","detail":"Saved reference: INV-S-12","text":"Select Verify asset tag, then magnify the front label. This is the saved inventory reference, not a live camera reading. Compare it with the label on the equipment you are inspecting."},
+        {"clip":"a-tag-save","action":"Matches → Save observation","detail":"Saving opens the next unchecked item.","text":"In this fictional walkthrough, the tag matches. Enter the observed value, choose Matches, and press Save observation. Choosing a verdict alone does not save. Saving opens the next unchecked item."}]},
+      {"id":"serial","title":"Pull out the serial reference","items":[
+        {"clip":"a-serial","action":"Pull out serial plate","detail":"Saved serial: AX-012","text":"For Verify serial number, pull out the identification plate. The enlarged reference shows serial A X zero one two, together with the server and model. These values are read from the saved graph."},
+        {"clip":"a-serial-save","action":"Record the serial check","detail":"Use Mismatch or Unable to verify when needed.","text":"Record what you found and save. If the physical value differs, choose Mismatch and describe it. If you cannot read it, choose Unable to verify. The inventory baseline remains unchanged."}]},
+      {"id":"position","title":"Locate the installed U range","items":[
+        {"clip":"a-position","action":"Highlight saved rack position","detail":"Rack R12 · 12–13U","text":"For Verify rack position, highlight the saved location. Server S twelve occupies rack positions twelve and thirteen in Rack R twelve. Compare that highlighted range with the physical rack markings."},
+        {"clip":"a-position-save","action":"Save the position check","detail":"Continue to Trace uplink A.","text":"Choose the appropriate verdict and save the observation. The next check is Trace uplink A."}]},
+      {"id":"uplink-a","title":"Trace uplink A","items":[
+        {"clip":"a-cable-a-read","action":"NIC 1 · Turn the cable tag","detail":"Fictional equipment · Cable C-8","text":"Start the cable check, select N I C one on the server rear, and turn the cable tag. The fictional tag reads C eight. This exercise is clearly labeled as a demo."},
+        {"clip":"a-cable-a-join","action":"Drag to Port 7","detail":"Server port → Cable → Patch-panel port","text":"Drag the loose connector onto the Port seven reference, or select that port. The light traces the saved relationship to Patch panel P three. This joins endpoint references; it does not perform physical recabling."},
+        {"clip":"a-cable-a-save","action":"Use in form → Save","detail":"C-8 matches the saved connection.","text":"The cable label and saved connection match. Choose Use in observation form, then Save observation. The evidence is marked as a demo simulation and kept in the local outbox."}]},
+      {"id":"uplink-b","title":"Trace uplink B","items":[
+        {"clip":"a-cable-b-read","action":"NIC 2 · Read C-10","detail":"A separate check with a blue cable","text":"Uplink B is a separate check. Select N I C two and turn the tag on the blue cable. This time the label is C ten."},
+        {"clip":"a-cable-b-join","action":"Drag to Port 8","detail":"Patch panel P-3 · Port 8","text":"Join the cable end to Port eight on Patch panel P three. The saved-reference panel names the inspection port, cable label, and destination separately. The remote destination remains context only."},
+        {"clip":"a-cable-b-save","action":"Save the fifth check","detail":"All five checks saved on this device","text":"Use the successful result in the form, then save. All five checks are now recorded on this device. They still need to be synced before the manager can read them."}]},
+      {"id":"graph","title":"Explore the graph you carried","items":[
+        {"clip":"a-graph","action":"Local graph · Expand graph","detail":"Read actual relationships from local Relate.","text":"Open Local graph and expand the view. The hierarchy shows where equipment belongs, while the network shows how it connects. Select a cable to follow the actual relationships read from local Relate."},
+        {"clip":"a-query","action":"What connects to it?","detail":"Direct graph questions · No model download required","text":"Open Ask and evidence and choose What connects to it. This direct question runs against the prepared graph without a language model. It works offline and shows the relationships supporting the answer."}]},
+      {"id":"sync","title":"Bring the evidence back","items":[
+        {"clip":"a-outbox","action":"Open Sync center","detail":"Five observations awaiting a server receipt","text":"Open Sync center. The five observations are pending, including the two explicitly labeled cable simulations. Saving on the device is separate from submitting to the manager."},
+        {"clip":"a-sync","action":"Reconnect · Sync results","detail":"Outbox clears only after server receipts.","text":"When connected again, choose Sync results. Each event stays pending until the server returns its receipt. Here the count falls from five to zero, and Morgan can now read the returned findings."}]},
+      {"id":"restart","title":"Run the demo again","items":[
+        {"clip":"a-restart","action":"Restart demo","detail":"Fresh checklist · Previous evidence kept","text":"To repeat the walkthrough, return to My work orders and choose Restart demo. The checklist starts again at zero of five, while previous saved observations and receipts are kept. Continue with the manager video to see the other side of the handoff."}]}]},
+    {"id":"manager","title":"Try it yourself · Morgan Chen","subtitle":"Check the scope. Confirm the save. Read the results.","role":"MORGAN · FACILITY MANAGER","chapters":[
+      {"id":"start","title":"Follow the three-step workflow","items":[
+        {"clip":"m-entry","action":"Enter as Morgan","detail":"The manager’s view of Alex’s visit","text":"At the entry page, choose Morgan Chen, then Enter as Morgan. You are the facility manager overseeing Alex's inspection of Server S twelve."},
+        {"clip":"m-overview","action":"Scope · Saved copy · Results","detail":"Three actions, before and after the visit","text":"The overview gives you three actions: check what Alex can take, confirm that the device saved its copy, and read the results after sync. Start with the first card."}]},
+      {"id":"preview","title":"Check what Alex can take","items":[
+        {"clip":"m-scope","action":"Check Alex’s scope","detail":"WO-1042 · Assigned Server S-12","text":"Choose Check Alex's scope. The server derives this preview from Alex's work order and permissions. It includes the assigned server, its location, ports, cables, and permitted connection context, rather than the whole facility."}]},
+      {"id":"ttl","title":"Inspect the portable equipment model","items":[
+        {"clip":"m-ttl","action":"Inspect extracted Turtle","detail":"Ontology subset · Relationships preserved","text":"Open Inspect extracted Turtle to see the actual R D F export. This is the portable part of the equipment ontology. The current prototype uses server-side extraction rules; the preview is not a language-model-generated graph."}]},
+      {"id":"handoff","title":"The technician saves the copy","items":[
+        {"clip":"m-awaiting-copy","action":"Check saved copies","detail":"Previewing does not issue or save a copy.","text":"Next, open Check saved copies. A preview alone does not issue a package or prove a device save. Alex must sign in on the field device, open the work order, and choose Prepare for offline use. If no copies exist yet, this page explains that next step."}]},
+      {"id":"confirm","title":"Confirm the device save","items":[
+        {"clip":"m-copy","action":"Refresh · Select Alex’s copy","detail":"Look for Device save confirmed.","text":"After Alex prepares the work, refresh the issued copies and select Alex's copy for work order ten forty-two. Look for Device save confirmed. The device reported successful local graph readback; this is a preparation confirmation, not live tracking of an offline technician."}]},
+      {"id":"carried","title":"See exactly what was carried","items":[
+        {"clip":"m-carried","action":"Show only carried context","detail":"Inspect the historical issued copy.","text":"Choose Show only carried context to focus on the equipment and relationships in that issued copy. You can inspect its recorded properties and scope reasons. This historical record shows what was issued, even if permissions later change."}]},
+      {"id":"results","title":"Read the returned findings","items":[
+        {"clip":"m-results","action":"Inspection results · Refresh","detail":"Received evidence is separate from inventory.","text":"After Alex reconnects and syncs, open Inspection results and refresh. Read each reported value and its notes. This walkthrough returns five successful checks, with the cable exercises explicitly labeled as simulations. In other cases, start with mismatches, unreadable checks, or authority reviews. Receiving evidence does not automatically edit the inventory."}]}]}
+  ]
+}

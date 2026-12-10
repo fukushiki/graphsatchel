@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.292
+At the entry page, choose Morgan Chen, then Enter as Morgan.
+
+00:00:04.292 --> 00:00:08.412
+You are the facility manager overseeing Alex's inspection of Server S twelve.
+
+00:00:09.067 --> 00:00:16.559
+The overview gives you three actions: check what Alex can take, confirm that the device saved its copy, and read the results after sync.
+
+00:00:16.559 --> 00:00:17.947
+Start with the first card.
+
+00:00:18.600 --> 00:00:20.492
+Choose Check Alex's scope.
+
+00:00:20.492 --> 00:00:24.510
+The server derives this preview from Alex's work order and permissions.
+
+00:00:24.510 --> 00:00:31.896
+It includes the assigned server, its location, ports, cables, and permitted connection context, rather than the whole facility.
+
+00:00:32.567 --> 00:00:36.459
+Open Inspect extracted Turtle to see the actual R D F export.
+
+00:00:36.459 --> 00:00:39.202
+This is the portable part of the equipment ontology.
+
+00:00:39.202 --> 00:00:44.951
+The current prototype uses server-side extraction rules; the preview is not a language-model-generated graph.
+
+00:00:45.633 --> 00:00:48.138
+Next, open Check saved copies.
+
+00:00:48.138 --> 00:00:51.868
+A preview alone does not issue a package or prove a device save.
+
+00:00:51.868 --> 00:00:57.335
+Alex must sign in on the field device, open the work order, and choose Prepare for offline use.
+
+00:00:57.335 --> 00:01:00.825
+If no copies exist yet, this page explains that next step.
+
+00:01:01.500 --> 00:01:07.767
+After Alex prepares the work, refresh the issued copies and select Alex's copy for work order ten forty-two.
+
+00:01:07.767 --> 00:01:09.735
+Look for Device save confirmed.
+
+00:01:09.735 --> 00:01:16.812
+The device reported successful local graph readback; this is a preparation confirmation, not live tracking of an offline technician.
+
+00:01:17.467 --> 00:01:22.434
+Choose Show only carried context to focus on the equipment and relationships in that issued copy.
+
+00:01:22.434 --> 00:01:25.589
+You can inspect its recorded properties and scope reasons.
+
+00:01:25.589 --> 00:01:29.683
+This historical record shows what was issued, even if permissions later change.
+
+00:01:30.333 --> 00:01:34.575
+After Alex reconnects and syncs, open Inspection results and refresh.
+
+00:01:34.575 --> 00:01:37.068
+Read each reported value and its notes.
+
+00:01:37.068 --> 00:01:43.160
+This walkthrough returns five successful checks, with the cable exercises explicitly labeled as simulations.
+
+00:01:43.160 --> 00:01:48.465
+In other cases, start with mismatches, unreadable checks, or authority reviews.
+
+00:01:48.465 --> 00:01:51.405
+Receiving evidence does not automatically edit the inventory.

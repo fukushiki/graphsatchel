@@ -54,6 +54,8 @@ export type WorkPackage = {
   graph: GraphData;
   store?: string;
   device_confirmed_at?: number;
+  /** Local demo attempt only; never changes the issued package or authority. */
+  demo_run_id?: string;
   owner_name?: string;
   received_observations?: number;
   scope_manifest?: Record<
@@ -76,6 +78,8 @@ export type Observation = {
   package_id: string;
   task_id: string;
   user_id: string;
+  /** Local demo attempt; omitted on submission. */
+  demo_run_id?: string;
   receipt?: { status: string; received_at: number };
 };
 export type Person = User & {

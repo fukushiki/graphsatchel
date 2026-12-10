@@ -1,0 +1,270 @@
+{
+  "title": "GraphSatchel / An offline inspection, from assignment to report",
+  "fps": 30,
+  "totalFrames": 2915,
+  "voice": "Kazuha",
+  "engine": "neural",
+  "region": "us-east-1",
+  "rate": 100,
+  "freshTextCharactersIncludingMarksRequest": 987,
+  "scenes": [
+    {
+      "id": "problem",
+      "title": "通信できない現場で、配線を点検する",
+      "actor": "morgan",
+      "chapter": "01 / 点検を依頼する",
+      "visual": "facility",
+      "lines": [
+        "サーバーを交換する前に、場所と配線が台帳どおりか確かめたい。",
+        "でも、作業エリアでは通信が使えません。"
+      ],
+      "start": 0,
+      "frames": 288,
+      "audio": "v9-audio/00f8f2339f64881f530b2c405d478f235378da97e152724856e80ca51606a801.wav",
+      "audioStart": 9,
+      "audioFrames": 267,
+      "cues": [
+        {
+          "text": "サーバーを交換する前に、場所と配線が台帳どおりか確かめたい。",
+          "start": 13,
+          "frames": 151
+        },
+        {
+          "text": "でも、作業エリアでは通信が使えません。",
+          "start": 164,
+          "frames": 112
+        }
+      ]
+    },
+    {
+      "id": "assignment",
+      "title": "管理者が、担当者と点検項目を確認",
+      "actor": "morgan",
+      "chapter": "01 / 点検を依頼する",
+      "visual": "assignment",
+      "lines": [
+        "管理者のモーガンは、アレックスにサーバーS-12の点検を依頼します。",
+        "管理画面では、担当者と確認する項目をまとめて見られます。"
+      ],
+      "start": 288,
+      "frames": 328,
+      "audio": "v9-audio/cdb193d6078e322c4f131ac59074589b6f1b4bb5d6e67e539c6b8748737f5072.wav",
+      "audioStart": 9,
+      "audioFrames": 307,
+      "cues": [
+        {
+          "text": "管理者のモーガンは、アレックスにサーバーS-12の点検を依頼します。",
+          "start": 13,
+          "frames": 145
+        },
+        {
+          "text": "管理画面では、担当者と確認する項目をまとめて見られます。",
+          "start": 158,
+          "frames": 158
+        }
+      ]
+    },
+    {
+      "id": "prepare",
+      "title": "担当する設備の情報を、端末へ保存",
+      "actor": "alex",
+      "chapter": "02 / 現場に持っていく",
+      "visual": "prepare",
+      "lines": [
+        "アレックスは入室前に、担当するサーバーの情報を端末に保存。",
+        "必要な場所と配線の情報だけを持ち出せます。"
+      ],
+      "start": 616,
+      "frames": 302,
+      "audio": "v9-audio/148ff3a064bdad81928d3e99a1fac73cd908b887533b31c094b5f995adf34a1a.wav",
+      "audioStart": 9,
+      "audioFrames": 281,
+      "cues": [
+        {
+          "text": "アレックスは入室前に、担当するサーバーの情報を端末に保存。",
+          "start": 15,
+          "frames": 152
+        },
+        {
+          "text": "必要な場所と配線の情報だけを持ち出せます。",
+          "start": 167,
+          "frames": 123
+        }
+      ]
+    },
+    {
+      "id": "arrive",
+      "title": "作業票を開いて、サーバーの場所を確認",
+      "actor": "alex",
+      "chapter": "03 / 通信なしで調べる",
+      "visual": "arrive",
+      "lines": [
+        "現場では、保存した作業票からサーバーの場所を確認。",
+        "2階のラックR12。取り付け位置は12Uと13Uです。"
+      ],
+      "start": 918,
+      "frames": 340,
+      "audio": "v9-audio/c044c68e2928563f8a32c2aed43f2a4b6a144541138de4f66938ffe4e38a869f.wav",
+      "audioStart": 9,
+      "audioFrames": 319,
+      "cues": [
+        {
+          "text": "現場では、保存した作業票からサーバーの場所を確認。",
+          "start": 13,
+          "frames": 127
+        },
+        {
+          "text": "2階のラックR12。取り付け位置は12Uと13Uです。",
+          "start": 140,
+          "frames": 188
+        }
+      ]
+    },
+    {
+      "id": "connection",
+      "title": "このサーバーは、どこにつながっている？",
+      "actor": "alex",
+      "chapter": "03 / 通信なしで調べる",
+      "visual": "connection",
+      "lines": [
+        "通信がなくても、配線の接続先を調べられます。",
+        "S-12からケーブルC-8をたどると、接続先はP-3のポート7です。"
+      ],
+      "start": 1258,
+      "frames": 325,
+      "audio": "v9-audio/a619ca6efb62b0babcd9fbee806a57bb582483fc46f44a5f9ce30ea1f1a927f0.wav",
+      "audioStart": 9,
+      "audioFrames": 304,
+      "cues": [
+        {
+          "text": "通信がなくても、配線の接続先を調べられます。",
+          "start": 13,
+          "frames": 114
+        },
+        {
+          "text": "S-12からケーブルC-8をたどると、接続先はP-3のポート7です。",
+          "start": 127,
+          "frames": 186
+        }
+      ]
+    },
+    {
+      "id": "discover",
+      "title": "実物のラベルが、台帳と違う",
+      "actor": "alex",
+      "chapter": "04 / 違いを見つけて記録",
+      "visual": "discover",
+      "lines": [
+        "では、現物と比べてみましょう。",
+        "デモのケーブルにはC-18。台帳のC-8と違います。",
+        "接続先を確かめ、ラベルの不一致を記録します。"
+      ],
+      "start": 1583,
+      "frames": 387,
+      "audio": "v9-audio/f10eda1e185f6a39171370940d1fa0dc07156a1bc0014519655b095ac0f89eba.wav",
+      "audioStart": 9,
+      "audioFrames": 366,
+      "cues": [
+        {
+          "text": "では、現物と比べてみましょう。",
+          "start": 13,
+          "frames": 72
+        },
+        {
+          "text": "デモのケーブルにはC-18。台帳のC-8と違います。",
+          "start": 85,
+          "frames": 158
+        },
+        {
+          "text": "接続先を確かめ、ラベルの不一致を記録します。",
+          "start": 243,
+          "frames": 132
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "title": "通信できなくても、その場で報告を残せる",
+      "actor": "alex",
+      "chapter": "04 / 違いを見つけて記録",
+      "visual": "record",
+      "lines": [
+        "報告は、通信できない間も端末に保存できます。",
+        "アプリを開き直しても残るので、見つけたことを持ち帰れます。"
+      ],
+      "start": 1970,
+      "frames": 282,
+      "audio": "v9-audio/96d172c46f737be3bc74c05378ecf967c5b5e8074f3b7a1292db7601b267af59.wav",
+      "audioStart": 9,
+      "audioFrames": 261,
+      "cues": [
+        {
+          "text": "報告は、通信できない間も端末に保存できます。",
+          "start": 13,
+          "frames": 112
+        },
+        {
+          "text": "アプリを開き直しても残るので、見つけたことを持ち帰れます。",
+          "start": 125,
+          "frames": 145
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "通信が戻ったら、管理者に報告が届く",
+      "actor": "morgan",
+      "chapter": "05 / 報告を受け取る",
+      "visual": "review",
+      "lines": [
+        "通信が戻ったら、保存した報告を送信。",
+        "モーガンに同じ不一致が届き、元の台帳と見比べて確認できます。"
+      ],
+      "start": 2252,
+      "frames": 298,
+      "audio": "v9-audio/8e6023d1f4197530ee4297ba45116318e038748bb28720d8f709a7a93e5be102.wav",
+      "audioStart": 9,
+      "audioFrames": 277,
+      "cues": [
+        {
+          "text": "通信が戻ったら、保存した報告を送信。",
+          "start": 13,
+          "frames": 100
+        },
+        {
+          "text": "モーガンに同じ不一致が届き、元の台帳と見比べて確認できます。",
+          "start": 113,
+          "frames": 173
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "GraphSatchel",
+      "actor": "morgan",
+      "chapter": "05 / 報告を受け取る",
+      "visual": "closing",
+      "lines": [
+        "担当する設備を調べ、違いを記録し、管理者へ届ける。",
+        "GraphSatchelは、Relateでこの点検をオフラインでも続けられるようにします。"
+      ],
+      "start": 2550,
+      "frames": 365,
+      "audio": "v9-audio/d79add2d843a53dd7906921790ed0fe27a01059cd8842fe061cfabedefc39009.wav",
+      "audioStart": 9,
+      "audioFrames": 314,
+      "cues": [
+        {
+          "text": "担当する設備を調べ、違いを記録し、管理者へ届ける。",
+          "start": 13,
+          "frames": 135
+        },
+        {
+          "text": "GraphSatchelは、Relateでこの点検をオフラインでも続けられるようにします。",
+          "start": 148,
+          "frames": 175
+        }
+      ]
+    }
+  ]
+}

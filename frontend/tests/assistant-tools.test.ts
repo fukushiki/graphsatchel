@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { collectEvidence, validatePlan } from "../src/assistant-tools.ts";
+import { collectEvidence, validatePlan, summaryFacts } from "../src/assistant-tools.ts";
 import type { GraphData } from "../src/types.ts";
 const nodes = [
   ["C-10", "Cable"],
@@ -26,6 +26,16 @@ const edges = [
 const graph: GraphData = { nodes, edges };
 const query = async (id: string) =>
   edges.filter((e) => e.source === id || e.target === id);
+test("summary facts distinguish both port endpoints from the cable and equipment", async () => {
+  const evidence = await collectEvidence({tool:"connections",resource:"C-10"},graph,query);
+  const facts = summaryFacts({...evidence, edges:[...evidence.edges,
+    {source:"C-10",relation:"endpoint",target:"S-12"},
+    {source:"C-10",relation:"endpoint",target:"outside"},
+  ]});
+  assert.deepEqual(facts.cables,[{cable:"C-10",ports:["P-3-Port8","S-12-NIC2"]}]);
+  assert.ok(!facts.resources.some((n)=>n.id==="outside"));
+  assert.ok(!JSON.stringify(facts).includes("outside"));
+});
 test("unknown/forbidden model IDs never execute graph queries", async () => {
   let calls = 0;
   const p = validatePlan({ tool: "locate", resource: "S-20" }, graph);

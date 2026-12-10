@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:03.433 --> 00:00:07.367
+Morgan, the manager, asks Alex to inspect a server.
+
+00:00:07.367 --> 00:00:12.100
+Alex needs the right equipment knowledge in a disconnected work area.
+
+00:00:12.600 --> 00:00:17.133
+In this facility, wireless communication is not allowed in the work area.
+
+00:00:17.133 --> 00:00:22.967
+Alex cannot reach the central system to look up a connection.
+
+00:00:22.967 --> 00:00:30.133
+Carrying the equipment model means checking on site, without walking back to get online.
+
+00:00:30.667 --> 00:00:34.233
+The source is the manager's equipment ontology: a model of the whole facility.
+
+00:00:34.233 --> 00:00:39.733
+It describes equipment types, properties, and relationships, including location, components, and connections.
+
+00:00:40.167 --> 00:00:45.600
+But looking at everything, which part does this job actually need?
+
+00:00:45.700 --> 00:00:49.033
+Alex carries only a relevant part of this whole.
+
+00:00:49.600 --> 00:00:55.467
+For this job, GraphSatchel extracts the assigned server, its location, ports, cables, and connection context.
+
+00:00:55.467 --> 00:01:01.100
+The scope is determined by the work order and permissions, with the relationships kept intact.
+
+00:01:01.667 --> 00:01:05.400
+That scoped equipment model is saved in Relate on Alex's device.
+
+00:01:05.400 --> 00:01:10.967
+Even without a network, Alex can read the equipment information and follow its relationships locally.
+
+00:01:11.533 --> 00:01:15.400
+Where is this server installed?
+
+00:01:15.400 --> 00:01:21.300
+Follow the location relationships to find its rack and rack position.
+
+00:01:21.867 --> 00:01:25.733
+Where does this cable lead?
+
+00:01:25.733 --> 00:01:29.667
+Follow the server's port, then the cable.
+
+00:01:29.667 --> 00:01:35.467
+Find the patch panel and its port, using only the device.
+
+00:01:36.000 --> 00:01:41.200
+These ontology-based equipment relationships are read back from the local Relate engine.
+
+00:01:41.200 --> 00:01:47.533
+Locations, components, and connections can all be explored through the same equipment model.
+
+00:01:48.100 --> 00:01:50.733
+Bring equipment knowledge to the field.
+
+00:01:50.733 --> 00:01:55.600
+With GraphSatchel, take its connections wherever you go.

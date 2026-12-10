@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:03.333 --> 00:00:06.933
+Morgan, the manager, asks Alex to inspect a server.
+
+2
+00:00:06.933 --> 00:00:10.800
+Alex needs the right equipment knowledge in a disconnected work area.
+
+3
+00:00:11.333 --> 00:00:15.200
+In this facility, wireless communication is not allowed in the work area.
+
+4
+00:00:15.200 --> 00:00:18.767
+Alex cannot reach the central system to look up a connection.
+
+5
+00:00:18.767 --> 00:00:23.667
+Carrying the equipment model means checking on site, without walking back to get online.
+
+6
+00:00:24.200 --> 00:00:28.300
+The source is the manager's equipment ontology: a model of the whole facility.
+
+7
+00:00:28.300 --> 00:00:35.433
+It describes equipment types, properties, and relationships, including location, components, and connections.
+
+8
+00:00:35.433 --> 00:00:39.233
+But looking at everything, which part does this job actually need?
+
+9
+00:00:39.233 --> 00:00:42.233
+Alex carries only a relevant part of this whole.
+
+10
+00:00:42.767 --> 00:00:49.967
+For this job, GraphSatchel extracts the assigned server, its location, ports, cables, and connection context.
+
+11
+00:00:49.967 --> 00:00:55.100
+The scope is determined by the work order and permissions, with the relationships kept intact.
+
+12
+00:00:55.633 --> 00:00:58.967
+That scoped equipment model is saved in Relate on Alex's device.
+
+13
+00:00:58.967 --> 00:01:04.533
+Even without a network, Alex can read the equipment information and follow its relationships locally.
+
+14
+00:01:05.067 --> 00:01:06.667
+Where is this server installed?
+
+15
+00:01:06.667 --> 00:01:10.733
+Follow the location relationships to find its rack and rack position.
+
+16
+00:01:11.267 --> 00:01:12.667
+Where does this cable lead?
+
+17
+00:01:12.667 --> 00:01:15.433
+Follow the server's port, then the cable.
+
+18
+00:01:15.433 --> 00:01:19.167
+Find the patch panel and its port, using only the device.
+
+19
+00:01:19.700 --> 00:01:24.067
+These ontology-based equipment relationships are read back from the local Relate engine.
+
+20
+00:01:24.067 --> 00:01:30.533
+The matching numbers and colors link the server, cable, and patch panel in the diagram to the actual local view.
+
+21
+00:01:31.067 --> 00:01:32.967
+Bring equipment knowledge to the field.
+
+22
+00:01:32.967 --> 00:01:36.500
+With GraphSatchel, take its connections wherever you go.

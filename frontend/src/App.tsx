@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   Alert,
   Avatar,
@@ -10,6 +10,7 @@ import {
   DialogContent,
   DialogActions,
   Divider,
+  Drawer,
   IconButton,
   LinearProgress,
   MenuItem,
@@ -17,6 +18,7 @@ import {
   Snackbar,
   TextField,
   Tooltip,
+  useMediaQuery,
 } from "@mui/material";
 import {
   DashboardOutlined,
@@ -38,6 +40,7 @@ import {
   CloseRounded,
   DownloadRounded,
   ShieldOutlined,
+  MenuRounded,
 } from "@mui/icons-material";
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { api } from "./api";
@@ -47,6 +50,9 @@ import GraphView from "./GraphView";
 import GraphExplorer from "./GraphExplorer";
 import FieldGraph from "./FieldGraph";
 import InspectionScene from "./InspectionScene";
+import { portConnections } from "./inspection-scene";
+import OperationsDesk from "./OperationsDesk";
+import type { CableDraft } from "./cable-inspection";
 import ManagerOrientation from "./ManagerOrientation";
 import LocalAssistantPanel from "./LocalAssistantPanel";
 import KnowledgeWorkspace from "./KnowledgeWorkspace";
@@ -72,28 +78,19 @@ import type {
 const emptyGraph: GraphData = { nodes: [], edges: [] };
 const demoUsers = [
   {
-    id: "morgan",
-    name: "Morgan Chen",
-    title: "Facility manager",
-    initials: "MC",
-    description: "The whole building. Every customer. One operational view.",
+    id: "alex", name: "Alex Rivera", title: "Server technician", initials: "AR",
+    description: "Inspect Server S-12. Read equipment labels, trace two cables, and explore its saved connections offline.",
   },
   {
-    id: "alex",
-    name: "Alex Rivera",
-    title: "Server technician",
-    initials: "AR",
-    description:
-      "Verify S-12 before the refresh. Carry only the context you need.",
+    id: "morgan", name: "Morgan Chen", title: "Facility manager", initials: "MC",
+    description: "See the other side of Alex’s visit: check the portable scope, confirm the device save, and read returned results.",
   },
   {
-    id: "sam",
-    name: "Sam Okafor",
-    title: "Interconnect technician",
-    initials: "SO",
-    description: "Reconcile P-3 cabling and verify Boreal’s S-31.",
+    id: "sam", name: "Sam Okafor", title: "Interconnect technician", initials: "SO",
+    description: "Try another field assignment: inspect patch panel P-3 and Boreal’s Server S-31.",
   },
 ];
+
 function download(name: string, text: string, type = "text/plain") {
   const url = URL.createObjectURL(new Blob([text], { type }));
   const a = document.createElement("a");
@@ -128,6 +125,9 @@ function Empty({ title, description }: { title: string; description: string }) {
 }
 
 export default function App() {
+  const compactNavigation = useMediaQuery("(max-width: 1200px)");
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  useEffect(() => setNavigationOpen(false), [compactNavigation]);
   const [user, setUser] = useState<User | null>(null),
     [boot, setBoot] = useState(true),
     [online, setOnline] = useState(navigator.onLine),
@@ -138,7 +138,7 @@ export default function App() {
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false),
-    [chosen, setChosen] = useState("morgan");
+    [chosen, setChosen] = useState("alex");
   const [tasks, setTasks] = useState<Task[]>([]),
     [packages, setPackages] = useState<WorkPackage[]>([]),
     [observations, setObservations] = useState<Observation[]>([]);
@@ -313,6 +313,18 @@ export default function App() {
       );
     });
   }
+  async function restartDemo(p: WorkPackage) {
+    await act(async () => {
+      // A new local attempt reuses the verified graph and preserves every event.
+      await relate.read(p.store!);
+      await storage.savePackage({ ...p, demo_run_id: crypto.randomUUID() });
+      await local(user!);
+      setInspectionView("checks");
+      setSelectedTask(p.task_id);
+      setNotice("Demo restarted. Previous saved observations remain in Sync center, including anything awaiting sync.");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  }
   async function sync() {
     await act(async () => {
       for (const p of packages.filter(
@@ -367,7 +379,7 @@ export default function App() {
     user?.role === "manager"
       ? [
           ["overview", "Facility overview", <DashboardOutlined />],
-          ["knowledge", "Ask & carried context", <HubOutlined />],
+          ["knowledge", "Saved copies & graph", <HubOutlined />],
           ["orders", "Work orders", <AssignmentOutlined />],
           ["access", "Access & scope", <AdminPanelSettingsOutlined />],
           ["results", "Inspection results", <FactCheckOutlined />],
@@ -402,33 +414,33 @@ export default function App() {
             </Button>
           </div>
           <div className="login-copy">
-            <span className="eyebrow">CONTEXT WITHOUT CONNECTIVITY</span>
+            <span className="eyebrow">START WITH ALEX · THE MAIN INTERACTIVE DEMO</span>
             <h1>
-              The right knowledge.
+              Go offline.
               <br />
-              On the other side of offline.
+              Keep the connections.
             </h1>
             <p>
-              Prepare a permitted slice of your facility’s graph. Inspect with
-              confidence.
-              <br />
-              Bring the evidence back when you reconnect.
+              Join Alex Rivera on a data-center inspection.
+              Take the equipment knowledge you need, trace the cables,
+              and find answers from the saved graph—even without a network.
             </p>
           </div>
           <div className="account-grid">
             {demoUsers.map((u) => (
               <button
                 key={u.id}
-                className={"account-card " + (chosen === u.id ? "chosen" : "")}
+                className={"account-card " + (u.id === "alex" ? "main-demo " : "") + (chosen === u.id ? "chosen" : "")}
+                aria-pressed={chosen === u.id}
                 onClick={() => setChosen(u.id)}
               >
-                <Avatar>{u.initials}</Avatar>
+                <div className="account-card-top"><Avatar>{u.initials}</Avatar><span className={u.id === "alex" ? "main-demo-badge" : "role-demo-badge"}>{u.id === "alex" ? "START HERE · MAIN DEMO" : u.id === "morgan" ? "MANAGER'S VIEW" : "ANOTHER FIELD SCENARIO"}</span></div>
                 <h3>{u.name}</h3>
                 <span>{u.title}</span>
                 <p>{u.description}</p>
                 <span className="account-choice">
-                  {chosen === u.id ? "Selected" : "Explore this role"}{" "}
-                  <ArrowForwardRounded fontSize="small" />
+                  {chosen === u.id ? "Selected" : "Explore this role"}
+                  {chosen !== u.id && <ArrowForwardRounded fontSize="small" />}
                 </span>
               </button>
             ))}
@@ -443,22 +455,29 @@ export default function App() {
                 busy ? <CircularProgress size={18} /> : <ArrowForwardRounded />
               }
             >
-              Enter as{" "}
-              {demoUsers.find((u) => u.id === chosen)?.name.split(" ")[0]}
+              {chosen === "alex" ? "Start Alex’s demo" : `Enter as ${demoUsers.find((u) => u.id === chosen)?.name.split(" ")[0]}`}
             </Button>
             <p>
-              Fictional data · Real server authorization · Persistent local
-              graph
+              {chosen === "alex" ? "Start in the field with Alex. Then switch to Morgan to follow the handoff." : chosen === "morgan" ? "Check the scope, the saved copy, and the returned results." : "Explore another technician’s assigned work."}
             </p>
             <small>
-              Demo password: fieldscope-demo · Use separate browser profiles to
-              compare roles simultaneously.
+              Fictional equipment · Real local graph · Works offline after preparation
             </small>
           </div>
+          <p className="login-copyright">© 2026 fukushiki · <a href="/license.txt">MIT License</a></p>
         </div>
       ) : (
-        <div className="app-shell">
-          <aside className="sidebar">
+        <div className={`app-shell ${user.role === "manager" ? "manager-workspace" : ""}`}>
+          <Drawer
+            variant={compactNavigation ? "temporary" : "permanent"}
+            open={compactNavigation ? navigationOpen : true}
+            onClose={() => setNavigationOpen(false)}
+            ModalProps={{keepMounted: true}}
+            className={`${compactNavigation ? "tablet-navigation" : "desktop-navigation"} ${user.role === "manager" ? "manager-navigation" : ""}`}
+            slotProps={{paper: {"aria-label": "Workspace navigation", sx: {width: compactNavigation ? 280 : 242}}}}
+          >
+          <aside className="sidebar" id="workspace-navigation">
+            {compactNavigation && <IconButton className="navigation-close" aria-label="Close navigation" onClick={() => setNavigationOpen(false)}><CloseRounded/></IconButton>}
             <div className="brand">
               <Mark />
               <div>
@@ -479,6 +498,7 @@ export default function App() {
                   onClick={() => {
                     setTab(String(key));
                     setSelectedTask("");
+                    setNavigationOpen(false);
                   }}
                 >
                   {icon}
@@ -522,7 +542,7 @@ export default function App() {
                 </div>
                 <Tooltip title="Switch role">
                   <IconButton
-                    onClick={() => setConfirm(true)}
+                    onClick={() => {setNavigationOpen(false); setConfirm(true);}}
                     size="small"
                     aria-label="Switch role"
                   >
@@ -532,8 +552,10 @@ export default function App() {
               </div>
             </div>
           </aside>
+          </Drawer>
           <div className="app-body">
             <header className="topbar">
+              {compactNavigation && <IconButton aria-label="Open navigation" aria-expanded={navigationOpen} aria-controls="workspace-navigation" onClick={() => setNavigationOpen(true)}><MenuRounded/></IconButton>}
               <div className="breadcrumb">
                 Harbor DC <span>/</span>{" "}
                 {user.role === "manager" ? "Operations" : "Field work"}{" "}
@@ -637,6 +659,10 @@ export default function App() {
                   tasks={tasks}
                   results={results}
                   onOrders={() => setTab("orders")}
+                  onResults={() => setTab("results")}
+                  onKnowledge={() => setTab("knowledge")}
+                  disabled={busy || disconnected}
+                  onPreview={(id) => act(async () => setPreview(await request("/admin/tasks/" + id + "/preview")))}
                 />
               )}
               {user.role === "manager" && tab === "knowledge" && (
@@ -842,8 +868,9 @@ export default function App() {
                   <PageHeading
                     kicker="EVIDENCE, NOT SILENT OVERWRITES"
                     title="Inspection results"
-                    description="Received observations remain separate from the authoritative inventory."
+                    description="Read each reported value and its notes. Start with mismatches, unverified checks and authority reviews."
                   />
+                  <Alert severity="info" sx={{ mb: 2 }}>These are the technician's findings after sync. Receiving them does not change the equipment inventory.</Alert>
                   {!results.length ? (
                     <section className="panel">
                       <Empty
@@ -964,12 +991,14 @@ export default function App() {
                         </section>
                       ) : (
                         <Inspection
-                          key={workPackage.id}
+                          key={workPackage.id + (workPackage.demo_run_id || "")}
                           workPackage={workPackage}
                           initialView={inspectionView}
                           observations={observations.filter(
-                            (o) => o.package_id === workPackage.id,
+                            (o) => o.package_id === workPackage.id && o.demo_run_id === workPackage.demo_run_id,
                           )}
+                          packagePending={observations.filter(o => o.package_id === workPackage.id && !o.receipt).length}
+                          onRestart={() => restartDemo(workPackage)}
                           onSave={async (o) => {
                             await storage.saveObservation(o);
                             await local(user);
@@ -1030,7 +1059,7 @@ export default function App() {
                             .filter((p) => p.task_id === t.id)
                             .sort((a, b) => b.issued_at - a.issued_at)[0];
                           const obs = observations.filter(
-                            (o) => o.package_id === p?.id,
+                            (o) => o.package_id === p?.id && o.demo_run_id === p?.demo_run_id,
                           );
                           const count = new Set(obs.map((o) => o.check_id))
                             .size;
@@ -1099,6 +1128,7 @@ export default function App() {
                                 </span>
                               </div>
                               <div className="task-card-actions">
+                                {p?.store && <Button disabled={busy} startIcon={<RefreshRounded />} onClick={() => restartDemo(p)}>Restart demo</Button>}
                                 {p && (
                                   <Button
                                     variant="outlined"
@@ -1221,7 +1251,7 @@ export default function App() {
               )}
             </main>
             <footer className="app-footer">
-              <span>GraphSatchel · Fictional facility / working prototype</span>
+              <span>© 2026 fukushiki · <a href="/license.txt">MIT License</a> · Fictional demo</span>
               <span>
                 {user.role === "manager"
                   ? "Central RDF inventory"
@@ -1239,7 +1269,7 @@ export default function App() {
       >
         <DialogTitle>
           <div className="dialog-title">
-            <span>Portable scope · {preview?.task_id}</span>
+            <span>What {tasks.find(t => t.id === preview?.task_id)?.owner_name.split(" ")[0] || preview?.user_id} can take · {preview?.task_id}</span>
             <IconButton
               onClick={() => setPreview(null)}
               aria-label="Close preview"
@@ -1252,11 +1282,15 @@ export default function App() {
           {preview && (
             <>
               <Alert severity="info">
-                This is exactly the graph projection prepared for{" "}
-                {preview.user_id}. {preview.graph.nodes.length} resources ·{" "}
-                {preview.graph.edges.length} relationships · policy v
-                {preview.policy_version}.
+                Check the assigned target, its location and permitted connections.
+                This server-generated preview contains {preview.graph.nodes.length} resources and {preview.graph.edges.length} relationships.
+                It has not been issued or saved to the technician's device.
               </Alert>
+              <div className="preview-task-summary">
+                <strong>{tasks.find(t => t.id === preview.task_id)?.owner_name || preview.user_id} · {identifierLabel(preview.target)}</strong>
+                <span>{preview.checks.length} inspection checks · Scope selected from the work order and permissions</span>
+                <p><b>Next:</b> The technician signs in on their device and selects <b>Prepare for offline use</b>. Return to <b>Check saved copies</b> to confirm the save.</p>
+              </div>
               <div className="preview-graph">
                 <GraphView graph={preview.graph} selected={preview.target} />
               </div>
@@ -1287,6 +1321,7 @@ export default function App() {
           >
             Download TTL
           </Button>
+          <Button variant="contained" onClick={() => { setPreview(null); setTab("knowledge"); }}>Check saved copies</Button>
           <Button onClick={() => setPreview(null)}>Close</Button>
         </DialogActions>
       </Dialog>
@@ -1346,6 +1381,10 @@ function Overview({
   tasks,
   results,
   onOrders,
+  onResults,
+  onKnowledge,
+  onPreview,
+  disabled,
 }: {
   graph: GraphData;
   people: Person[];
@@ -1353,6 +1392,10 @@ function Overview({
   tasks: Task[];
   results: any[];
   onOrders: () => void;
+  onResults: () => void;
+  onKnowledge: () => void;
+  onPreview: (id: string) => void;
+  disabled: boolean;
 }) {
   const [view, setView] = useState("graph");
   const [floor, setFloor] = useState("F02"),
@@ -1372,61 +1415,13 @@ function Overview({
   );
   const selected = graph.nodes.find((n) => n.id === rack),
     assets = graph.nodes.filter((n) => parent(n.id) === rack);
-  const mismatches = results.filter(
-    (r) => r.observation.verdict !== "match",
-  ).length;
   return (
     <>
-      <div className="overview-heading">
-        <PageHeading
-          kicker="HARBOR DATA CENTER"
-          title="One graph. Every perspective."
-          description="Explore every relationship. See precisely which context each person carries."
-        />
-        <Button
-          variant="contained"
-          endIcon={<ArrowForwardRounded />}
-          onClick={onOrders}
-        >
-          Prepare field work
-        </Button>
-      </div>
+      <OperationsDesk graph={graph} tasks={tasks} results={results} disabled={disabled}
+        onOrders={onOrders} onResults={onResults} onKnowledge={onKnowledge} onPreview={onPreview} />
+      <details className="manager-facility-details">
+      <summary>Explore the full facility inventory</summary>
       <ManagerOrientation graph={graph} tasks={tasks} />
-      <div className="stats-grid">
-        <div className="stat-card">
-          <ApartmentRounded />
-          <div>
-            <span>FACILITY COVERAGE</span>
-            <strong>
-              4 <small>floors</small>
-            </strong>
-            <p>3 customers + shared infrastructure</p>
-          </div>
-        </div>
-        <div className="stat-card">
-          <AssignmentOutlined />
-          <div>
-            <span>ACTIVE WORK ORDERS</span>
-            <strong>
-              {tasks.length} <small>assigned</small>
-            </strong>
-            <p>
-              {tasks.filter((t) => t.day === "tomorrow").length} scheduled for
-              tomorrow
-            </p>
-          </div>
-        </div>
-        <div className="stat-card">
-          <FactCheckOutlined />
-          <div>
-            <span>FIELD EXCEPTIONS</span>
-            <strong>
-              {mismatches} <small>reported</small>
-            </strong>
-            <p>Based on received observations</p>
-          </div>
-        </div>
-      </div>
       <div className="overview-view-switch">
         <button
           className={view === "graph" ? "active" : ""}
@@ -1630,6 +1625,7 @@ function Overview({
           </section>
         </div>
       )}
+      </details>
       <section className="panel workflow-strip">
         <div>
           <span>01</span>
@@ -1659,6 +1655,8 @@ function Inspection({
   onSave,
   onSync,
   onPrepare,
+  onRestart,
+  packagePending,
   busy,
   disconnected,
   onError,
@@ -1669,6 +1667,8 @@ function Inspection({
   onSave: (o: Observation) => Promise<void>;
   onSync: () => void;
   onPrepare: () => void;
+  onRestart: () => Promise<void>;
+  packagePending: number;
   busy: boolean;
   disconnected: boolean;
   onError: (s: string) => void;
@@ -1687,12 +1687,21 @@ function Inspection({
     [graphReady, setGraphReady] = useState(false),
     [dirty, setDirty] = useState(false);
   const [aiEvidence, setAiEvidence] = useState<Evidence | null>(null);
+  const savingRef = useRef(false);
   const check = p.checks.find((c) => c.id === checkId)!;
   const latest = (id: string) =>
     observations
       .filter((o) => o.check_id === id)
       .sort((a, b) => b.observed_at.localeCompare(a.observed_at))[0];
   const current = latest(checkId);
+  const expectedConnections = portConnections(graph, p.target, check.origin_port);
+  const expectedConnection = expectedConnections.length === 1 ? expectedConnections[0] : undefined;
+  function endpointName(port: GraphData["nodes"][number]) {
+    const parentId = graph.edges.find(e => e.source === port.id && e.relation === "partOf")?.target;
+    const parent = graph.nodes.find(n => n.id === parentId);
+    const portName = identifierLabel(port.id).split(" / ").at(-1);
+    return parent ? `${resourceLabel(parent)} · ${portName}` : resourceLabel(port);
+  }
   useEffect(() => {
     let cancelled = false;
     setGraphReady(false);
@@ -1734,10 +1743,30 @@ function Inspection({
     return () => window.removeEventListener("beforeunload", handler);
   }, [dirty]);
   const done = new Set(observations.map((o) => o.check_id)).size,
-    pending = observations.filter((o) => !o.receipt).length;
+    pending = packagePending;
   const node = graph.nodes.find((n) => n.id === selected);
+  function advanceAfterSave() {
+    const index = p.checks.findIndex((c) => c.id === checkId);
+    const next = [...p.checks.slice(index + 1), ...p.checks.slice(0, index)]
+      .find((c) => !observations.some((o) => o.check_id === c.id));
+    if (!next) return;
+    setCheckId(next.id);
+    window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(() =>
+        document.getElementById("active-inspection-check")?.scrollIntoView({
+          behavior: "auto", block: "start",
+        }),
+      ),
+    );
+  }
   async function save() {
-    if (verdict === "incomplete") return;
+    if (savingRef.current || busy || verdict === "incomplete") return;
+    if (current && !dirty && current.verdict === verdict) {
+      setDirty(false);
+      advanceAfterSave();
+      return;
+    }
+    savingRef.current = true;
     setSaving(true);
     try {
       await onSave({
@@ -1750,15 +1779,30 @@ function Inspection({
         package_id: p.id,
         task_id: p.task_id,
         user_id: p.user_id,
+        ...(p.demo_run_id ? { demo_run_id: p.demo_run_id } : {}),
       });
       setDirty(false);
+      advanceAfterSave();
     } catch (e) {
       onError(e instanceof Error ? e.message : String(e));
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }
+  function useCableDraft(draft: CableDraft) {
+    if (dirty && !window.confirm("Replace the unsaved observation form with this demo evidence?")) return false;
+    setVerdict(draft.verdict);
+    setActual(draft.actual);
+    setNote(draft.note);
+    setDirty(true);
+    if (!window.matchMedia("(min-width: 1050px)").matches) {
+      window.requestAnimationFrame(() => document.getElementById("inspection-observation-form")?.scrollIntoView({ behavior: "auto", block: "start" }));
+    }
+    return true;
+  }
   function selectCheck(id: string) {
+    if (savingRef.current) return;
     if (dirty && !window.confirm("Discard unsaved changes to this check?"))
       return;
     setCheckId(id);
@@ -1779,6 +1823,11 @@ function Inspection({
             Saved {time(p.issued_at)}
           </span>
         </div>
+        <div className="package-actions">
+        <Button startIcon={<RefreshRounded />} disabled={busy || saving || !graphReady} onClick={() => {
+          if (dirty && !window.confirm("Restart the demo and discard this unsaved draft? Saved observations will be kept.")) return;
+          void onRestart();
+        }}>Restart demo</Button>
         <Button
           startIcon={<SyncRounded />}
           variant="contained"
@@ -1789,11 +1838,12 @@ function Inspection({
         >
           Sync {pending ? `(${pending})` : "results"}
         </Button>
+        </div>
       </div>
       <div
         className={
           "inspection-layout " +
-          (["graph", "ask"].includes(view) ? "graph-mode" : "")
+          (["graph", "ask"].includes(view) ? "graph-mode" : view === "checks" ? "checks-mode" : "")
         }
       >
         <section className="panel checks-panel">
@@ -1813,6 +1863,7 @@ function Inspection({
               return (
                 <button
                   key={c.id}
+                  disabled={saving}
                   className={checkId === c.id ? "selected" : ""}
                   onClick={() => selectCheck(c.id)}
                 >
@@ -1858,29 +1909,42 @@ function Inspection({
               <button
                 className={view === id ? "selected" : ""}
                 key={id}
+                disabled={saving}
                 onClick={() => setView(id)}
               >
                 {label}
               </button>
             ))}
           </div>
-          <div hidden={view !== "checks"}>
-            <InspectionScene graph={graph} ready={graphReady} workPackage={p} check={check} onExplore={() => setView("graph")} />
+          {view === "checks" && (
+            <div className="inspection-current-check" id="active-inspection-check" aria-live="polite">
+              <span>CHECK {p.checks.findIndex((c) => c.id === checkId) + 1} OF {p.checks.length}</span>
+              <h2 key={checkId}>{check.label}</h2>
+            </div>
+          )}
+          <div className="inspection-visual" hidden={view !== "checks"}>
+            <InspectionScene graph={graph} ready={graphReady} workPackage={p} check={check} onExplore={() => setView("graph")} onCableDraft={useCableDraft} />
           </div>
           {view === "checks" ? (
-            <div className="inspection-form">
-              <span className="eyebrow">
-                {check.resource} · {checkId.toUpperCase()}
-              </span>
-              <h2>{check.label}</h2>
-              <div className="expected">
-                <span>INVENTORY EXPECTATION</span>
-                <strong>{check.expected}</strong>
-                <small>
-                  Snapshot from central inventory v{p.inventory_version}
-                </small>
+            <div className="inspection-form" id="inspection-observation-form" aria-busy={saving} style={{scrollMarginTop: 85}}>
+              <h3 className="observation-heading">Record observation</h3>
+              <div className="expected" aria-label="Saved inspection reference">
+                <span>{check.origin_port ? "SAVED CONNECTION" : "SAVED REFERENCE"}</span>
+                {expectedConnection ? <>
+                  <dl className="expected-connection">
+                    <div><dt>Inspect here</dt><dd>{endpointName(expectedConnection.port)}</dd></div>
+                    <div><dt>Cable label</dt><dd>{expectedConnection.cable.label}</dd></div>
+                    <div><dt>Connects to</dt><dd>{endpointName(expectedConnection.destination)}</dd></div>
+                  </dl>
+                  <p className="expected-boundary">Destination is reference only.</p>
+                </> : <strong>{check.expected}</strong>}
+                <small>Saved for offline use · Inventory v{p.inventory_version}</small>
               </div>
               <h4>What did you find?</h4>
+              <p className="subtle">
+                Choose a verdict, add any evidence, then press Save observation
+                to save and continue to the next unchecked item.
+              </p>
               <div className="verdict-options">
                 {[
                   ["match", "Matches", "As recorded"],
@@ -1890,9 +1954,11 @@ function Inspection({
                   <button
                     className={(verdict === v ? "selected " : "") + v}
                     key={v}
+                    disabled={saving || busy}
                     onClick={() => {
                       setVerdict(v as Observation["verdict"]);
-                      setDirty(true);
+                      setDirty(!current || current.verdict !== v ||
+                        current.actual !== actual || current.note !== note);
                     }}
                   >
                     <CheckCircleOutlineRounded />
@@ -1904,6 +1970,7 @@ function Inspection({
               <TextField
                 label="Observed value"
                 fullWidth
+                disabled={saving}
                 value={actual}
                 onChange={(e) => {
                   setActual(e.target.value);
@@ -1916,7 +1983,9 @@ function Inspection({
                 label="Field notes"
                 fullWidth
                 multiline
-                minRows={3}
+                disabled={saving}
+                minRows={2}
+                maxRows={4}
                 value={note}
                 onChange={(e) => {
                   setNote(e.target.value);
@@ -1935,9 +2004,12 @@ function Inspection({
                 <Button
                   variant="contained"
                   disabled={
-                    saving || verdict === "incomplete" || (!dirty && !!current)
+                    saving || busy || verdict === "incomplete" || (!dirty && !!current)
                   }
-                  onClick={save}
+                  onClick={(event) => {
+                    if (event.detail > 1) return;
+                    void save();
+                  }}
                   startIcon={
                     saving ? (
                       <CircularProgress size={16} />
@@ -1949,6 +2021,12 @@ function Inspection({
                   Save observation
                 </Button>
               </div>
+              {done === p.checks.length && (
+                <Alert severity="success">
+                  All checks are saved on this device. Sync results to send them
+                  to operations.
+                </Alert>
+              )}
               <div className="local-hint">
                 <ShieldOutlined fontSize="small" /> Saved locally first. The
                 inventory baseline stays unchanged.
@@ -2020,6 +2098,8 @@ function Inspection({
             />
           </div>
         </section>
+        <details className="inspection-context" open={view === "checks" ? undefined : true} key={view === "checks" ? "compact" : "expanded"}>
+          <summary>Equipment details &amp; connected context</summary>
         <section className="panel context-panel">
           <div className="panel-header">
             <h3>Asset context</h3>
@@ -2085,6 +2165,7 @@ function Inspection({
             <i /> Live query · local Relate graph
           </span>
         </section>
+        </details>
       </div>
     </>
   );

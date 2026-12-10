@@ -6,7 +6,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "prompt",
-      includeAssets: ["graphsatchel-icon.png"],
+      includeAssets: ["graphsatchel-icon.png", "license.txt"],
       manifest: {
         name: "GraphSatchel · Offline field operations",
         short_name: "GraphSatchel",

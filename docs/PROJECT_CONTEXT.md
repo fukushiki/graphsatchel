@@ -11,8 +11,8 @@ The central inventory now uses REC spaces and Brick equipment with a small IT ex
 ## Who does what
 
 - **Morgan, operations manager:** reviews the facility inventory, previews what the assigned technician can carry, distinguishes a generated preview from an issued copy and a device-confirmed save, and reviews returned observations.
-- **Sam, field technician:** uses an iPad to inspect P-3 on WO-1043. In the English demo, Sam follows P-3 port 8 → C-10 → S-12 NIC 2 and records that the physical label reads C-18. A mismatch is evidence, not an automatic inventory edit.
-- **Alex, field technician:** WO-1042 checks rack S-12 and is the shorter local smoke-test path in [the Mac setup guide](LOCAL_SETUP_JA.md). Keep Sam's storyline consistent when recording [the English demo](demo-script.md).
+- **Sam, field technician:** the alternative scenario inspects P-3 on WO-1043. The earlier English storyboard follows P-3 port 8 → C-10 → S-12 NIC 2 and records C-18. Preserve this scenario when working on that historical storyboard; a mismatch is evidence, not an automatic inventory edit.
+- **Alex, field technician:** the current main interactive demo checks Server S-12 on WO-1042: asset tag, serial, rack position, uplink A (NIC 1/C-8/Port 7) and uplink B (NIC 2/C-10/Port 8). Current entry and About pages lead with Alex; the latest English guides use successful cable checks. See [the current media release](demo-video/launch-media.md) and [the Mac setup guide](LOCAL_SETUP_JA.md).
 
 All identities and data are fictional. Desktop is the operations/reviewer surface; iPad is the field target.
 
@@ -23,11 +23,24 @@ All identities and data are fictional. Desktop is the operations/reviewer surfac
 - The PWA service worker caches the app, not server API responses. IndexedDB holds package metadata and the observation outbox. Offline observations are append-only. Repeated submission of the same observation must be idempotent, and the outbox clears only after the server issues a receipt. Stale permission or assignment sends evidence to review; it does not silently change inventory. Nothing remotely erases a copy already taken offline.
 - Questions should show which relationships support the answer. Direct queries already provide a non-LLM route. Optional Gemma 3 1B runs locally through WebLLM and may select only validated, read-only tools against the prepared graph. Model preparation and offline package readiness are separate. Do not present an untested model path as working, or make basic inspection depend on it.
 
-## Starting point and first useful milestone
+## Current priority: submission preparation
 
-The local baseline is the extracted v0.5 archive. On this Mac a temporary copy passed setup, build and 16 automated tests; FastAPI served the homepage and service worker in-process. Repository notes document earlier desktop browser checks. Neither proves a physical iPad cold start, Gemma inference on the target, or Docker deployment. Check the current checkout and environment before relying on this baseline.
+The accepted site uses the original explanation-led layout with small selected
+video cards in both languages. Keep only the calm concept movie on the site.
+The current reviewer scenario is Alex's five successful checks, followed by
+Morgan's scope, saved-copy and returned-evidence views.
 
-Recommended first milestone: run the app locally, then on a trusted HTTPS origin on the intended iPad. Prepare Sam's work order while online in the same Safari or installed Home Screen app used for the test. Disconnect, close and reopen, query the stored graph, save one uniquely identified observation, reconnect, and confirm Morgan sees it exactly once after retry. Record what was actually verified, and distinguish a simulated offline run from airplane mode. Do not start with a broad rewrite or change hosting simply to demonstrate the concept.
+Use the root README and `docs/REVIEWER_GUIDE.md` as the recipient entry points.
+App runtime and six selected videos are part of the source delivery; local
+production recordings and voice/music caches are not. `npm run build:about`
+uses committed template/translation/chapter metadata. Source packaging must
+preserve the user's work and omit databases, credentials and generated caches.
+See `docs/SUBMISSION.md` for packaging and the remaining event-specific checks.
+
+Continue recording what actually passes in `docs/verification.md`. Do not infer
+physical-iPad, hardware airplane-mode, Docker, live-model or CI execution from a
+desktop build. Publication, remote pushes and actual submission remain separate
+actions from preparing a reviewable local archive.
 
 ## Where to look next
 

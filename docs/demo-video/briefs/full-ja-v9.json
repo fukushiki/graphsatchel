@@ -1,0 +1,15 @@
+{
+ "title":"GraphSatchel / An offline inspection, from assignment to report",
+ "language":"ja", "voice":"Kazuha", "engine":"neural", "region":"us-east-1", "maxSeconds":119,
+ "scenes":[
+  {"id":"problem","title":"通信できない現場で、配線を点検する","actor":"morgan","chapter":"01 / 点検を依頼する","visual":"facility","lines":["サーバーを交換する前に、場所と配線が台帳どおりか確かめたい。","でも、作業エリアでは通信が使えません。"]},
+  {"id":"assignment","title":"管理者が、担当者と点検項目を確認","actor":"morgan","chapter":"01 / 点検を依頼する","visual":"assignment","lines":["管理者のモーガンは、アレックスにサーバーS-12の点検を依頼します。","管理画面では、担当者と確認する項目をまとめて見られます。"]},
+  {"id":"prepare","title":"担当する設備の情報を、端末へ保存","actor":"alex","chapter":"02 / 現場に持っていく","visual":"prepare","lines":["アレックスは入室前に、担当するサーバーの情報を端末に保存。","必要な場所と配線の情報だけを持ち出せます。"]},
+  {"id":"arrive","title":"作業票を開いて、サーバーの場所を確認","actor":"alex","chapter":"03 / 通信なしで調べる","visual":"arrive","lines":["現場では、保存した作業票からサーバーの場所を確認。","2階のラックR12。取り付け位置は12Uと13Uです。"]},
+  {"id":"connection","title":"このサーバーは、どこにつながっている？","actor":"alex","chapter":"03 / 通信なしで調べる","visual":"connection","lines":["通信がなくても、配線の接続先を調べられます。","S-12からケーブルC-8をたどると、接続先はP-3のポート7です。"]},
+  {"id":"discover","title":"実物のラベルが、台帳と違う","actor":"alex","chapter":"04 / 違いを見つけて記録","visual":"discover","lines":["では、現物と比べてみましょう。","デモのケーブルにはC-18。台帳のC-8と違います。","接続先を確かめ、ラベルの不一致を記録します。"]},
+  {"id":"record","title":"通信できなくても、その場で報告を残せる","actor":"alex","chapter":"04 / 違いを見つけて記録","visual":"record","lines":["報告は、通信できない間も端末に保存できます。","アプリを開き直しても残るので、見つけたことを持ち帰れます。"]},
+  {"id":"review","title":"通信が戻ったら、管理者に報告が届く","actor":"morgan","chapter":"05 / 報告を受け取る","visual":"review","lines":["通信が戻ったら、保存した報告を送信。","モーガンに同じ不一致が届き、元の台帳と見比べて確認できます。"]},
+  {"id":"closing","title":"GraphSatchel","actor":"morgan","chapter":"05 / 報告を受け取る","visual":"closing","lines":["担当する設備を調べ、違いを記録し、管理者へ届ける。","GraphSatchelは、Relateでこの点検をオフラインでも続けられるようにします。"]}
+ ]
+}

@@ -1,0 +1,206 @@
+{
+  "en": {
+    "alex": {
+      "frames": 6761,
+      "chapters": [
+        {
+          "id": "start",
+          "title": "Start with Alex",
+          "seconds": 0.0
+        },
+        {
+          "id": "prepare",
+          "title": "Prepare before you disconnect",
+          "seconds": 16.533333333333335
+        },
+        {
+          "id": "offline",
+          "title": "Reopen without a network",
+          "seconds": 28.933333333333334
+        },
+        {
+          "id": "tag",
+          "title": "Check the asset tag",
+          "seconds": 42.93333333333333
+        },
+        {
+          "id": "serial",
+          "title": "Pull out the serial reference",
+          "seconds": 66.23333333333333
+        },
+        {
+          "id": "position",
+          "title": "Locate the installed U range",
+          "seconds": 89.33333333333333
+        },
+        {
+          "id": "uplink-a",
+          "title": "Trace uplink A",
+          "seconds": 106.5
+        },
+        {
+          "id": "uplink-b",
+          "title": "Trace uplink B",
+          "seconds": 139.63333333333333
+        },
+        {
+          "id": "graph",
+          "title": "Explore the graph you carried",
+          "seconds": 168.46666666666667
+        },
+        {
+          "id": "sync",
+          "title": "Bring the evidence back",
+          "seconds": 190.0
+        },
+        {
+          "id": "restart",
+          "title": "Run the demo again",
+          "seconds": 211.43333333333334
+        }
+      ]
+    },
+    "manager": {
+      "frames": 3353,
+      "chapters": [
+        {
+          "id": "start",
+          "title": "Follow the three-step workflow",
+          "seconds": 0.0
+        },
+        {
+          "id": "preview",
+          "title": "Check what Alex can take",
+          "seconds": 18.3
+        },
+        {
+          "id": "ttl",
+          "title": "Inspect the portable equipment model",
+          "seconds": 32.266666666666666
+        },
+        {
+          "id": "handoff",
+          "title": "The technician saves the copy",
+          "seconds": 45.333333333333336
+        },
+        {
+          "id": "confirm",
+          "title": "Confirm the device save",
+          "seconds": 61.2
+        },
+        {
+          "id": "carried",
+          "title": "See exactly what was carried",
+          "seconds": 77.16666666666667
+        },
+        {
+          "id": "results",
+          "title": "Read the returned findings",
+          "seconds": 90.03333333333333
+        }
+      ]
+    }
+  },
+  "ja": {
+    "alex": {
+      "frames": 9507,
+      "chapters": [
+        {
+          "id": "start",
+          "title": "Alexで始める",
+          "seconds": 0.0
+        },
+        {
+          "id": "prepare",
+          "title": "通信できるうちに準備",
+          "seconds": 22.466666666666665
+        },
+        {
+          "id": "offline",
+          "title": "通信を切って開き直す",
+          "seconds": 41.7
+        },
+        {
+          "id": "tag",
+          "title": "資産タグを確認",
+          "seconds": 60.03333333333333
+        },
+        {
+          "id": "serial",
+          "title": "シリアル番号を確認",
+          "seconds": 91.03333333333333
+        },
+        {
+          "id": "position",
+          "title": "ラックの搭載位置を確認",
+          "seconds": 123.86666666666666
+        },
+        {
+          "id": "uplink-a",
+          "title": "アップリンクAをたどる",
+          "seconds": 148.4
+        },
+        {
+          "id": "uplink-b",
+          "title": "アップリンクBをたどる",
+          "seconds": 195.93333333333334
+        },
+        {
+          "id": "graph",
+          "title": "持ち出したグラフを参照",
+          "seconds": 234.96666666666667
+        },
+        {
+          "id": "sync",
+          "title": "結果を同期して持ち帰る",
+          "seconds": 265.8
+        },
+        {
+          "id": "restart",
+          "title": "最初からやり直す",
+          "seconds": 297.1333333333333
+        }
+      ]
+    },
+    "manager": {
+      "frames": 4542,
+      "chapters": [
+        {
+          "id": "start",
+          "title": "管理者の3ステップ",
+          "seconds": 0.0
+        },
+        {
+          "id": "preview",
+          "title": "Alexの持ち出し範囲を確認",
+          "seconds": 22.133333333333333
+        },
+        {
+          "id": "ttl",
+          "title": "切り出したTTLを見る",
+          "seconds": 40.0
+        },
+        {
+          "id": "handoff",
+          "title": "作業者への受け渡し",
+          "seconds": 58.1
+        },
+        {
+          "id": "confirm",
+          "title": "端末への保存完了を確認",
+          "seconds": 82.0
+        },
+        {
+          "id": "carried",
+          "title": "実際に持ち出した範囲を見る",
+          "seconds": 103.36666666666666
+        },
+        {
+          "id": "results",
+          "title": "戻ってきた結果を読む",
+          "seconds": 121.73333333333333
+        }
+      ]
+    }
+  }
+}

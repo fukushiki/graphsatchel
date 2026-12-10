@@ -1,0 +1,23 @@
+{
+  "id": "whole-overload",
+  "title": "今回の作業に必要なのは、どこ？",
+  "actor": "morgan",
+  "chapter": "01 / 全体から必要な部分へ",
+  "visual": "whole-overload",
+  "lines": [
+    "全体の関係図では、今回の作業に必要なのはどこか、迷ってしまいます。"
+  ],
+  "audio": "v15-audio/5573134d6d12fb6b4186b4ab2cc234f073445c8a96bae5cfd2d24338a02da77a.wav",
+  "audioStart": 9,
+  "audioFrames": 167,
+  "frames": 179,
+  "cues": [
+    {
+      "text": "全体の関係図では、今回の作業に必要なのはどこか、迷ってしまいます。",
+      "start": 13,
+      "frames": 163
+    }
+  ],
+  "start": 1102,
+  "seconds": 5.966666666666667
+}

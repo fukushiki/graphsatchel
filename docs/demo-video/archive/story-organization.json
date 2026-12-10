@@ -1,0 +1,126 @@
+{
+  "moves": [
+    {
+      "from": "docs/demo-video/full-story-ja-v12.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v12.md",
+      "sha256Before": "c95142772719d45886f2b746a603f08dea282572562f5b57816bf54a47a8a9e5"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v9.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v9.md",
+      "sha256Before": "245f1933a7918ab4633bfaa1d0a3eaea0e17f4db8629d86989dcd37189f1487a"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v16.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v16.md",
+      "sha256Before": "28cfe22056936af11bbe5f76e2da684cca9b3d0d954a1b971b3b62516b2942c5"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v8.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v8.md",
+      "sha256Before": "4e7c9b6704463de4795675aa7d83dc65ed8d375804727ac12647c54478e672fd"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v17.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v17.md",
+      "sha256Before": "c61505f6575bb97b2fd84217dbf2cd30e68a80ee6603982e5b44e7510cbdc8a2"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v13.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v13.md",
+      "sha256Before": "16507e0ef479af67ef0bd2b4d822b66ff1ffb97b690ad13015e4ccaea9d32f66"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v18.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v18.md",
+      "sha256Before": "18b3a277368fed684c27cffbe4695809e995cf390db21d9f9ab95cfee7cd0580"
+    },
+    {
+      "from": "docs/demo-video/full-story-en-polly.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-en-polly.md",
+      "sha256Before": "02535e6e496ea97682a9db8977e4052a1d0f3e5bbf549bd6285c17382b2894ba"
+    },
+    {
+      "from": "docs/demo-video/full-story-en-v2.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-en-v2.md",
+      "sha256Before": "225b45d55323a285421483e0b71f0834ffef455821a930e63cc8dc9c419da02f"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v19.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v19.md",
+      "sha256Before": "e1a9ed35820ab73ae271d02abf54c3c236ad96a5c6ac2cbc4434ce623d4229cf"
+    },
+    {
+      "from": "docs/demo-video/full-story-en.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-en.md",
+      "sha256Before": "086fa87c6cf03eb038c8619b65dda87ff06b33b070855afb0886292264ce1998"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v14.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v14.md",
+      "sha256Before": "cd93a369a7661d3c33205cce400845f7db6d9f8c033349d928fae841697d20c5"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v10.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v10.md",
+      "sha256Before": "8cc8824c5170b487f6dd4cf156cba9941f0571a3e851a2912823531430b80b78"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v11.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v11.md",
+      "sha256Before": "f9661985f5ce6f4b5b76aed6473d1054bd1eaac72f70fcb69f1a9e6ff65358b7"
+    },
+    {
+      "from": "docs/demo-video/full-story.md",
+      "to": "docs/demo-video/archive/story-notes/full-story.md",
+      "sha256Before": "e193735d99301ac1b42ad7eddcdb7ac5533aa64606ef4fd6f5b5d2557bc8ab7e"
+    },
+    {
+      "from": "docs/demo-video/full-story-ja-v15.md",
+      "to": "docs/demo-video/archive/story-notes/full-story-ja-v15.md",
+      "sha256Before": "5eaae75c4f27f8a47cda26d35ee93d527f97f8bb425f970b6c33db67d874d51e"
+    },
+    {
+      "from": "docs/demo-video/README.md",
+      "to": "docs/demo-video/archive/production-history.md",
+      "sha256Before": "be10a28801f4db35e93c4184b398c4fc5d175d4fb9094bd43e5fec0f81a6bcfa"
+    },
+    {
+      "from": "docs/demo-video/recording-plan.md",
+      "to": "docs/demo-video/archive/planning/recording-plan.md",
+      "sha256Before": "10ba40b842205927bc1dab1f084019c0f7b172a578c24fbddc6d46736967e2ce"
+    },
+    {
+      "from": "docs/demo-video/submission-script.md",
+      "to": "docs/demo-video/archive/planning/submission-script.md",
+      "sha256Before": "f5827ce245156d403912816f4e1a2135b33e37f223dc598ed0e8ac15677c7048"
+    }
+  ],
+  "deleted": [],
+  "updatedMarkdown": [
+    "docs/demo-video/archive/production-history.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v12.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v9.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v16.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v8.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v17.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v13.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v18.md",
+    "docs/demo-video/archive/story-notes/full-story-en-polly.md",
+    "docs/demo-video/archive/story-notes/full-story-en-v2.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v19.md",
+    "docs/demo-video/archive/story-notes/full-story-en.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v14.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v10.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v11.md",
+    "docs/demo-video/archive/story-notes/full-story.md",
+    "docs/demo-video/archive/story-notes/full-story-ja-v15.md",
+    "docs/demo-video/archive/planning/submission-script.md",
+    "docs/demo-video/archive/planning/recording-plan.md"
+  ],
+  "currentScripts": [
+    "stories/01-demo.md",
+    "stories/02-alex.md",
+    "stories/03-manager.md"
+  ]
+}

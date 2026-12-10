@@ -1,0 +1,205 @@
+{
+  "title": "GraphSatchel / Alex inspection story",
+  "theme": "paper",
+  "maxSeconds": 119,
+  "scenes": [
+    {
+      "id": "facility-background",
+      "layout": "asset",
+      "title": "Before the server refresh",
+      "label": "01 / BACKGROUND",
+      "actor": "morgan",
+      "image": "assets/datacenter-morgan-v1.png",
+      "lines": [
+        "ここは、複数のお客様のサーバールームがある、ハーバー・データセンター。",
+        "施設管理者のモーガンは、交換前の点検を準備しています。"
+      ],
+      "visual": "facility"
+    },
+    {
+      "id": "assignment-handoff",
+      "layout": "asset",
+      "title": "Morgan asks Alex to inspect S-12",
+      "label": "02 / WO-1042",
+      "actor": "alex",
+      "visual": "handoff",
+      "lines": [
+        "技術者のアレックスに、サーバーＳ１２の点検を依頼しました。",
+        "交換前に、設置位置と２本の配線を台帳と照合します。"
+      ]
+    },
+    {
+      "id": "network-policy",
+      "layout": "asset",
+      "title": "No wireless in the work area",
+      "label": "03 / FIELD CONDITIONS",
+      "actor": "alex",
+      "visual": "policy",
+      "lines": [
+        "作業エリアでは、施設のルールで無線通信を使えません。",
+        "現場の端末は、オフラインで点検する想定です。"
+      ]
+    },
+    {
+      "id": "permitted-context",
+      "layout": "asset",
+      "title": "Carry a graph for one job",
+      "label": "04 / PREPARE ONLINE",
+      "actor": "alex",
+      "visual": "carry",
+      "lines": [
+        "入室前に、作業票と権限に合う情報だけを端末へ。",
+        "ほかのお客様の設備情報は含めません。"
+      ]
+    },
+    {
+      "id": "prepare-relate",
+      "layout": "asset",
+      "title": "Ontology to an offline Relate graph",
+      "label": "05 / RELATE WASM",
+      "actor": "alex",
+      "visual": "workflow",
+      "stages": [
+        {
+          "heading": "Scoped RDF graph",
+          "detail": "Task + permissions"
+        },
+        {
+          "heading": "Relate WASM",
+          "detail": "Import the graph"
+        },
+        {
+          "heading": "OPFS store",
+          "detail": "Persist on device"
+        },
+        {
+          "heading": "Reopen + verify",
+          "detail": "Before field use"
+        }
+      ],
+      "note": "Ontology: REC + Brick + IT extension / equipment, locations and connections.",
+      "lines": [
+        "設備と場所、配線を結ぶオントロジー。",
+        "そのグラフをRelateに保存し、開き直して確認します。"
+      ]
+    },
+    {
+      "id": "destination",
+      "layout": "asset",
+      "title": "Level 02 / Aster compute / R12",
+      "label": "06 / ARRIVE ON SITE",
+      "actor": "alex",
+      "image": "assets/tablet-destination.png",
+      "lines": [
+        "作業票が示す目的地は、２階。",
+        "アスター・コンピュートの、ラックＲ１２です。"
+      ],
+      "device": "tablet",
+      "introImage": "assets/tablet-menu.png",
+      "calloutHeading": "Go to the assigned location",
+      "calloutLines": [
+        "Level 02",
+        "Aster compute (A2)",
+        "Rack R12 / Server S-12"
+      ]
+    },
+    {
+      "id": "rack-position",
+      "layout": "asset",
+      "title": "Find S-12 at 12–13U",
+      "label": "07 / VERIFY POSITION",
+      "actor": "alex",
+      "image": "assets/rack-front.png",
+      "lines": [
+        "Ｓ１２は、ラックのＵ番号で１２番と１３番にまたがっています。",
+        "実機と見比べ、搭載位置を確認します。"
+      ],
+      "note": "Rack R12 / U positions 12 and 13. Verify the installed position against the physical label."
+    },
+    {
+      "id": "uplink-a",
+      "layout": "asset",
+      "title": "Trace NIC 1 / C-8 / P-3 Port 7",
+      "label": "08 / TRACE UPLINK A",
+      "actor": "alex",
+      "image": "assets/uplink-a.png",
+      "lines": [
+        "アップリンクＡは、ＮＩＣ１からケーブルＣ８へ。",
+        "別ラックのＰ３、ポート７につながります。"
+      ]
+    },
+    {
+      "id": "local-relate",
+      "layout": "asset",
+      "title": "Query the carried graph offline",
+      "label": "09 / LOCAL EVIDENCE",
+      "actor": "alex",
+      "image": "assets/local-graph-focused.png",
+      "lines": [
+        "通信が切れても、Relateは端末内で関係を検索。",
+        "場所と配線の根拠を、その場でたどれます。"
+      ]
+    },
+    {
+      "id": "local-llm-scenario",
+      "layout": "asset",
+      "title": "Ask a local LLM, verify with Relate",
+      "label": "10 / LOCAL LLM + RELATE",
+      "actor": "alex",
+      "lines": [
+        "ローカルLLMに、ケーブルＣ８の接続先を質問。",
+        "Relateが根拠を検索し、両端のポートを示す回答が返ります。"
+      ],
+      "image": "assets/tablet-ai.png",
+      "device": "tablet",
+      "calloutHeading": "Where does cable C-8 go?",
+      "calloutLines": [
+        "C-8 connects S-12-NIC1",
+        "and P-3-Port7."
+      ]
+    },
+    {
+      "id": "return-evidence",
+      "layout": "asset",
+      "title": "Return observations to Morgan",
+      "label": "11 / RECONNECT + REVIEW",
+      "actor": "morgan",
+      "visual": "workflow",
+      "stages": [
+        {
+          "heading": "Alex records",
+          "detail": "Offline observation"
+        },
+        {
+          "heading": "Device outbox",
+          "detail": "Keep until receipt"
+        },
+        {
+          "heading": "Reconnect + sync",
+          "detail": "Server acknowledgement"
+        },
+        {
+          "heading": "Morgan reviews",
+          "detail": "Inventory stays intact"
+        }
+      ],
+      "note": "Record offline. Sync after reconnecting. Morgan reviews the evidence.",
+      "lines": [
+        "アレックスは、点検結果を端末に記録。",
+        "再接続後に同期し、モーガンが証拠を確認します。"
+      ]
+    },
+    {
+      "id": "relate-outcome",
+      "layout": "asset",
+      "title": "Carry knowledge. Keep inspecting.",
+      "label": "12 / GRAPHSATCHEL",
+      "actor": "alex",
+      "visual": "endcard",
+      "lines": [
+        "必要な知識を持ち運び、通信なしで点検を続ける。",
+        "グラフサッチェルは、Relateで設備のつながりを現場へ。"
+      ]
+    }
+  ]
+}

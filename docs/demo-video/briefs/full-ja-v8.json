@@ -1,0 +1,17 @@
+{
+ "title":"GraphSatchel / Carry the job. Return the evidence.",
+ "language":"ja", "voice":"Kyoko", "maxSeconds":119,
+ "scenes":[
+  {"id":"facility","title":"Before the server refresh","actor":"morgan","chapter":"01 / THE ASSIGNED JOB","visual":"facility","lines":["ここは、複数のお客様のサーバールームがある、ハーバー・データセンター。","施設管理者のモーガンは、交換前の点検を準備しています。"]},
+  {"id":"scope","title":"One job. The right knowledge.","actor":"morgan","chapter":"01 / THE ASSIGNED JOB","visual":"scope","lines":["担当はアレックス。作業票と権限から、持ち出す情報を選びます。","施設全体の５０件から、この点検に必要な１５件へ。"]},
+  {"id":"meaning","title":"Carry the relationships, too","actor":"alex","chapter":"01 / THE ASSIGNED JOB","visual":"meaning","lines":["機器の一覧だけでなく、場所、ポート、配線の関係も持ち出します。","このオントロジーが、現場で調べるための知識になります。"]},
+  {"id":"ready","title":"Ready means it reopens","actor":"alex","chapter":"02 / VERIFIED LOCAL SAVE","visual":"ready","lines":["Relateに保存し、閉じて、もう一度開く。","端末で読み戻せて、初めてオフラインの準備完了です。"]},
+  {"id":"arrive","title":"S-12 / Rack R12 / 12–13U","actor":"alex","chapter":"03 / INSPECT OFFLINE","visual":"arrive","lines":["２階、ラックＲ１２へ。Ｓ１２の搭載位置は、１２Ｕと１３Ｕです。"]},
+  {"id":"offline","title":"The server stops. The graph stays.","actor":"alex","chapter":"03 / INSPECT OFFLINE","visual":"offline","lines":["ここで、アプリのサーバーを停止して開き直します。","それでもRelateは、端末内のグラフを検索できます。"]},
+  {"id":"trace","title":"Follow the evidence to the port","actor":"alex","chapter":"03 / INSPECT OFFLINE","visual":"trace","lines":["台帳では、ＮＩＣ１からケーブルＣ８を通り、Ｐ３のポート７へ。","この接続関係を、現物と照合します。"]},
+  {"id":"discover","title":"The cable says C-18","actor":"alex","chapter":"04 / FIND THE MISMATCH","visual":"discover","lines":["デモのケーブルラベルは、Ｃ１８。台帳のＣ８と違います。","接続先を確認し、不一致を証拠として記録します。"]},
+  {"id":"outbox","title":"Saved offline. Pending receipt.","actor":"alex","chapter":"04 / FIND THE MISMATCH","visual":"outbox","lines":["通信できなくても、観測結果は端末に残ります。","サーバーの受領確認が届くまで、送信待ちから消しません。"]},
+  {"id":"receipt","title":"The evidence comes back to Morgan","actor":"morgan","chapter":"05 / ACKNOWLEDGED RETURN","visual":"receipt","lines":["再接続して同期すると、モーガンに同じ不一致が届きます。","元の台帳は書き換えず、管理者が証拠を確認します。"]},
+  {"id":"closing","title":"GraphSatchel","actor":"morgan","chapter":"05 / ACKNOWLEDGED RETURN","visual":"closing","lines":["必要な知識を持ち運び、通信なしで点検を続ける。","グラフサッチェルは、Relateで設備のつながりを現場へ。"]}
+ ]
+}

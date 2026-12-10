@@ -8,3 +8,13 @@ backend/data/
 frontend/dist/
 .env
 .DS_Store
+
+# Local build / submission outputs and environment-specific files
+artifacts/
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+.coverage
+htmlcov/

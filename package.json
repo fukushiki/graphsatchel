@@ -7,6 +7,15 @@
     "dev": "node scripts/serve.mjs",
     "build": "npm --prefix frontend run build",
     "test": "node scripts/test.mjs",
-    "setup": "node scripts/setup.mjs"
+    "setup": "node scripts/setup.mjs",
+    "build:about": "node scripts/run-python.mjs docs/demo-video/scripts/build-about.py",
+    "check:submission": "node scripts/run-python.mjs scripts/submission.py --check",
+    "package:submission": "node scripts/run-python.mjs scripts/submission.py"
+  },
+  "license": "MIT",
+  "author": "fukushiki",
+  "description": "Task-scoped equipment knowledge for offline field inspections with Relate WASM",
+  "engines": {
+    "node": ">=22.6"
   }
 }

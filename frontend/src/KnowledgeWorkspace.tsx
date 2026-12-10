@@ -129,15 +129,15 @@ export default function KnowledgeWorkspace({
     <div className="knowledge-workspace">
       <div className="page-heading">
         <span className="eyebrow">GRAPH INTELLIGENCE</span>
-        <h1>Ask the graph. Inspect carried context.</h1>
+        <h1>Check the technician’s saved copy.</h1>
         <p>
-          Follow the evidence in Relate, or inspect the exact snapshot issued to
-          a technician.
+          Select a technician's issued copy below and look for Device save confirmed.
+          You can then explore exactly which equipment and relationships they carried.
         </p>
       </div>
       <div className="knowledge-selector panel">
         <div>
-          <h2>Which graph are you investigating?</h2>
+          <h2>Select the copy to check</h2>
           <p>
             Issued copies are historical records, separate from task previews.
           </p>
@@ -165,9 +165,9 @@ export default function KnowledgeWorkspace({
       {error && <Alert severity="error">{error}</Alert>}
       {issued.length === 0 && !error && (
         <Alert severity="info">
-          No field packages have been issued yet. Sign in as Sam, prepare
-          WO-1043, then return here. Task previews do not count as issued
-          copies.
+          No copies have been issued yet. The technician must sign in on their device,
+          open the assigned work order and select Prepare for offline use. Then return
+          here and select Refresh issued copies. A scope preview does not create a copy.
         </Alert>
       )}
       {carried && (

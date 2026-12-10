@@ -1,0 +1,250 @@
+{
+  "title": "GraphSatchel / From central ontology to offline equipment knowledge",
+  "fps": 30,
+  "totalFrames": 3600,
+  "voice": "Kazuha",
+  "engine": "neural",
+  "region": "us-east-1",
+  "rate": 100,
+  "freshTextCharactersIncludingMarksRequest": 1004,
+  "scenes": [
+    {
+      "id": "assignment",
+      "title": "点検に必要な設備の知識を、現場へ",
+      "actor": "morgan",
+      "chapter": "01 / 何を持ち出すのか",
+      "visual": "assignment",
+      "seconds": 10,
+      "lines": [
+        "管理者が、作業者にサーバーの点検を依頼しました。",
+        "通信できない現場へ、必要な設備情報を持っていきます。"
+      ],
+      "start": 0,
+      "frames": 300,
+      "audio": "v11-audio/4364c8e81fbd91cb011f5e435b51d185aca168c136430709d3b8b5ba00838c90.wav",
+      "audioStart": 9,
+      "audioFrames": 264,
+      "cues": [
+        {
+          "text": "管理者が、作業者にサーバーの点検を依頼しました。",
+          "start": 13,
+          "frames": 118
+        },
+        {
+          "text": "通信できない現場へ、必要な設備情報を持っていきます。",
+          "start": 131,
+          "frames": 142
+        }
+      ]
+    },
+    {
+      "id": "ontology",
+      "title": "持ち出す元は、管理者側の設備オントロジー",
+      "actor": "morgan",
+      "chapter": "01 / 何を持ち出すのか",
+      "visual": "ontology",
+      "seconds": 16,
+      "lines": [
+        "持ち出す元は、管理者側の設備オントロジーです。",
+        "サーバーや機器棚、ケーブルと、場所や接続の関係をまとめて管理しています。"
+      ],
+      "start": 300,
+      "frames": 480,
+      "audio": "v11-audio/fa856d6f4adcbc7a52da71dd9688b4715a78bd4f8bb16d5977df470310551408.wav",
+      "audioStart": 9,
+      "audioFrames": 299,
+      "cues": [
+        {
+          "text": "持ち出す元は、管理者側の設備オントロジーです。",
+          "start": 13,
+          "frames": 107
+        },
+        {
+          "text": "サーバーや機器棚、ケーブルと、場所や接続の関係をまとめて管理しています。",
+          "start": 120,
+          "frames": 188
+        }
+      ]
+    },
+    {
+      "id": "slice",
+      "title": "担当する設備と、その関係を切り出す",
+      "actor": "morgan",
+      "chapter": "02 / どの範囲を持ち出すのか",
+      "visual": "slice",
+      "seconds": 16,
+      "lines": [
+        "担当するサーバーと、設置場所、ポート、ケーブル、接続先を切り出します。",
+        "作業と権限に合う範囲を、関係を保ったまま端末へ持ち出します。"
+      ],
+      "start": 780,
+      "frames": 480,
+      "audio": "v11-audio/550add29f844b84044cb7d45843dcba2fd9c815f4e912f0ea332f81e350c4585.wav",
+      "audioStart": 9,
+      "audioFrames": 338,
+      "cues": [
+        {
+          "text": "担当するサーバーと、設置場所、ポート、ケーブル、接続先を切り出します。",
+          "start": 13,
+          "frames": 166
+        },
+        {
+          "text": "作業と権限に合う範囲を、関係を保ったまま端末へ持ち出します。",
+          "start": 179,
+          "frames": 168
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "title": "端末内のRelateに保存して、ローカルで読む",
+      "actor": "alex",
+      "chapter": "03 / ローカルで何を読めるのか",
+      "visual": "local",
+      "seconds": 12,
+      "lines": [
+        "この設備モデルを、端末内のRelateに保存します。",
+        "通信がなくても、持ち出した設備と関係をローカルで参照できます。"
+      ],
+      "start": 1260,
+      "frames": 360,
+      "audio": "v11-audio/599645670c475230fceb2a2177ad6c717b97befe3a8b59234fe442aae9b15771.wav",
+      "audioStart": 9,
+      "audioFrames": 283,
+      "cues": [
+        {
+          "text": "この設備モデルを、端末内のRelateに保存します。",
+          "start": 13,
+          "frames": 112
+        },
+        {
+          "text": "通信がなくても、持ち出した設備と関係をローカルで参照できます。",
+          "start": 125,
+          "frames": 167
+        }
+      ]
+    },
+    {
+      "id": "locate",
+      "title": "このサーバーは、どの機器棚の、どの位置？",
+      "actor": "alex",
+      "chapter": "04 / 持ち出した関係をたどる",
+      "visual": "locate",
+      "seconds": 14,
+      "lines": [
+        "現場でまず調べたいのは、このサーバーがどこにあるか。",
+        "設置場所の関係をたどり、機器棚と、その中の搭載位置を確認します。"
+      ],
+      "start": 1620,
+      "frames": 420,
+      "audio": "v11-audio/94884a204f4785700d8649e5e8386966bea622dc659451e0562fd6625db707a6.wav",
+      "audioStart": 9,
+      "audioFrames": 297,
+      "cues": [
+        {
+          "text": "現場でまず調べたいのは、このサーバーがどこにあるか。",
+          "start": 13,
+          "frames": 116
+        },
+        {
+          "text": "設置場所の関係をたどり、機器棚と、その中の搭載位置を確認します。",
+          "start": 129,
+          "frames": 177
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "title": "このケーブルの反対側は、どこ？",
+      "actor": "alex",
+      "chapter": "04 / 持ち出した関係をたどる",
+      "visual": "trace",
+      "seconds": 22,
+      "lines": [
+        "次は、このサーバーのケーブルが、どこにつながっているか。",
+        "差し込み口であるポートから、ケーブルをたどります。",
+        "その先の接続パネルと、つながるポートまで、端末だけで確認できます。"
+      ],
+      "start": 2040,
+      "frames": 660,
+      "audio": "v11-audio/6a23b96b96aed80b46d1091f664e1468199e3c5cdb47789167ae61809b79ed0a.wav",
+      "audioStart": 9,
+      "audioFrames": 412,
+      "cues": [
+        {
+          "text": "次は、このサーバーのケーブルが、どこにつながっているか。",
+          "start": 13,
+          "frames": 116
+        },
+        {
+          "text": "差し込み口であるポートから、ケーブルをたどります。",
+          "start": 129,
+          "frames": 118
+        },
+        {
+          "text": "その先の接続パネルと、つながるポートまで、端末だけで確認できます。",
+          "start": 247,
+          "frames": 174
+        }
+      ]
+    },
+    {
+      "id": "meaning",
+      "title": "オントロジーに基づく設備の関係を、ローカルで参照",
+      "actor": "alex",
+      "chapter": "05 / 現場で使える設備モデル",
+      "visual": "meaning",
+      "seconds": 16,
+      "lines": [
+        "ローカルでも、オントロジーに基づく設備同士の関係を参照できます。",
+        "場所も、部品も、接続先も。同じ設備モデルをたどって調べられます。"
+      ],
+      "start": 2700,
+      "frames": 480,
+      "audio": "v11-audio/cbbaf8c9a5a6e344a57d548e5c915cd1532e60c769a72350d75dc2676b8e331a.wav",
+      "audioStart": 9,
+      "audioFrames": 348,
+      "cues": [
+        {
+          "text": "ローカルでも、オントロジーに基づく設備同士の関係を参照できます。",
+          "start": 11,
+          "frames": 156
+        },
+        {
+          "text": "場所も、部品も、接続先も。同じ設備モデルをたどって調べられます。",
+          "start": 167,
+          "frames": 190
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "GraphSatchel",
+      "actor": "alex",
+      "chapter": "05 / 現場で使える設備モデル",
+      "visual": "closing",
+      "seconds": 14,
+      "lines": [
+        "中央の設備オントロジーから、仕事に必要な知識を現場へ。",
+        "GraphSatchelは、Relateでその知識をオフラインでも調べられるアプリです。"
+      ],
+      "start": 3180,
+      "frames": 420,
+      "audio": "v11-audio/62f493ff784003b9614be1f04e340f19c53eef645f3153e6e36a433717191b57.wav",
+      "audioStart": 9,
+      "audioFrames": 309,
+      "cues": [
+        {
+          "text": "中央の設備オントロジーから、仕事に必要な知識を現場へ。",
+          "start": 13,
+          "frames": 136
+        },
+        {
+          "text": "GraphSatchelは、Relateでその知識をオフラインでも調べられるアプリです。",
+          "start": 149,
+          "frames": 169
+        }
+      ]
+    }
+  ]
+}

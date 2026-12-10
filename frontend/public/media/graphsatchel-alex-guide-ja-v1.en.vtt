@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:00.312 --> 00:00:03.724
+Start at the entry page and choose Start Alex's demo.
+
+00:00:03.724 --> 00:00:10.428
+You are Alex Rivera, the technician checking Server S twelve before its refresh.
+
+00:00:11.112 --> 00:00:13.599
+Open Prepare work.
+
+00:00:13.599 --> 00:00:22.116
+This work order contains five checks: the asset tag, serial number, rack position, and two uplinks.
+
+00:00:22.779 --> 00:00:26.879
+While connected, choose Prepare for offline use.
+
+00:00:26.879 --> 00:00:32.246
+The server selects the equipment context allowed for this work order.
+
+00:00:32.246 --> 00:00:41.319
+Wait for Local graph verified: the saved graph has been reopened and read from the local Relate engine.
+
+00:00:42.012 --> 00:00:47.762
+Choose Simulate offline, reload the page, and open the inspection again.
+
+00:00:47.762 --> 00:00:52.292
+In this recording, browser networking is also disabled.
+
+00:00:52.292 --> 00:00:59.664
+The prepared graph stays on this device; you do not need to return online to look up the server's connections.
+
+00:01:00.345 --> 00:01:04.520
+Select Verify asset tag, then magnify the front label.
+
+00:01:04.520 --> 00:01:10.250
+This is the saved inventory reference, not a live camera reading.
+
+00:01:10.250 --> 00:01:13.581
+Compare it with the label on the equipment you are inspecting.
+
+00:01:14.245 --> 00:01:17.707
+In this fictional walkthrough, the tag matches.
+
+00:01:17.707 --> 00:01:23.587
+Enter the observed value, choose Matches, and press Save observation.
+
+00:01:23.587 --> 00:01:26.617
+Choosing a verdict alone does not save.
+
+00:01:26.617 --> 00:01:30.673
+Saving opens the next unchecked item.
+
+00:01:31.345 --> 00:01:35.995
+For Verify serial number, pull out the identification plate.
+
+00:01:35.995 --> 00:01:42.712
+The enlarged reference shows serial A X zero one two, together with the server and model.
+
+00:01:42.712 --> 00:01:46.837
+These values are read from the saved graph.
+
+00:01:47.512 --> 00:01:50.462
+Record what you found and save.
+
+00:01:50.462 --> 00:01:56.242
+If the physical value differs, choose Mismatch and describe it.
+
+00:01:56.242 --> 00:01:59.847
+If you cannot read it, choose Unable to verify.
+
+00:01:59.847 --> 00:02:03.484
+The inventory baseline remains unchanged.
+
+00:02:04.179 --> 00:02:09.366
+For Verify rack position, highlight the saved location.
+
+00:02:09.366 --> 00:02:15.659
+Server S twelve occupies rack positions twelve and thirteen in Rack R twelve.
+
+00:02:15.659 --> 00:02:20.343
+Compare that highlighted range with the physical rack markings.
+
+00:02:21.012 --> 00:02:24.812
+Choose the appropriate verdict and save the observation.
+
+00:02:24.812 --> 00:02:28.032
+The next check is Trace uplink A.
+
+00:02:28.712 --> 00:02:34.662
+Start the cable check, select N I C one on the server rear, and turn the cable tag.
+
+00:02:34.662 --> 00:02:38.592
+The fictional tag reads C eight.
+
+00:02:38.592 --> 00:02:41.900
+This exercise is clearly labeled as a demo.
+
+00:02:42.579 --> 00:02:48.204
+Drag the loose connector onto the Port seven reference, or select that port.
+
+00:02:48.204 --> 00:02:53.021
+The light traces the saved relationship to Patch panel P three.
+
+00:02:53.021 --> 00:02:59.295
+This joins endpoint references; it does not perform physical recabling.
+
+00:02:59.979 --> 00:03:03.679
+The cable label and saved connection match.
+
+00:03:03.679 --> 00:03:09.434
+Choose Use in observation form, then Save observation.
+
+00:03:09.434 --> 00:03:15.567
+The evidence is marked as a demo simulation and kept in the local outbox.
+
+00:03:16.245 --> 00:03:19.507
+Uplink B is a separate check.
+
+00:03:19.507 --> 00:03:24.087
+Select N I C two and turn the tag on the blue cable.
+
+00:03:24.087 --> 00:03:26.889
+This time the label is C ten.
+
+00:03:27.579 --> 00:03:32.029
+Join the cable end to Port eight on Patch panel P three.
+
+00:03:32.029 --> 00:03:39.171
+The saved-reference panel names the inspection port, cable label, and destination separately.
+
+00:03:39.171 --> 00:03:43.239
+The remote destination remains context only.
+
+00:03:43.912 --> 00:03:47.087
+Use the successful result in the form, then save.
+
+00:03:47.087 --> 00:03:50.742
+All five checks are now recorded on this device.
+
+00:03:50.742 --> 00:03:54.604
+They still need to be synced before the manager can read them.
+
+00:03:55.279 --> 00:03:58.741
+Open Local graph and expand the view.
+
+00:03:58.741 --> 00:04:04.784
+The hierarchy shows where equipment belongs, while the network shows how it connects.
+
+00:04:04.784 --> 00:04:09.955
+Select a cable to follow the actual relationships read from local Relate.
+
+00:04:10.645 --> 00:04:14.532
+Open Ask and evidence and choose What connects to it.
+
+00:04:14.532 --> 00:04:20.500
+This direct question runs against the prepared graph without a language model.
+
+00:04:20.500 --> 00:04:25.417
+It works offline and shows the relationships supporting the answer.
+
+00:04:26.112 --> 00:04:28.062
+Open Sync center.
+
+00:04:28.062 --> 00:04:35.522
+The five observations are pending, including the two explicitly labeled cable simulations.
+
+00:04:35.522 --> 00:04:40.260
+Saving on the device is separate from submitting to the manager.
+
+00:04:40.945 --> 00:04:44.720
+When connected again, choose Sync results.
+
+00:04:44.720 --> 00:04:50.950
+Each event stays pending until the server returns its receipt.
+
+00:04:50.950 --> 00:04:56.773
+Here the count falls from five to zero, and Morgan can now read the returned findings.
+
+00:04:57.445 --> 00:05:03.657
+To repeat the walkthrough, return to My work orders and choose Restart demo.
+
+00:05:03.657 --> 00:05:09.825
+The checklist starts again at zero of five, while previous saved observations and receipts are kept.
+
+00:05:09.825 --> 00:05:16.537
+Continue with the manager video to see the other side of the handoff.

@@ -1,0 +1,849 @@
+.cable-invite {
+  margin: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid #bad6d1;
+  border-radius: 10px;
+  background: #f3fbf8;
+}
+.cable-invite h4 {
+  margin: 7px 0;
+  font-size: 18px;
+}
+.cable-invite p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #47617a;
+}
+.cable-primary,
+.cable-quiet,
+.cable-camera button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: 7px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.cable-primary {
+  background: #146b59;
+  border: 1px solid #146b59;
+  color: white;
+}
+.cable-primary:hover {
+  background: #105442;
+}
+.cable-primary:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.cable-quiet {
+  color: #345875;
+  background: transparent;
+  border: 1px solid #b6c9d9;
+}
+.cable-workbench button:focus-visible,
+.cable-invite button:focus-visible {
+  outline: 3px solid #2486e8;
+  outline-offset: 4px;
+}
+.cable-workbench {
+  scroll-margin-top: 85px;
+  background: #f7fafc;
+}
+.cable-workbench-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 22px 15px;
+  gap: 15px;
+}
+.cable-workbench-header h3 {
+  font-size: 23px;
+  margin: 6px 0 0;
+  letter-spacing: -0.5px;
+}
+.cable-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0 22px;
+  gap: 8px;
+}
+.cable-steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #667e90;
+  border-bottom: 2px solid #dce5ec;
+  padding: 0 0 12px;
+}
+.cable-steps li > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e5edf3;
+  font-size: 11px;
+  font-weight: 750;
+}
+.cable-steps li.current {
+  color: #1558b0;
+  border-color: #2368c5;
+  font-weight: 750;
+}
+.cable-steps li.current > span {
+  background: #2368c5;
+  color: white;
+}
+.cable-steps li.complete {
+  color: #146b59;
+  border-color: #82b9a7;
+}
+.cable-steps li.complete > span {
+  color: white;
+  background: #146b59;
+}
+.cable-instruction {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 22px;
+}
+.cable-instruction > strong {
+  color: #9bb0c1;
+  font-size: 28px;
+  font-weight: 450;
+}
+.cable-instruction p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+.cable-table {
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 50% 90%,
+    #b5cad7 0,
+    #e5edf3 60%,
+    #f0f5f8 100%
+  );
+  perspective: 1000px;
+}
+.cable-table-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(#90acbd44 1px, transparent 1px),
+    linear-gradient(90deg, #90acbd44 1px, transparent 1px);
+  background-size: 32px 32px;
+  transform: rotateX(55deg) scale(1.8) translateY(85px);
+  z-index: -1;
+}
+.cable-equipment {
+  position: absolute;
+  top: 46px;
+  width: 34%;
+  height: 150px;
+  transform-style: preserve-3d;
+}
+.cable-host {
+  left: 4%;
+  transform: rotateY(13deg) rotateX(4deg);
+}
+.cable-panel {
+  right: 4%;
+  transform: rotateY(-13deg) rotateX(4deg);
+}
+.cable-equipment-face {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(12px);
+  border: 5px solid #344d60;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #263e51, #102433);
+  color: #d9e9f2;
+  box-shadow: 8px 18px 24px #17304733;
+  padding: 11px 12px;
+}
+.cable-equipment-top {
+  position: absolute;
+  inset: 0;
+  background: #486174;
+  transform: rotateX(90deg);
+  transform-origin: top;
+  height: 25px;
+}
+.cable-equipment::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background: #294252;
+  right: -12px;
+  transform: rotateY(90deg);
+}
+.cable-panel::after {
+  right: auto;
+  left: -12px;
+  background: #40586a;
+}
+.cable-hardware-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.cable-hardware-title strong {
+  font-size: 15px;
+}
+.cable-hardware-title > span {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: #9fb7c7;
+}
+.cable-vents {
+  width: 28%;
+  height: 42px;
+  position: absolute;
+  top: 52px;
+  left: 10px;
+  opacity: 0.6;
+  background: repeating-linear-gradient(
+    0deg,
+    #091b28 0,
+    #091b28 3px,
+    #486171 3px,
+    #486171 5px
+  );
+}
+.cable-host-ports,
+.cable-panel-ports {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 17px;
+  position: relative;
+}
+.cable-host-ports {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+.cable-panel-ports {
+  justify-content: flex-start;
+}
+.cable-socket {
+  font: inherit;
+  background: transparent;
+  color: #c6d8e4;
+  border: 1px solid transparent;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 62px;
+  max-width: 98px;
+  position: relative;
+  z-index: 3;
+}
+.cable-socket > span:last-child {
+  display: block;
+  font-size: 9px;
+  margin-top: 6px;
+  line-height: 1.3;
+}
+.cable-port-hole {
+  height: 25px;
+  width: 35px;
+  margin: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 3px;
+  background: #020f18;
+  border: 3px solid #a0acb2;
+  border-radius: 2px;
+  box-shadow: inset 0 4px 0 #203746;
+}
+.cable-port-hole i {
+  display: block;
+  width: 2px;
+  height: 9px;
+  background: #c6a54e;
+}
+.cable-socket:not(:disabled):hover {
+  background: #ffffff15;
+  border-color: #9dd9cb;
+}
+.cable-socket:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.cable-socket.connected {
+  opacity: 1;
+  color: #a8f0d5;
+  background: #21554c;
+  border-color: #73cdb1;
+}
+.cable-socket.connected .cable-port-hole {
+  border-color: #f2bd58;
+  box-shadow: 0 0 14px #f2bd5833;
+}
+.cable-socket.suggested {
+  border-color: #f4c974;
+  background: #f3bf4020;
+  animation: cable-port-pulse 1.8s ease-in-out infinite;
+}
+.cable-hardware-screws {
+  font-size: 12px;
+  color: #8195a1;
+  position: absolute;
+  bottom: 5px;
+  left: 7px;
+  right: 7px;
+}
+.cable-hardware-screws > span {
+  float: right;
+}
+.cable-equipment-caption {
+  display: block;
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  right: 0;
+  font-size: 10px;
+  color: #3e5d73;
+  line-height: 1.5;
+  text-align: center;
+}
+.cable-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+.cable-wire-shadow {
+  stroke: #12324633;
+  stroke-width: 12;
+  fill: none;
+  transform: translateY(5px);
+}
+.cable-wire-jacket {
+  stroke: #d99b2b;
+  stroke-width: 9;
+  fill: none;
+}
+.cable-wire-shine {
+  stroke: #ffe3a0;
+  stroke-width: 2;
+  fill: none;
+}
+.cable-wire path {
+  stroke-linecap: round;
+}
+.cable-plug rect {
+  fill: #d2a54e;
+  stroke: #845e22;
+  stroke-width: 1.5;
+}
+.cable-plug path {
+  fill: none;
+  stroke: #c5d0d4;
+  stroke-width: 3;
+}
+.cable-wire,
+.cable-tag {
+  transition: opacity 0.4s;
+}
+.step-0 .cable-wire {
+  opacity: 0.28;
+}
+
+.cable-plug {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cable-wire-jacket,
+.cable-wire-shine,
+.cable-wire-shadow {
+  transition: d 0.6s ease;
+}
+.cable-tag {
+  position: absolute;
+  z-index: 4;
+  top: 67%;
+  left: 36%;
+  transform: rotate(-8deg);
+  width: 124px;
+  min-height: 70px;
+  padding: 8px 10px;
+  border: 1px solid #b8b5a2;
+  border-left: 5px solid #d49b35;
+  border-radius: 3px;
+  background: #fff9e5;
+  box-shadow: 3px 5px 9px #17304726;
+  cursor: pointer;
+  color: #5c461d;
+}
+.cable-tag > span {
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  display: block;
+}
+.cable-tag strong {
+  display: block;
+  font-size: 20px;
+  margin: 4px 0;
+  font-family: monospace;
+}
+.cable-tag small {
+  font-size: 9px;
+}
+.cable-tag:not(:disabled):hover {
+  transform: rotate(0deg) scale(1.06);
+}
+.cable-tag:disabled {
+  cursor: default;
+}
+.cable-tag.read {
+  background: #ffefc0;
+}
+.cable-camera {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  z-index: 4;
+}
+.cable-camera button {
+  background: #ffffffb3;
+  border: 1px solid #b8cbd8;
+  color: #375570;
+  font-size: 10px;
+  padding: 8px 10px;
+}
+.straight .cable-equipment {
+  transform: none;
+}
+.cable-status {
+  padding: 12px 22px;
+  font-size: 11px;
+  color: #49677b;
+  border-bottom: 1px solid #d9e4ec;
+  min-height: 42px;
+  line-height: 1.6;
+}
+.cable-comparison {
+  padding: 22px;
+  background: #fffdf7;
+}
+.cable-comparison-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cable-comparison-heading > strong {
+  font-size: 18px;
+  letter-spacing: -0.3px;
+}
+.cable-mismatch-badge {
+  border: 1px solid #e6b85d;
+  background: #fff0c9;
+  color: #895600;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 750;
+  border-radius: 5px;
+}
+.cable-comparison-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin: 20px 0;
+}
+.cable-comparison-values > div {
+  padding: 15px;
+  border: 1px solid #d8e2e9;
+  border-radius: 7px;
+  background: white;
+  min-width: 0;
+}
+.cable-comparison-values > div:last-child {
+  border-color: #e7c983;
+  background: #fff8e4;
+}
+.cable-comparison-values span {
+  font-size: 9px;
+  font-weight: 750;
+  color: #536b7a;
+  letter-spacing: 0.05em;
+}
+.cable-comparison-values strong {
+  display: block;
+  font: 700 32px monospace;
+  margin: 8px 0;
+  color: #18334e;
+}
+.cable-comparison-values small {
+  display: block;
+  font-size: 10px;
+  color: #536b7a;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.cable-comparison-values .cable-comparison-not-equal {
+  font-size: 30px;
+  text-align: center;
+  color: #b47c18;
+}
+.cable-comparison p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.cable-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0 10px;
+}
+.cable-comparison > small {
+  font-size: 11px;
+  color: #667d8b;
+  display: block;
+  line-height: 1.6;
+}
+.cable-demo-boundary {
+  padding: 12px 22px;
+  font-size: 10px;
+  line-height: 1.6;
+  color: #647c8e;
+}
+@keyframes cable-port-pulse {
+  50% {
+    box-shadow: 0 0 0 4px #f3bf4020;
+  }
+}
+@media (max-width: 700px) {
+  .cable-invite {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cable-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    padding: 0 14px;
+  }
+  .cable-workbench-header,
+  .cable-instruction,
+  .cable-status,
+  .cable-comparison {
+    padding-inline: 14px;
+  }
+  .cable-table {
+    height: 340px;
+  }
+  .cable-equipment {
+    width: 41%;
+    top: 48px;
+    height: 157px;
+  }
+  .cable-host {
+    left: 2%;
+  }
+  .cable-panel {
+    right: 2%;
+  }
+  .cable-equipment-face {
+    padding: 9px 5px;
+  }
+  .cable-hardware-title {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cable-hardware-title strong {
+    font-size: 12px;
+  }
+  .cable-host-ports,
+  .cable-panel-ports {
+    gap: 2px;
+    justify-content: center;
+    margin-top: 17px;
+  }
+  .cable-socket {
+    min-width: 0;
+    padding: 4px;
+    flex: 1;
+  }
+  .cable-socket > span:last-child {
+    font-size: 8px;
+  }
+  .cable-vents {
+    display: none;
+  }
+  .cable-port-hole {
+    width: 30px;
+  }
+  .cable-equipment-caption {
+    font-size: 9px;
+  }
+  .cable-tag {
+    left: calc(50% - 62px);
+    top: 71%;
+  }
+  .cable-comparison-values {
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
+  }
+  .cable-comparison-values > div {
+    padding: 10px;
+  }
+  .cable-comparison-heading > strong {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cable-workbench * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The reveal follows the inspection action: join, trace, then compare labels. */
+.cable-loose-handle {
+  position: absolute;
+  z-index: 6;
+  transform: translate(-50%, -10px);
+  width: 54px;
+  height: 59px;
+  border: 1px dashed #9c6a16;
+  border-radius: 7px;
+  background: #fff1c982;
+  color: #704b0c;
+  cursor: grab;
+  touch-action: none;
+  padding: 3px;
+}
+.cable-loose-handle:active {
+  cursor: grabbing;
+  background: #fff1c9d9;
+}
+.cable-loose-handle > span {
+  display: block;
+  font-size: 18px;
+  margin-top: 15px;
+}
+.cable-loose-handle small {
+  position: absolute;
+  display: block;
+  width: 110px;
+  left: calc(50% - 55px);
+  top: calc(100% + 5px);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.cable-trace-complete {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  color: #c2fce4;
+  background: #123b34ed;
+  border: 1px solid #65cda7;
+  border-radius: 8px;
+  box-shadow: 0 5px 22px #1b514222;
+  animation: cable-connected-reveal 0.6s both;
+  white-space: nowrap;
+}
+.cable-trace-complete > span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  background: #38b68a;
+  color: white;
+  border-radius: 50%;
+}
+.cable-trace-complete strong {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  display: block;
+}
+.cable-trace-complete small {
+  display: block;
+  font-size: 9px;
+  margin-top: 3px;
+  color: #b0dacc;
+}
+.step-3 .cable-socket.connected {
+  animation: cable-snap 0.65s ease-out;
+}
+.step-3 .cable-port-hole {
+  box-shadow:
+    0 0 0 3px #ffe0a123,
+    0 0 24px #75edbe33;
+}
+.cable-tag.read {
+  animation: cable-tag-flip 0.5s ease-out;
+}
+.cable-evidence-strip {
+  margin: -5px 0 20px;
+}
+.cable-evidence-strip > span {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #356c60;
+  font-weight: 750;
+}
+.cable-evidence-strip ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+}
+.cable-evidence-strip li {
+  position: relative;
+  padding: 8px 10px;
+  border: 1px solid #b3d2c5;
+  border-radius: 5px;
+  background: #eef9f3;
+  color: #185442;
+  font: 11px monospace;
+  animation: cable-evidence-reveal 0.5s both;
+}
+.cable-evidence-strip li:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.cable-evidence-strip li:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.cable-evidence-strip li + li::before {
+  content: "→";
+  position: absolute;
+  left: -17px;
+  color: #55917c;
+}
+.cable-comparison-heading {
+  animation: cable-conflict-reveal 0.6s 0.5s both;
+}
+.cable-comparison-values > div:last-child {
+  animation: cable-conflict-reveal 0.6s 0.7s both;
+}
+@keyframes cable-connected-reveal {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+@keyframes cable-snap {
+  30% {
+    box-shadow:
+      0 0 0 9px #70d8b333,
+      0 0 25px #70d8b34d;
+  }
+  to {
+    box-shadow: 0 0 0 0 #70d8b300;
+  }
+}
+@keyframes cable-tag-flip {
+  from {
+    transform: rotate(-8deg) rotateY(-30deg);
+  }
+  to {
+    transform: rotate(-8deg) rotateY(0);
+  }
+}
+@keyframes cable-evidence-reveal {
+  from {
+    opacity: 1;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes cable-conflict-reveal {
+  from {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cable-trace-particles {
+    display: none;
+  }
+}
+
+/* Give the hands-on scene the full workspace, restoring panels on exit. */
+.inspection-layout:has(.inspection-main > div:not([hidden]) .cable-workbench) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.inspection-layout:has(.inspection-main > div:not([hidden]) .cable-workbench)
+  > .checks-panel,
+.inspection-layout:has(.inspection-main > div:not([hidden]) .cable-workbench)
+  > .context-panel {
+  display: none;
+}
+.cable-workbench {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+/* The default hands-on scenario confirms a matching cable and connection. */
+.cable-comparison.match {
+  background: #f4fbf7;
+}
+.cable-comparison.match .cable-mismatch-badge {
+  border-color: #9acbb5;
+  background: #e4f4eb;
+  color: #17644e;
+}
+.cable-comparison.match .cable-comparison-values > div:last-child {
+  border-color: #9acbb5;
+  background: #edf8f1;
+}
+.cable-comparison.match .cable-comparison-not-equal {
+  color: #16866b;
+}
+
+/* Uplink B remains a separate fictional inspection, with a blue cable jacket. */
+.uplink-b .cable-wire-jacket { stroke:#3285ce; }
+.uplink-b .cable-wire-shine { stroke:#b6e1ff; }
+.uplink-b .cable-plug rect { fill:#6eb3e6;stroke:#24669e; }
+.uplink-b .cable-tag { border-left-color:#3285ce; }
+.uplink-b .cable-loose-handle { border-color:#3285ce;background:#d8edffb0;color:#1b5786; }
+.uplink-b .cable-socket.connected .cable-port-hole { border-color:#84c8ff; }

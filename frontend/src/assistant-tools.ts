@@ -9,6 +9,27 @@ export type Evidence = GraphData & {
   resource: string;
   limited: boolean;
 };
+
+/** Make physical cable endpoints explicit for the small summarization model. */
+export function summaryFacts(evidence: Evidence) {
+  const byId = new Map(evidence.nodes.map((n) => [n.id, n]));
+  const relationships = evidence.edges.filter((e) => byId.has(e.source) && byId.has(e.target));
+  const cables = evidence.nodes.filter((n) => n.kind === "Cable").map((cable) => ({
+    cable: cable.id,
+    ports: [...new Set(relationships
+      .filter((e) => e.source === cable.id && e.relation === "endpoint" && byId.get(e.target)?.kind === "Port")
+      .map((e) => e.target))],
+  }));
+  return {
+    resource: evidence.resource,
+    tool: evidence.tool,
+    partial: evidence.limited,
+    cables,
+    relationships: relationships.map((e) => ({from: e.source, relation: e.relation, to: e.target})),
+    resources: evidence.nodes.map((n) => ({id: n.id, type: n.kind, name: n.label,
+      ...(evidence.tool === "details" ? {properties: n.properties} : {})})),
+  };
+}
 export const edgeKey = (e: GraphData["edges"][number]) =>
   JSON.stringify([e.source, e.relation, e.target]);
 

@@ -3,6 +3,9 @@ import type { Check, GraphData, WorkPackage } from "./types";
 import { resourceLabel, resourcePath } from "./presentation";
 import { locationNodes, portConnections, rackRange } from "./inspection-scene";
 import BuildingOrientation, { ScopePerspective } from "./BuildingOrientation";
+import CableInspection from "./CableInspection";
+import IdentityInspection from "./IdentityInspection";
+import type { CableDraft } from "./cable-inspection";
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(
@@ -23,12 +26,14 @@ export default function InspectionScene({
   workPackage: p,
   check,
   onExplore,
+  onCableDraft,
 }: {
   graph: GraphData;
   ready: boolean;
   workPackage: WorkPackage;
   check: Check;
   onExplore: () => void;
+  onCableDraft: (draft: CableDraft) => boolean;
 }) {
   const path = useMemo(() => locationNodes(graph, p.target), [graph, p.target]);
   const target = path.at(-1),
@@ -43,6 +48,7 @@ export default function InspectionScene({
   );
   const rear = connections.length > 0;
   const reduced = useReducedMotion();
+  const [handsOn, setHandsOn] = useState(false);
   const [stage, setStage] = useState(0),
     [playing, setPlaying] = useState(true);
   useEffect(() => {
@@ -56,12 +62,14 @@ export default function InspectionScene({
     return () => window.clearTimeout(timer);
   }, [ready, playing, stage, reduced]);
   useEffect(() => {
+    setHandsOn(false);
     // Checklist selection interrupts the tour, never touches an observation.
     setStage(3);
     setPlaying(false);
   }, [check.id]);
   useEffect(() => {
     if (ready) {
+      setHandsOn(false);
       setStage(reduced ? 2 : 0);
       setPlaying(!reduced);
     }
@@ -73,6 +81,7 @@ export default function InspectionScene({
       </div>
     );
   if (target?.kind !== "Server" || !rack) return null;
+  const identityMode = ["asset-tag", "serial", "position"].includes(check.id);
   const title = [building, floor, area, rack][stage];
   const low = range ? Math.max(1, range[0] - 2) : 1,
     high = range ? range[1] + 2 : 6;
@@ -80,6 +89,7 @@ export default function InspectionScene({
   const stop = () => {
     setStage(2);
     setPlaying(false);
+    setHandsOn(false);
   };
   return (
     <section
@@ -90,7 +100,7 @@ export default function InspectionScene({
     >
       <header className="scene-header">
         <div>
-          <span className="scene-kicker">YOUR WORK LOCATION · SCHEMATIC</span>
+          <span className="scene-kicker">{identityMode && stage === 3 ? "EQUIPMENT DETAIL · SAVED REFERENCE" : "YOUR WORK LOCATION · SCHEMATIC"}</span>
           <h3 aria-live="polite">
             {stage < 3 && title
               ? resourceLabel(title)
@@ -106,6 +116,7 @@ export default function InspectionScene({
           <button
             type="button"
             onClick={() => {
+              setHandsOn(false);
               setStage(reduced ? 2 : 0);
               setPlaying(!reduced);
             }}
@@ -114,7 +125,7 @@ export default function InspectionScene({
           </button>
         </div>
       </header>
-      <ScopePerspective />
+      {!(identityMode && stage === 3) && <ScopePerspective />}
       <div className="scene-relate-proof">
         <div>
           <strong>RELATE · YOUR OFFLINE KNOWLEDGE GRAPH</strong>
@@ -130,7 +141,7 @@ export default function InspectionScene({
       <nav className="scene-breadcrumb" aria-label="Work location">
         {resourcePath(graph, p.target).join(" › ")}
       </nav>
-      {stage === 3 && (
+      {stage === 3 && !identityMode && (
         <div className="scene-location-return">
           <BuildingOrientation
             graph={graph}
@@ -143,7 +154,7 @@ export default function InspectionScene({
           </button>
         </div>
       )}
-      <div className={`scene-stage stage-${stage}`}>
+      <div className={`scene-stage stage-${stage}`} hidden={handsOn}>
         <div className="scene-building-view" aria-hidden={stage === 3}>
           <BuildingOrientation graph={graph} target={p.target} stage={stage} />
           <button
@@ -157,7 +168,8 @@ export default function InspectionScene({
             Inspect {resourceLabel(target)}
           </button>
         </div>
-        <div className="scene-rack-view" aria-hidden={stage !== 3}>
+        <div className={`scene-rack-view ${identityMode ? "identity-mode" : ""}`} aria-hidden={stage !== 3}>
+          {identityMode ? (stage === 3 && <IdentityInspection key={check.id} target={target} rack={rack} check={check}/>) : <>
           <div className={`scene-rack-box ${rear ? "rear" : ""}`}>
             {[false, true].map((back) => (
               <div
@@ -295,11 +307,16 @@ export default function InspectionScene({
               </>
             )}
           </aside>
+          </>}
         </div>
       </div>
+      {stage === 3 && rear && (
+        <CableInspection key={`${p.id}-${check.id}`} graph={graph} workPackage={p} check={check}
+          onActiveChange={setHandsOn} onDraft={onCableDraft} />
+      )}
       <footer className="scene-footer">
         Schematic ·{" "}
-        {stage === 3 && rear
+        {stage === 3 && identityMode ? "Saved equipment reference" : stage === 3 && rear
           ? "Port positions illustrative · Physical cable route unknown"
           : "Layout illustrative · Not a navigation route"}{" "}
         · Read from local Relate
