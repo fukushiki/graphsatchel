@@ -6,7 +6,9 @@ GraphSatchel is a working prototype for pre-refresh inspections in a multi-tenan
 
 All people, customers and equipment are fictional.
 
-<p align="center"><img src="docs/submission/devpost-thumbnail.png" alt="GraphSatchel carries the permitted equipment graph from the whole facility to an offline field tablet." width="720" /></p>
+## Demo
+
+https://github.com/user-attachments/assets/af04e4d3-7239-4888-94f0-731b0e1c40bd
 
 ## Run locally
 
@@ -40,8 +42,8 @@ The app's offline switch is explicitly a simulation. A stronger desktop check pr
 ## Watch the workflow
 
 After starting the app, open [the project overview](http://localhost:3000/story.html#videos).
-Three compact players show the short concept movie, Alex's field work, and
-Morgan's manager view.
+The demo above plays directly on GitHub. The longer Alex and Morgan
+walkthroughs are linked below and can also be played in the project overview.
 
 | Included recording | Duration |
 | --- | --- |
@@ -49,9 +51,9 @@ Morgan's manager view.
 | [Alex · field walkthrough](frontend/public/media/graphsatchel-alex-guide-en-v1.mp4) | 3:45 |
 | [Morgan · manager walkthrough](frontend/public/media/graphsatchel-manager-guide-en-v1.mp4) | 1:52 |
 
-The96.7-second short demo is the selected main submission video. The
-longer guides are supplementary. Local links require the app to be running;
-public Devpost/video links will be added after publication.
+The demo is96.7seconds. The longer guides are supplementary. The embedded
+video is publicly accessible without running the app; localhost links require
+the app to be running.
 
 ## Why the ontology matters
 
