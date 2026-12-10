@@ -6,6 +6,8 @@ GraphSatchel is a working prototype for pre-refresh inspections in a multi-tenan
 
 All people, customers and equipment are fictional.
 
+<p align="center"><img src="docs/submission/devpost-thumbnail.png" alt="GraphSatchel carries the permitted equipment graph from the whole facility to an offline field tablet." width="720" /></p>
+
 ## Demo
 
 https://github.com/user-attachments/assets/af04e4d3-7239-4888-94f0-731b0e1c40bd
