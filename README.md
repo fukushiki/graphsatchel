@@ -45,7 +45,7 @@ Morgan's manager view.
 
 | Included recording | Duration |
 | --- | --- |
-| [Short demo · selected calm version](frontend/public/media/graphsatchel-demo-en-calm-v3.mp4) | 1:37 |
+| [Demo](frontend/public/media/graphsatchel-demo-en-calm-v3.mp4) | 1:37 |
 | [Alex · field walkthrough](frontend/public/media/graphsatchel-alex-guide-en-v1.mp4) | 3:45 |
 | [Morgan · manager walkthrough](frontend/public/media/graphsatchel-manager-guide-en-v1.mp4) | 1:52 |
 
