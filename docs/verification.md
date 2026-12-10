@@ -704,3 +704,14 @@ resolved lock audit then reported zero vulnerabilities. Exported movies were
 not regenerated or changed. These are dependency-audit results at this date,
 not a security certification. README presents the default English evaluation
 path without language-selection or reviewer-guide navigation.
+
+
+## 2026-12-11 — GitHub publication
+
+Published the prepared source and selected media to `main` at commit
+`25a7cd25c488df05f6ae1a10fe3efb944f21c21b`. The remote README blob and commit
+matched the local checkout. Set `relate` and `relate-neo4j-hackathon` topics.
+GitHub Actions run48583387312 completed successfully: fresh Ubuntu setup,
+32 tests, About regeneration, production build and source-delivery checks.
+After explicit approval, changed repository visibility from private to public.
+Devpost submission and public video hosting remain separate outstanding steps.

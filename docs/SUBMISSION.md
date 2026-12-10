@@ -76,9 +76,11 @@ recommends3:2 and accepts PNG/JPG/GIF up to5MB. The prepared
 
 ## Still to complete outside this local preparation
 
-- Confirm public access to the remote repository, push the reviewed current
-  changes, and add the required `relate` topic. The connected GitHub lookup did
-  not confirm public availability; a404 alone does not establish the cause.
+The repository is now public at https://github.com/fukushiki/graphsatchel.
+The current demo and submission materials are on `main`; both `relate` and
+`relate-neo4j-hackathon` topics are set. The initial publication's GitHub Actions
+setup/test/build/source-check run passed.
+
 - Upload the selected English concept video to a judge-accessible URL without
   login or payment. A local file or `localhost` URL is not that public URL.
 - Review the prepared title, tagline, story, thumbnail and disclosures; fill in

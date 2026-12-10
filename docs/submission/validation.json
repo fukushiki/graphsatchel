@@ -25,11 +25,23 @@
     "bytes": 327443,
     "sha256": "333846a404719644a2e7eb0ec17937f1afb4c8901b294d5a8385281e667f2c21"
   },
-  "ci": "Workflow added; remote execution not claimed.",
+  "ci": {
+    "conclusion": "success",
+    "url": "https://github.com/fukushiki/graphsatchel/actions/runs/48583387312",
+    "commit": "25a7cd25c488df05f6ae1a10fe3efb944f21c21b"
+  },
   "docker": "Not tested.",
   "finalSourceCheck": "Final 328-file ZIP installed with the resolved Python lock in a second fresh directory; setup, page generation, 32 tests, build and source check passed.",
   "runtimeNpmAudit": {
     "reportedVulnerabilities": 0,
     "scope": "frontend npm audit --omit=dev on 2026-12-11"
+  },
+  "repository": {
+    "url": "https://github.com/fukushiki/graphsatchel",
+    "visibility": "public",
+    "topics": [
+      "relate",
+      "relate-neo4j-hackathon"
+    ]
   }
 }
