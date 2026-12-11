@@ -53,7 +53,7 @@ walkthroughs are linked below and can also be played in the project overview.
 | [Alex · field walkthrough](frontend/public/media/graphsatchel-alex-guide-en-v1.mp4) | 3:45 |
 | [Morgan · manager walkthrough](frontend/public/media/graphsatchel-manager-guide-en-v1.mp4) | 1:52 |
 
-The demo is96.7seconds. The longer guides are supplementary. The embedded
+The demo is 96.7 seconds. The longer guides are supplementary. The embedded
 video is publicly accessible without running the app; localhost links require
 the app to be running.
 
@@ -64,6 +64,35 @@ A screenshot captures one view. A graph can answer the next question: where is t
 The manager's full graph has 50 resources. Alex's scoped package has 15: unrelated equipment, forbidden racks and unauthorized connections are excluded from the export. Information visibility, physical access and inspection rights are distinct. This is explicit graph traversal and policy filtering, not OWL reasoning or NL2SPARQL.
 
 Observations are append-only. Submission retries are idempotent. Changed authority routes returned evidence to review, and central revocation cannot erase a disconnected copy. This is a fictional prototype with public demo identities, not a production identity or device-security system.
+
+## How it uses Relate
+
+- **Mode:** persistent browser directory storage via **Relate WASM 1.2.0 + OPFS**, running in a dedicated worker; the prepared graph is not an in-memory mock.
+- **Why:** the field device must reopen and query the same permitted relationships after reload, without a database server or network connection.
+- **Graph model:** equipment, racks, location ancestors, ports and cables, linked by containment, location and endpoint relationships. Parameterized Cypher reads support graph browsing and direct questions.
+
+## Where the data lives
+
+The worker opens `opfs://fs_<user>_<package-id-without-hyphens>`. Its persistent
+files live under `relate/fs_<user>_<package-id-without-hyphens>/` in the current
+origin's browser-private file system, including Relate's `catalog` and `slot-*`
+files. They are created during task preparation, not inside the Git checkout.
+The source inventory is [backend/inventory.ttl](backend/inventory.ttl).
+
+To inspect the store, prepare Alex's job in desktop Chrome, wait for **Local
+graph verified**, then run this read-only snippet in that app tab's DevTools
+Console to list the actual store directories:
+
+```js
+const opfs = await navigator.storage.getDirectory();
+const stores = await opfs.getDirectoryHandle("relate");
+for await (const [name] of stores.entries()) console.log(`relate/${name}/`);
+```
+
+Reload and reopen **Local graph** to query the persisted store. **Export TTL**
+provides the scoped source snapshot; it is not a native Relate database export.
+IndexedDB separately holds package metadata and pending observations. Do not
+clear site data before completing the offline/sync demonstration.
 
 ## Verification
 
