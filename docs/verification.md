@@ -715,3 +715,29 @@ GitHub Actions run48583387312 completed successfully: fresh Ubuntu setup,
 32 tests, About regeneration, production build and source-delivery checks.
 After explicit approval, changed repository visibility from private to public.
 Devpost submission and public video hosting remain separate outstanding steps.
+
+
+## 2026-12-11 — Submission-review refinements and returned findings
+
+README now opens with the concrete cable-to-port question and names both
+Prepare work and Prepare for offline use. The English Devpost story has a
+concrete opening and ends after Tools and AI disclosure; submission work notes
+are separate. The old GitHub attachment URL returned404 when opened directly,
+although GitHub rendered it as a player. It was removed as the primary entry.
+A working public raw-MP4 link is used pending a supported YouTube upload.
+
+The English concept movie retains all earlier scene timing, including the cable
+trace and diagram/local-graph correspondence from70.933s to90.733s. Added a
+5-second manager-results scene before the closing. It shows actual received
+results and a five-findings summary backed by the five-observation capture.
+Matthew neural narration says: Back online, Morgan receives all five inspection
+findings. The insert uses the same steady-gain background score, with no ducking.
+The closing shifts by5seconds; total duration is101.700s (3051 frames at30fps).
+Both English and Japanese caption tracks were retimed.
+
+Full H.264/AAC decoding, exact stream/container duration, subtitle ordering and
+limits passed. Mix maximum is-4.6dB. The retained cable/local-graph sequence has
+SSIM0.999586 against the previous movie after encoding. The new result panel was
+visually inspected. Root build and32 tests passed. No physical-iPad or
+independent listening claim is added. Detailed local evidence:
+`out/production/launch-202612/return-results-validation.json`.

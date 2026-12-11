@@ -62,7 +62,7 @@ public GitHub repository with topic `relate`, runnable setup instructions, a
 demo video of up to2minutes or a working-demo link, and disclosure of Product,
 third-party and significant AI-tool use. Keep the repository public with that
 topic through judging and the winner announcement. The recommended extra topic
-is `relate-neo4j-hackathon`. The selected English concept movie is96.7s.
+is `relate-neo4j-hackathon`. The selected English concept movie is101.7s.
 
 The published deadline is December11,2026 at18:00PST (December12 at11:00JST).
 Verify the official page before final submission. Judging emphasizes Relate and

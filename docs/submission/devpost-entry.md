@@ -1,6 +1,8 @@
 # GraphSatchel
 
-**Tagline:** Carry the right equipment knowledge offline, inspect in the field, and return evidence—with Relate.
+**Tagline:** Trace a server’s cables offline with Relate, using only the equipment data each technician is allowed to carry.
+
+Where does this cable go when the inventory portal is out of reach? Before Alex enters a disconnected equipment area, GraphSatchel narrows a 50-resource facility graph to the 15 resources his work order and permissions allow. Offline, he can trace Server S-12’s NIC 1 through Cable C-8 to Port 7 on Patch panel P-3. After reconnecting, Morgan receives all five inspection findings.
 
 ## Inspiration
 
@@ -82,14 +84,3 @@ editing and documentation. The icon was AI-generated. The recorded videos use
 Amazon Polly narration and original sample-free background music; voice
 production is separate from app runtime. Dependencies keep their own licenses.
 Project code: MIT, ©2026 fukushiki.
-
-## Submission fields to complete
-
-- Public GitHub URL: `https://github.com/fukushiki/graphsatchel` — confirm visibility and the latest revision before submitting.
-- GitHub topic: `relate` (required); `relate-neo4j-hackathon` (recommended).
-- Gallery thumbnail: `docs/submission/devpost-thumbnail.png`.
-- Main video: publish the96.7s selected English concept movie at a judge-accessible URL without login/payment, then paste its URL into Devpost.
-- Team membership and eligibility: the submitter completes these fields.
-
-This is a local draft. No Devpost project, public video upload or form submission
-has been created by preparing this file.

@@ -1,6 +1,6 @@
 # GraphSatchel
 
-**Carry the right equipment knowledge into disconnected spaces.**
+**Which port does Server S-12’s cable connect to—even when the network is down?**
 
 GraphSatchel is a working prototype for pre-refresh inspections in a multi-tenant data center. A manager reviews the whole facility; a technician carries only the ontology subset needed for one assigned job and permitted by their rights. The technician queries that graph offline through **actual Relate WASM**, saves observations, then returns the evidence to the manager.
 
@@ -10,7 +10,7 @@ All people, customers and equipment are fictional.
 
 ## Demo
 
-https://github.com/user-attachments/assets/af04e4d3-7239-4888-94f0-731b0e1c40bd
+[Watch Demo](https://raw.githubusercontent.com/fukushiki/graphsatchel/main/frontend/public/media/graphsatchel-demo-en-calm-v3.mp4)
 
 ## Run locally
 
@@ -31,7 +31,7 @@ Open [the app](http://localhost:3000) or [the project overview](http://localhost
 ## Try the main scenario
 
 1. Choose **Start Alex’s demo**. Alex Rivera is inspecting **Server S-12 / WO-1042** before replacement.
-2. Select **Prepare for offline use**. Wait for **Local graph verified**: the package is imported into Relate, closed, reopened and queried before it is ready.
+2. Select **Prepare work → Prepare for offline use**. Wait for **Local graph verified**: the package is imported into Relate, closed, reopened and queried before it is ready.
 3. Select **Simulate offline**, reload, and reopen the saved task. Inspect the asset tag, serial number, rack position and both uplinks. Choose **Matches → Save observation** for each check. The cable scenes are interactive fictional schematics.
 4. Explore **Local graph** or ask a direct graph question. Equipment, locations, cables and ports are read from the reopened local engine. Direct questions do not require an LLM.
 5. Reconnect and select **Sync results**. Only server receipts clear the pending observations.
@@ -44,16 +44,16 @@ The app's offline switch is explicitly a simulation. A stronger desktop check pr
 ## Watch the workflow
 
 After starting the app, open [the project overview](http://localhost:3000/story.html#videos).
-The demo above plays directly on GitHub. The longer Alex and Morgan
+The demo link above opens the complete video without signing in. The longer Alex and Morgan
 walkthroughs are linked below and can also be played in the project overview.
 
 | Included recording | Duration |
 | --- | --- |
-| [Demo](frontend/public/media/graphsatchel-demo-en-calm-v3.mp4) | 1:37 |
+| [Demo](frontend/public/media/graphsatchel-demo-en-calm-v3.mp4) | 1:42 |
 | [Alex · field walkthrough](frontend/public/media/graphsatchel-alex-guide-en-v1.mp4) | 3:45 |
 | [Morgan · manager walkthrough](frontend/public/media/graphsatchel-manager-guide-en-v1.mp4) | 1:52 |
 
-The demo is 96.7 seconds. The longer guides are supplementary. The embedded
+The demo is 101.7 seconds. The longer guides are supplementary. The
 video is publicly accessible without running the app; localhost links require
 the app to be running.
 

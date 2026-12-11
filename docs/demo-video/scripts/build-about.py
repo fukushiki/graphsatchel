@@ -68,7 +68,7 @@ for lang in ['en','ja']:
  cards=[]
  for role in ['concept','alex','manager']:
   if role=='concept':
-   stem='graphsatchel-demo-en-calm-v3';title=txt('GraphSatchel in brief','GraphSatchelでできること');description=txt('Take the right equipment knowledge offline, then bring the findings back.','設備の知識を持ち出し、現場で確認して結果を返す。');seconds=115.7 if ja else 96.7;chapters='';section='demo-movie'
+   stem='graphsatchel-demo-en-calm-v3';title=txt('GraphSatchel in brief','GraphSatchelでできること');description=txt('Take the right equipment knowledge offline, then bring the findings back.','設備の知識を持ち出し、現場で確認して結果を返す。');seconds=manifest[lang]['concept']['frames']/30;chapters='';section='demo-movie'
   else:
    stem=f'graphsatchel-{role}-guide-en-v1';title=txt('Alex · Field walkthrough','Alex編 · 現場での操作') if role=='alex' else txt('Morgan · Manager walkthrough','管理者編 · Morganの操作');description=(txt('Prepare one job, inspect five items, query locally and sync.','作業を準備し、5項目を点検。ローカルで参照して同期。') if role=='alex' else txt('Check the portable scope, handoff and returned observations.','持ち出す範囲、受け渡し、戻った結果を確認。'));seconds=(films_ja if ja else films)[role]['frames']/30;section=role+'-guide';chapters=f'<details><summary>{txt("Jump to a step","手順を選んで再生")}</summary>{chapter_list(role,lang)}</details>'
   cards.append(f'<article class="video-item" id="{section}">{video(role+"-video",stem,lang,role)}<div class="video-copy"><h3>{title}</h3><p>{description}</p><div class="video-meta"><span>{clock(round(seconds))} · {txt("English audio","日本語音声")}</span><a href="/media/{media_stem(stem,lang)}.mp4">{txt("Open video ↗","動画を大きく開く ↗")}</a></div>{chapters}</div></article>')
