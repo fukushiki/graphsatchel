@@ -23,7 +23,7 @@ font=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf',25)
 plates=[];bounds=[]
 for index,(a,b,text,lines) in enumerate(captions):
  assert 1<=len(lines)<=2
- im=Image.new('RGB',(1280,92),'#f7f9fc');d=ImageDraw.Draw(im);line_height=37;baseline=8+(78-len(lines)*line_height)/2+27
+ im=Image.new('RGBA',(1280,92),(0,0,0,0));d=ImageDraw.Draw(im);line_height=37;baseline=8+(78-len(lines)*line_height)/2+27
  for row,line in enumerate(lines):
   parts=re.split(r'(\bRelate\b)',line);width=sum(d.textlength(part,font=font) for part in parts);assert width<=1120,(line,width)
   x=(1280-width)/2;y=baseline+row*line_height
@@ -38,7 +38,12 @@ for id in ['assignment','local','locate']:
  s=scenes[id];start=s['start']+(s['cues'][1]['start'] if id=='locate' else 0);body.append((O/'concept-panels'/(id+'.png'),start,s['start']+s['frames']))
 args=[FF,'-v','error','-y','-filter_complex_threads','2','-i',str(archive/(name+'.mp4'))]
 for png,a,b in body+plates:args+=['-loop','1','-framerate','30','-i',str(png)]
-filters=['[0:v]drawbox=x=0:y=582:w=1280:h=92:color=0xf7f9fc:t=fill[v0]'];prev='v0'
+# Reuse the decoded video's own paper pixels, preserving its YUV levels.
+# An RGB drawbox converts differently and leaves a visible gray rectangle.
+# The opening title has no captions, so leave that frame completely untouched.
+filters=['[0:v]split=2[base][paper]',
+ '[paper]crop=1280:2:0:578,scale=1280:92:flags=neighbor[erase]',
+ "[base][erase]overlay=0:582:enable='gte(n,90)'[v0]"];prev='v0'
 for i,(png,a,b) in enumerate(body+plates,1):
  label=f'v{i}';x,y=(42,108) if i<=len(body) else (0,582);filters.append(f'[{prev}][{i}:v]overlay={x}:{y}:enable=\'gte(n,{a})*lt(n,{b})\'[{label}]');prev=label
 result=O/'graphsatchel-demo-en-final-typography.mp4';args+=['-filter_complex',';'.join(filters),'-map',f'[{prev}]','-map','0:a:0','-c:v','libx264','-preset','fast','-crf','18','-threads','2','-pix_fmt','yuv420p','-r','30','-frames:v','3051','-c:a','copy','-movflags','+faststart',str(result)];subprocess.run(args,check=True)

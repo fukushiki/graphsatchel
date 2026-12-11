@@ -761,3 +761,14 @@ to the previous101.700s movie; all3051 frames and the complete audio decode.
 Timing, voice and BGM are unchanged. Authoring TypeScript and Python syntax
 checks passed. Local evidence: `typography-validation.json` and
 `typography-review/after-contact.jpg` under the current production directory.
+
+## 2026-12-11 — Remove caption background rectangle
+
+The opening title no longer receives a caption mask. Later captions use
+transparent text plates over paper pixels sampled from the decoded video,
+avoiding the RGB/YUV level mismatch that produced a gray rectangle. Visually
+reviewed the title, local graph and closing frames; background samples above,
+inside and below the caption area match at 1.5/57/81/97/99 seconds. The full
+101.7-second movie decodes and its AAC stream remains byte-identical. Root
+build, 32 tests and submission checks passed. Local evidence:
+`title-band-validation.json` and `title-band-review/fixed-*.png`.
