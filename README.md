@@ -10,7 +10,7 @@ All people, customers and equipment are fictional.
 
 ## Demo
 
-[Watch Demo](https://raw.githubusercontent.com/fukushiki/graphsatchel/main/frontend/public/media/graphsatchel-demo-en-calm-v3.mp4)
+[Watch Demo](https://youtu.be/je0iNXQAoNs)
 
 ## Run locally
 

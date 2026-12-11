@@ -4,8 +4,8 @@
 - Public GitHub URL: `https://github.com/fukushiki/graphsatchel` — confirm visibility and the latest revision before submitting.
 - GitHub topic: `relate` (required); `relate-neo4j-hackathon` (recommended).
 - Gallery thumbnail: `docs/submission/devpost-thumbnail.png`.
-- Main video: publish the101.7s selected English concept movie at a judge-accessible URL without login/payment, then paste its URL into Devpost.
+- Main video: https://youtu.be/je0iNXQAoNs — paste this same URL into the Devpost video field. The README uses this URL too.
 - Team membership and eligibility: the submitter completes these fields.
 
-This is a local draft. No Devpost project, public video upload or form submission
-has been created by preparing this file.
+The video URL was provided by the submitter. Devpost form submission remains
+a separate step; preparing this file does not submit the project.

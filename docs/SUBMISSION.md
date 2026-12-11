@@ -81,8 +81,9 @@ The current demo and submission materials are on `main`; both `relate` and
 `relate-neo4j-hackathon` topics are set. The initial publication's GitHub Actions
 setup/test/build/source-check run passed.
 
-- Upload the selected English concept video to a judge-accessible URL without
-  login or payment. A local file or `localhost` URL is not that public URL.
+- The submitter provided the [YouTube demo](https://youtu.be/je0iNXQAoNs), now
+  linked from the README. Use the same URL in Devpost and confirm signed-out
+  playback before submitting.
 - Review the prepared title, tagline, story, thumbnail and disclosures; fill in
   team/eligibility information and final links in Devpost.
 

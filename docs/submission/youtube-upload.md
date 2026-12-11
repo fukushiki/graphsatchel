@@ -8,6 +8,8 @@ Visibility: **Unlisted**
 
 File: `artifacts/graphsatchel-demo-final.mp4` (101.7 seconds, English narration).
 
+Video URL (provided by the submitter): https://youtu.be/je0iNXQAoNs
+
 ## Description
 
 Which port does Server S-12's cable connect to when the inventory portal is out of reach?
@@ -22,6 +24,6 @@ Fictional equipment and accounts. Original demonstration recording and music. Na
 
 ## Final publication check
 
-After upload, copy the resulting YouTube URL to the README's Demo link and the
-Devpost video field. Test it in a signed-out/private browser. The GitHub MP4
-link is a temporary working download, not a Devpost video-host URL.
+The README's Demo link uses https://youtu.be/je0iNXQAoNs. Use the same URL in
+the Devpost video field. Confirm playback in a signed-out/private browser before
+submitting; this check has not been independently verified here.
