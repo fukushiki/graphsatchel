@@ -6,7 +6,7 @@ Channel: **fukushiki**
 
 Visibility: **Unlisted**
 
-File: `artifacts/graphsatchel-demo.mp4` (101.7 seconds, English narration).
+File: `artifacts/graphsatchel-demo-final.mp4` (101.7 seconds, English narration).
 
 ## Description
 

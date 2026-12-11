@@ -1,0 +1,88 @@
+{
+  "Morgan, the manager, asks Alex to inspect a server.": [
+    "Morgan, the manager, asks Alex to inspect a server."
+  ],
+  "Alex needs the right equipment knowledge in a disconnected work area.": [
+    "Alex needs the right equipment knowledge",
+    "in a disconnected work area."
+  ],
+  "In this facility, wireless communication is not allowed in the work area.": [
+    "In this facility, wireless communication",
+    "is not allowed in the work area."
+  ],
+  "Alex cannot reach the central system to look up a connection.": [
+    "Alex cannot reach the central system",
+    "to look up a connection."
+  ],
+  "Carrying the equipment model means checking on site, without walking back to get online.": [
+    "Carrying the equipment model means checking on site,",
+    "without walking back to get online."
+  ],
+  "The source is the manager's equipment ontology: a model of the whole facility.": [
+    "The source is the manager's equipment ontology:",
+    "a model of the whole facility."
+  ],
+  "It describes equipment types, properties, and relationships, including location, components, and connections.": [
+    "It describes equipment types, properties, and relationships,",
+    "including location, components, and connections."
+  ],
+  "But looking at everything, which part does this job actually need?": [
+    "But looking at everything,",
+    "which part does this job actually need?"
+  ],
+  "Alex carries only a relevant part of this whole.": [
+    "Alex carries only a relevant part of this whole."
+  ],
+  "For this job, GraphSatchel extracts the assigned server, its location, ports, cables, and connection context.": [
+    "For this job, GraphSatchel extracts the assigned server,",
+    "its location, ports, cables, and connection context."
+  ],
+  "The scope is determined by the work order and permissions, with the relationships kept intact.": [
+    "The scope is determined by the work order and permissions,",
+    "with the relationships kept intact."
+  ],
+  "That scoped equipment model is saved in Relate on Alex's device.": [
+    "That scoped equipment model is saved in Relate",
+    "on Alex's device."
+  ],
+  "Even without a network, Alex can read the equipment information and follow its relationships locally.": [
+    "Even without a network, Alex can read the equipment information",
+    "and follow its relationships locally."
+  ],
+  "Where is this server installed?": [
+    "Where is this server installed?"
+  ],
+  "Follow the location relationships to find its rack and rack position.": [
+    "Follow the location relationships",
+    "to find its rack and rack position."
+  ],
+  "Where does this cable lead?": [
+    "Where does this cable lead?"
+  ],
+  "Follow the server's port, then the cable.": [
+    "Follow the server's port, then the cable."
+  ],
+  "Find the patch panel and its port, using only the device.": [
+    "Find the patch panel and its port,",
+    "using only the device."
+  ],
+  "These ontology-based equipment relationships are read back from the local Relate engine.": [
+    "These ontology-based equipment relationships",
+    "are read back from the local Relate engine."
+  ],
+  "The matching numbers and colors link the server, cable, and patch panel in the diagram to the actual local view.": [
+    "The matching numbers and colors link the server, cable, and patch panel",
+    "in the diagram to the actual local view."
+  ],
+  "Back online, Morgan receives all five inspection findings.": [
+    "Back online, Morgan receives",
+    "all five inspection findings."
+  ],
+  "Bring equipment knowledge to the field.": [
+    "Bring equipment knowledge to the field."
+  ],
+  "With GraphSatchel, take its connections wherever you go.": [
+    "With GraphSatchel, take its connections",
+    "wherever you go."
+  ]
+}

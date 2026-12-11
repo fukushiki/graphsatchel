@@ -1,3 +1,4 @@
+import {EnglishCaption} from './EnglishCaption';
 import React from 'react';
 import {AbsoluteFill,Audio,Composition,Img,Sequence,interpolate,staticFile,useCurrentFrame} from 'remotion';
 import data from './en-v2-generated.json';
@@ -45,7 +46,7 @@ function Panel({s}:{s:Scene}){
  <div style={{position:'absolute',left:42,right:42,top:108,height:466,background:'white',border:'1px solid #d2deea',overflow:'hidden',opacity:appear(f)}}><Visual s={s} f={f}/></div>
  <div style={{position:'absolute',left:42,right:42,bottom:21,display:'flex',justifyContent:'space-between',fontSize:14,color:muted}}><span>{s.chapter}</span><span>{manager?'Central equipment model':'Equipment model on the device'}</span></div>
  </>}
- <div style={{position:'absolute',left:42,right:42,top:590,minHeight:78,display:'flex',alignItems:'center',justifyContent:'center',fontSize:25,lineHeight:1.55,fontWeight:600,textAlign:'center'}}>{cue?.text.split(/(Relate)/g).map((x,i)=>x==='Relate'?<strong key={i} style={{color:green,borderBottom:'3px solid #8bd5bd'}}>Relate</strong>:x)||''}</div>
+ <div style={{position:'absolute',left:42,right:42,top:590,minHeight:78,display:'flex',alignItems:'center',justifyContent:'center',fontSize:25,lineHeight:1.55,fontWeight:600,textAlign:'center'}}>{cue ? <EnglishCaption text={cue.text}/> : ''}</div>
  {s.audio&&<Sequence from={s.audioStart??0} durationInFrames={s.audioFrames} layout="none"><Audio src={staticFile(s.audio)}/></Sequence>}
  </AbsoluteFill>
 }

@@ -11,16 +11,18 @@ FF=Path('/tmp/graphsatchel-full-ffmpeg.txt').read_text().strip();SOURCE=LEGACY/(
 F=Path('/System/Library/Fonts/Supplemental');ink='#18334e';muted='#60758c';green='#16866b';blue='#1558d6'
 JP_FONT=next(Path('/System/Library/Fonts').glob('*W6.ttc'));JP_REGULAR=next(Path('/System/Library/Fonts').glob('*W3.ttc'))
 TRANSLATE={'ACTUAL APP':'実アプリの画面','Morgan prepares the work':'Morganが作業範囲を確認','Alex carries the knowledge for one assigned job.':'Alexが持ち出すのは、担当する1件の作業に必要な知識。','Read it locally with Relate':'端末内のRelateで参照','15 resources. 16 relationships. Reopened from the device.':'15設備リソース・16の関係。端末に保存したグラフを開き直して参照。','Rack R12 / 12–13U':'ラックR12の12〜13U','Follow the saved location relationships to the installed server.':'保存した場所の関係をたどり、サーバーの搭載位置を確認。','Whole facility ontology':'施設全体の設備オントロジー','Alex’s assigned scope':'Alexの作業に許可された範囲','Job + permissions':'作業指示と権限','50 resources · 90 relationships':'全体：50設備リソース・90の関係','15 resources · 16 relationships':'持ち出す範囲：15設備リソース・16の関係','ACTUAL DEMO SCHEMATIC':'実アプリの配線デモ（模式図）','SERVER PORT':'サーバーのポート','CABLE':'ケーブル','OTHER END':'接続先','Server S-12 · NIC 1':'サーバーS-12・NIC 1','Cable C-8':'ケーブルC-8','Patch panel P-3 · Port 7':'接続パネルP-3・Port 7','Equipment model (diagram)':'設備モデルの関係（図）','Actual local graph (enlarged)':'実際のローカルグラフ（拡大）','Server S-12':'サーバーS-12','Patch panel P-3':'接続パネルP-3','Same numbers. Same equipment relationships.':'番号と色で、同じ設備の関係を対応づける。','ONE JOB. THE RIGHT KNOWLEDGE.':'1件の作業に、必要な設備の知識を。','NO NETWORK. KEEP WORKING.':'通信なしでも、点検を続ける。','THE WHOLE FACILITY?':'施設全体から、どこを持ち出す？','TAKE ONLY THIS JOB.':'作業と権限に合う部分だけ。','YOUR GRAPH. ON YOUR DEVICE.':'設備の関係を、端末内へ。','FIND THE RACK.':'ラックと搭載位置を確認。','FOLLOW THE CONNECTION.':'接続の関係をたどる。','SAME RELATIONSHIPS. LOCAL ENGINE.':'同じ設備の関係を、ローカルで。'}
-def trans(text):return TRANSLATE.get(text,text) if JA else text
+def trans(text):return TRANSLATE.get(text,TRANSLATE.get(text.replace('\n',' '),text)) if JA else text
 def font(n,b=False):return ImageFont.truetype(str((JP_FONT if b else JP_REGULAR) if JA else F/('Arial Bold.ttf' if b else 'Arial.ttf')),n)
 def draw_label(draw,xy,text,**kwargs):draw.text(xy,trans(text),**kwargs)
 def lines(d,text,xy,size,width,color=ink,bold=False):
- x,y=xy;f=font(size,bold);row='';text=trans(text);cjk=any('\u3000'<=ch<='\u9fff' for ch in text)
- for w in (list(text) if cjk else text.split()):
-  trial=(row+w) if cjk else (row+' '+w).strip()
-  if d.textlength(trial,font=f)>width and row:draw_label(d,(x,y),row,font=f,fill=color);y+=round(size*1.35);row=w
-  else:row=trial
- if row:draw_label(d,(x,y),row,font=f,fill=color);y+=round(size*1.35)
+ x,y=xy;f=font(size,bold);text=trans(text);cjk=any('\u3000'<=ch<='\u9fff' for ch in text)
+ for paragraph in text.split('\n'):
+  row=''
+  for w in (list(paragraph) if cjk else paragraph.split()):
+   trial=(row+w) if cjk else (row+' '+w).strip()
+   if d.textlength(trial,font=f)>width and row:draw_label(d,(x,y),row,font=f,fill=color);y+=round(size*1.35);row=w
+   else:row=trial
+  if row:draw_label(d,(x,y),row,font=f,fill=color);y+=round(size*1.35)
  return y
 def shot(id,box=None):
  im=Image.open(O/'captures'/id/'after.png').convert('RGB');return im.crop(box) if box else im
@@ -28,9 +30,9 @@ def paste_fit(base,im,box):
  x,y,w,h=box;scale=min(w/im.width,h/im.height);r=im.resize((round(im.width*scale),round(im.height*scale)),Image.Resampling.LANCZOS);base.paste(r,(x+(w-r.width)//2,y+(h-r.height)//2))
 def panel(id,capture,title,copy,box=None):
  im=Image.new('RGB',(1196,466),'#f4f8ff');d=ImageDraw.Draw(im);d.rounded_rectangle((15,17,803,449),radius=10,fill='white',outline='#d0dce7',width=2);paste_fit(im,shot(capture,box),(22,24,774,418));draw_label(d,(832,65),'ACTUAL APP',font=font(16,True),fill=green);y=lines(d,title,(832,105),30,330,bold=True);lines(d,copy,(832,y+25),22,326,color=muted);im.save(A/(id+'.png'))
-panel('assignment','m-overview','Morgan prepares the work','Alex carries the knowledge for one assigned job.',(274,100,1408,840))
-panel('local','a-graph','Read it locally with Relate','15 resources. 16 relationships. Reopened from the device.')
-panel('locate','a-position','Rack R12 / 12–13U','Follow the saved location relationships to the installed server.',(302,362,883,714))
+panel('assignment','m-overview','Morgan prepares\nthe work','Alex carries the knowledge\nfor one assigned job.',(274,100,1408,840))
+panel('local','a-graph','Read it locally\nwith Relate','15 resources.\n16 relationships.\nReopened from the device.')
+panel('locate','a-position','Rack R12 / 12–13U','Follow the saved location\nrelationships to the\ninstalled server.',(302,362,883,714))
 # Replace the old tablet transfer insert with two actual views of the same model.
 im=Image.new('RGB',(1196,466),'#f4f8ff');d=ImageDraw.Draw(im)
 draw_label(d,(25,18),'Whole facility ontology',font=font(25,True),fill=ink)
@@ -58,6 +60,8 @@ crop=shot('a-graph',(728,215,1440,615));scale=662/712;im.paste(crop.resize((662,
 for i,(label,color,x,y) in enumerate(entries):
  xx=510+(x-728)*scale;yy=55+(y-215)*scale;d.rounded_rectangle((xx-29,yy-28,xx+30,yy+30),radius=8,outline=color,width=4);d.ellipse((xx-42,yy-43,xx-9,yy-10),fill=color,outline='white',width=2);draw_label(d,(xx-31,yy-39),str(i+1),font=font(21,True),fill='white')
 draw_label(d,(510,435),'Same numbers. Same equipment relationships.',font=font(18),fill=muted);im.save(A/'meaning.png')
+if '--panels-only' in sys.argv:
+ print('Prepared concept panels only',flush=True);sys.exit(0)
 overlays=[]
 for id in ['assignment','slice','local','locate','meaning']:
  s=S[id];start=s['start']/30;end=(s['start']+s['frames'])/30

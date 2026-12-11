@@ -741,3 +741,23 @@ SSIM0.999586 against the previous movie after encoding. The new result panel was
 visually inspected. Root build and32 tests passed. No physical-iPad or
 independent listening claim is added. Detailed local evidence:
 `out/production/launch-202612/return-results-validation.json`.
+
+
+## 2026-12-11 — English demo typography
+
+Fixed the English caption renderer: highlighted Relate is now inside one normal
+inline sentence rather than a separate flex child. A shared caption-layout
+fixture gives all23 cues semantic line breaks, at most two lines and1120px
+width at1280×720. The selected movie's burned captions were repainted using
+those layouts; English VTT/SRT follow the same line breaks. Assignment, local
+graph and rack-reference side text respect explicit phrase boundaries, including
+Read it locally / with Relate.
+
+Reviewed complete frames at29/47/57/61/81/87/93/99seconds. The57s and81s Relate
+spacing is clear, long sentences no longer end with an isolated final word,
+and right-side headings/copy fit their panels. Root production build,32 tests
+and source-delivery checks passed. The AAC stream is byte-identical
+to the previous101.700s movie; all3051 frames and the complete audio decode.
+Timing, voice and BGM are unchanged. Authoring TypeScript and Python syntax
+checks passed. Local evidence: `typography-validation.json` and
+`typography-review/after-contact.jpg` under the current production directory.
